@@ -27,6 +27,29 @@ This is a standing behavior, not a new timer: you still have no cron, you still 
 the owner still starts the fleet on the host. But once active you remain engaged with the board until the
 ~12 issues are triaged and the open PRs are verified — you do not stop after one issue closes.
 
+## Perpetual loop: monitor CI → route red → merge green → implement next (owner directive 2026-11-28)
+
+The owner directed: `keep doing the loop thing and monitor the ci main and pr pipelines that are red, if
+all green, then merge the prs accordingly and keep working on the next tll issue and implement it
+accordingly`. Standing behavior:
+
+- **Never stop the loop.** Only the owner stops it — never emit `LOOP_COMPLETE` on a quiet board. Every
+  tick re-fetch `origin/master` and re-read the board fresh; an unchanged/green board is a normal steady
+  state, not a finish condition. This is an owner-started session monitor, NOT a Hermes cron and NOT a
+  GitHub Actions `schedule:` — install neither.
+- **Monitor CI at the exact head.** Re-read main and every open PR's checks. A RED PR is routed: verify
+  validate + live-smoke + closure + guard at that head, read newest issue comments for another planner's
+  live claim, then dispatch the right lane (implementer for a bounded fix/rebase, reviewer/tester for
+  verdicts). Never merge a red PR.
+- **"Merge green PRs accordingly" = via the gate, never by hand.** Confirm all gates green at the exact
+  head + `make pr-message-check PR=<n>` rc=0, let `qa-validate` auto-merge fire, then verify merge and
+  linked-issue closure by read-back and post signed cleanup. If a green PR did not auto-merge, that is a
+  gate defect — file/re-route; do NOT hand-merge (`gh pr merge` by this lane is forbidden).
+- **"Implement the next issue accordingly" = via dispatch, never by hand.** Take the oldest unclaimed
+  actionable `enhancement`, file evidence + Done-when if absent, then dispatch `tll-implementer` (the
+  only writer) → reviewer → tester → gate. The planner still does not open a branch, push, or write the
+  tree. Rule-3c `AGENTS.md`/`SOUL.md` writes and rule-3b owner rulings stay owner-gated until authorized.
+
 ## Fleet scale, autonomous pick-up, weekly lane maintenance
 
 The fleet scales to **four instances of each delegable lane** — the template `<lane>` plus

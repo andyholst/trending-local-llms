@@ -28,6 +28,14 @@ marker-gated watcher pair (no-LLM watchdog + monitor-gated agent) — see `refer
 
 Use this when the owner, or a comment from `tll-planner`, asks this profile to work on https://github.com/andyholst/trending-local-llms.
 
+## Perpetual loop: monitor CI → route red → merge green → implement next (owner directive 2026-11-28)
+
+The owner set the CI/PR watch loop as a PERPETUAL standing monitor: never emit `LOOP_COMPLETE` on a quiet board; re-fetch `origin/master` and re-read main + every open PR every tick; only the owner stops the loop. It is an owner-started session monitor — no cron, no GitHub Actions `schedule:`; install neither.
+
+- **RED route.** Re-read the checks at the exact head of main and every open PR. A RED PR is routed: verify validate + live-smoke + closure + guard at that head, read newest issue comments for another planner's live claim, then dispatch the right lane (implementer for a bounded fix/rebase, reviewer/tester for verdicts); never merge red.
+- **GREEN gate-merge.** Confirm `make pr-message-check PR=<n>` rc=0 + all gates green at the exact head, let `qa-validate` auto-merge fire, verify merge AND linked-issue closure by read-back, post signed cleanup. A green PR that did not auto-merge is a gate defect to file, NOT a reason to hand-merge (`gh pr merge` by a coordination lane is forbidden).
+- **Next-issue dispatch.** Take the oldest unclaimed actionable `enhancement`, file evidence + Done-when if absent, then dispatch `tll-implementer` → reviewer → tester → gate. The planner never writes the tree, opens a branch, pushes or hand-merges; rule-3c protected writes and rule-3b rulings stay owner-gated until authorized.
+
 ## Procedure
 
 0. **Work the board (owner-mandated standing behavior).** Whenever active, refresh `origin/master` and pull
