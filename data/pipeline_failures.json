@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-26T15:57:02Z",
+  "updated_utc": "2026-11-28T20:06:32Z",
   "failures": [
     {
       "run_id": 43088760321,
@@ -2053,6 +2053,111 @@
       "fix_pr": 1777,
       "guard": "tests/test_openspec_archive_check.py",
       "note": "Attributed per #1784 remedy 2 (append-only): merged fix PR #1777 archived the three completed #1747 changes (squash d286fb38) and closed #1763; guard tests/test_openspec_archive_check.py locks the openspec-archive-check failure class. No recorded value rewritten.",
+      "workflowName": "qa-validate"
+    },
+    {
+      "run_id": 45514736549,
+      "run_url": "https://github.com/andyholst/trending-local-llms/actions/runs/45514736549",
+      "workflow": "qa-validate.yml",
+      "event": "push",
+      "ref": "refs/heads/master",
+      "head_sha": "e93bc67dabd1dbdb1e6e257c0b2f24316fbe53e0",
+      "created_utc": "2026-11-25T00:01:20Z",
+      "conclusion": "failure",
+      "failing_jobs": [
+        "validate"
+      ],
+      "failing_steps": [
+        "Run unit tests (in container)"
+      ],
+      "targets": [
+        "_test",
+        "test"
+      ],
+      "error_excerpt": "2026-11-25T00:18:49.2753845Z === FAIL: test_query_coverage.py ===\n2026-11-25T00:18:49.2786643Z   FAIL wiring: the live derivation names a ranked model (the check is never vacuous) (0, 0)\n2026-11-25T00:18:49.2787388Z   FAIL wiring: the expanded prompt names the ranked models\n2026-11-25T00:18:49.2788899Z   FAIL wiring: the expanded prompt carries a footprint query\n2026-11-25T00:18:49.2796483Z PASSED 79 | FAILED 3\n2026-11-25T00:20:50.3436731Z [test] 181 module(s) passed, 1 FAILED: test_query_coverage.py",
+      "issue_number": 1682,
+      "issue_url": "https://github.com/andyholst/trending-local-llms/issues/1682",
+      "filed_utc": "2026-11-25T01:30:00Z",
+      "fix_pr": 1684,
+      "guard": "tests/test_query_coverage.py::test_the_prompt_derivation_survives_an_aged_out_trending_band",
+      "failure_class": "query-coverage-wiring-on-empty-aged-trending-band",
+      "note": "Attributed per issue #1682's own error block (test_query_coverage.py wiring FAILs, (0, 0)) and issue #1678 / findings/1678.md: the live top-N set left the 7-day band at 00:00Z on 2026-11-25 while the store was unchanged (green run 45511338595 vs red 45514736549). Merged fix PR #1684 (4b669822, 2026-11-25T01:05:41Z) adds query_coverage.prompt_queries() and the aged-band regression guard named above. Append-only: no existing row or value rewritten (issue #1873, rule 3b).",
+      "workflowName": "qa-validate"
+    },
+    {
+      "run_id": 45452146950,
+      "run_url": "https://github.com/andyholst/trending-local-llms/actions/runs/45452146950",
+      "workflow": "qa-validate.yml",
+      "event": "push",
+      "ref": "refs/heads/master",
+      "head_sha": "a7cc4b3dd2f00376cf907f1da515d8309541e8f5",
+      "created_utc": "2026-11-24T17:45:52Z",
+      "conclusion": "cancelled",
+      "failing_jobs": [
+        "invalid-change-repair (keeper PR archiving an invalid active OpenSpec change)"
+      ],
+      "failing_steps": [],
+      "targets": [],
+      "error_excerpt": "(the log could not be read: log fetch for job 138654705180 failed twice: gh: HTTP 404)",
+      "issue_number": 1681,
+      "issue_url": "https://github.com/andyholst/trending-local-llms/issues/1681",
+      "filed_utc": "2026-11-25T01:30:00Z",
+      "fix_pr": 1673,
+      "guard": "tests/test_pipeline_failure_issue.py::test_a_cancelled_push_run_is_not_filed",
+      "failure_class": "cancelled-push-to-master-with-empty-error-shape",
+      "note": "Issue #1681 names this job and its log-read 404; issue #1669 lists run 45452146950 in the measured nine-run class: cancelled push-to-master runs with no failing step, no make target and no readable error block were filed as content-free failures. Merged fix PR #1673 (2026-11-25T05:55:45Z, closes #1669) adds the _superseded_cancelled_push() skip; tests/test_pipeline_failure_issue.py pins the nine run ids in CANCELLED_PUSH_RUN_IDS and guards the class. Append-only (rule 3b).",
+      "workflowName": "qa-validate"
+    },
+    {
+      "run_id": 45352106216,
+      "run_url": "https://github.com/andyholst/trending-local-llms/actions/runs/45352106216",
+      "workflow": "qa-validate.yml",
+      "event": "push",
+      "ref": "refs/heads/master",
+      "head_sha": "6871c6f15a6c4013e7e1bfc3f8300a3f240e65de",
+      "created_utc": "2026-11-24T07:57:30Z",
+      "conclusion": "failure",
+      "failing_jobs": [
+        "validate"
+      ],
+      "failing_steps": [
+        "OpenSpec index on the merge tree (issue #1239)"
+      ],
+      "targets": [],
+      "error_excerpt": "2026-11-24T08:08:31.8115634Z   echo \"[merge-tree-index] FAIL: the index is stale on master + this PR.\"\n2026-11-24T08:08:32.0733243Z ##[error]Process completed with exit code 1.",
+      "issue_number": 1585,
+      "issue_url": "https://github.com/andyholst/trending-local-llms/issues/1585",
+      "filed_utc": "2026-11-24T08:50:32Z",
+      "fix_pr": 1564,
+      "guard": "tests/test_openspec_index_repair.py::test_stale_index_after_a_merge_classifies_index_only_and_rewrites",
+      "failure_class": "openspec-index-stale-on-master-merge-tree",
+      "note": "Diagnosis from this issue's own failing step and error line, and keeper PR #1567's body: master merged changes whose rows/archive state the committed OPENSPEC.md had not learned about. Measured: commit cbe43d17 added an archived row without the count; merged fix PR #1564 (a46ac067, 2026-11-24T08:34:25Z) regenerated the index (archived 494 -> 497) and the next master push 45357303955 was green. The repair class is locked by tests/test_openspec_index_repair.py. Append-only (rule 3b).",
+      "workflowName": "qa-validate"
+    },
+    {
+      "run_id": 45352014306,
+      "run_url": "https://github.com/andyholst/trending-local-llms/actions/runs/45352014306",
+      "workflow": "qa-validate.yml",
+      "event": "push",
+      "ref": "refs/heads/master",
+      "head_sha": "5f38e1a813d0d4768a8e54612a04a4a4279cf44c",
+      "created_utc": "2026-11-24T07:57:30Z",
+      "conclusion": "failure",
+      "failing_jobs": [
+        "validate"
+      ],
+      "failing_steps": [
+        "OpenSpec index on the merge tree (issue #1239)"
+      ],
+      "targets": [],
+      "error_excerpt": "2026-11-24T08:11:18.1073361Z   echo \"[merge-tree-index] FAIL: the index is stale on master + this PR.\"\n2026-11-24T08:11:18.3487381Z ##[error]Process completed with exit code 1.",
+      "issue_number": 1584,
+      "issue_url": "https://github.com/andyholst/trending-local-llms/issues/1584",
+      "filed_utc": "2026-11-24T08:50:32Z",
+      "fix_pr": 1564,
+      "guard": "tests/test_openspec_index_repair.py::test_stale_index_after_a_merge_classifies_index_only_and_rewrites",
+      "failure_class": "openspec-index-stale-on-master-merge-tree",
+      "note": "Same measured merge-tree-index class as run 45352106216 (#1585): the error block's 25 other lines are section-6r filler from passing self-test modules, not the cause. Master's generated index was stale after cbe43d17; merged fix PR #1564 (a46ac067, 2026-11-24T08:34:25Z) regenerated it (archived 494 -> 497, next push green). Guard: tests/test_openspec_index_repair.py. Append-only (rule 3b).",
       "workflowName": "qa-validate"
     }
   ]
