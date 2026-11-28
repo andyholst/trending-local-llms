@@ -1,6 +1,7 @@
 # Proposal: perpetual-loop-mirrors-1876
 
 Issue: #1876
+PR: #1878
 
 ## Why
 
