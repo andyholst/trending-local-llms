@@ -1,6 +1,7 @@
 # Proposal: perpetual-watch-loop-doc-1880
 
 Issue: #1880
+PR: #1881
 
 ## Why
 
