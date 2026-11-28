@@ -722,8 +722,63 @@ def test_the_committed_ledger_targets_are_normalized_bare_names() -> None:
           F.normalize_target("sweep-alarm"))
 
 
+def test_four_prematurely_closed_runs_are_guarded_when_closed() -> None:
+    """Issue #1873: the four rows appended after their issues were closed early.
+
+    The issues are OPEN again while this repair lands, so the real `verdict()` seam takes an
+    injected marker-state map with all four CLOSED — the same shape `marker_issue_states`
+    returns after a reviewer closes them. No business logic is replaced: the committed ledger,
+    the real diagnosis predicate, the real on-disk guard lookup and the real decision all run.
+    """
+    print("\nledger repair (#1873): four historical runs stay green once their issues close")
+    expected = {
+        45514736549: (1682, 1684,
+                      "tests/test_query_coverage.py::test_the_prompt_derivation_survives_an_aged_out_trending_band"),
+        45452146950: (1681, 1673,
+                      "tests/test_pipeline_failure_issue.py::test_a_cancelled_push_run_is_not_filed"),
+        45352106216: (1585, 1564,
+                      "tests/test_openspec_index_repair.py::test_stale_index_after_a_merge_classifies_index_only_and_rewrites"),
+        45352014306: (1584, 1564,
+                      "tests/test_openspec_index_repair.py::test_stale_index_after_a_merge_classifies_index_only_and_rewrites"),
+    }
+    committed = json.loads(COMMITTED_LEDGER.read_text())
+    rows = [e for e in committed["failures"] if e.get("run_id") in expected]
+    check("each of the four runs has exactly one appended ledger row",
+          sorted(e["run_id"] for e in rows) == sorted(expected),
+          str(sorted(e["run_id"] for e in rows)))
+    for e in rows:
+        rid = e["run_id"]
+        issue, fix_pr, guard = expected[rid]
+        check(f"run {rid} names issue #{issue}", str(e.get("issue_number")) == str(issue),
+              str(e.get("issue_number")))
+        check(f"run {rid} names the landed fix PR #{fix_pr}", e.get("fix_pr") == fix_pr,
+              str(e.get("fix_pr")))
+        check(f"run {rid} carries a diagnosis (rule 6r)", F.row_is_diagnosed(e),
+              str(e.get("error_excerpt"))[:160])
+        module, _, function = guard.partition("::")
+        check(f"run {rid} names a collected guard module on disk", G.guard_test_exists(guard), guard)
+        check(f"run {rid} names a guard function really defined in that module",
+              f"def {function}(" in (ROOT / module).read_text(encoding="utf-8"), guard)
+
+    markers = states([(run, num, "CLOSED") for run, (num, _, _) in expected.items()])
+    rc, lines = verdict(committed["failures"], markers)
+    check("all four issues CLOSED still passes the real gate", rc == 0, str(lines)[:1200])
+
+    # The green is not vacuous: strip only those four attributions and the SAME closed markers
+    # must turn the gate red, proving the rows — not the injected state — carry the fix.
+    stripped = [dict(e) for e in committed["failures"]]
+    for e in stripped:
+        if e.get("run_id") in expected:
+            e.pop("fix_pr", None)
+            e.pop("guard", None)
+    rc2, lines2 = verdict(stripped, markers)
+    check("the same four CLOSED issues RED when their rows name no fix PR or guard",
+          rc2 == 1, str(lines2)[:1200])
+
+
 def main() -> int:
     print("pipeline failure guard: closing a diagnosed failure without a test is RED (issue #802)")
+    test_four_prematurely_closed_runs_are_guarded_when_closed()
     test_closed_without_guard_is_red()
     test_closed_with_landed_fix_and_guard_is_green()
     test_a_closed_row_the_stamp_raised_with_fix_pr_and_guard_clears_the_gate()

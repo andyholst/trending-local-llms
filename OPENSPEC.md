@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **626**
+Active changes: **1** · archived: **627**
 
 ## Active changes
 
@@ -453,6 +453,7 @@ Active changes: **1** · archived: **626**
 | `pin-freshness-rides-the-scheduled-pipeline` | archived | #1093 | #1150 | [fleet-cadence](openspec/changes/archive/pin-freshness-rides-the-scheduled-pipeline/specs/fleet-cadence/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/pin-freshness-rides-the-scheduled-pipeline/proposal.md) |
 | `pip-tools-console-script-detection-1593` | archived | #1593 | #1566 | [pip-tools-detection](openspec/changes/archive/pip-tools-console-script-detection-1593/specs/pip-tools-detection/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/pip-tools-console-script-detection-1593/proposal.md) |
 | `pipeline-failure-diagnosis` | archived | #802 (measured: qa-validate master run 43088760321 red on `openspec-archive-check` — diagnosed only because a human opened the run page; the chain ended as issue #800 → fix PR #808 → guard `tests/test_openspec_archive_check.py`) | #811 | [alarms](openspec/changes/archive/pipeline-failure-diagnosis/specs/alarms/spec.md) | 13/13 | [proposal.md](openspec/changes/archive/pipeline-failure-diagnosis/proposal.md) |
+| `pipeline-failure-ledger-guards-1873` | archived | #1873 | #1874 | [pipeline-failure-ledger](openspec/changes/archive/pipeline-failure-ledger-guards-1873/specs/pipeline-failure-ledger/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/pipeline-failure-ledger-guards-1873/proposal.md) |
 | `pipeline-failure-rediagnose-820` | archived | #820 | #967 | [alarms](openspec/changes/archive/pipeline-failure-rediagnose-820/specs/alarms/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/pipeline-failure-rediagnose-820/proposal.md) |
 | `pipeline-failure-rediagnose-821` | archived | #821 | #974 | [alarms](openspec/changes/archive/pipeline-failure-rediagnose-821/specs/alarms/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/pipeline-failure-rediagnose-821/proposal.md) |
 | `pipeline-failure-rediagnose-822` | archived | #822 | #977 | [alarms](openspec/changes/archive/pipeline-failure-rediagnose-822/specs/alarms/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/pipeline-failure-rediagnose-822/proposal.md) |
