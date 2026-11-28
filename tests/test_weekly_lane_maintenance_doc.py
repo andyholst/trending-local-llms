@@ -122,6 +122,35 @@ def test_the_collaboration_doc_points_at_this_checklist() -> int:
     )
 
 
+def test_the_collaboration_doc_describes_the_perpetual_watch_loop() -> int:
+    """Issue #1880: §8 states the owner-started, perpetual, no-hand-merge CI/PR loop."""
+    if not COLLAB.is_file():
+        print("FAIL collaboration doc missing")
+        return 1
+    text = COLLAB.read_text(encoding="utf-8")
+    needles = (
+        "## 8. Perpetual CI/PR watch loop — a session cadence, not a timer",
+        "**PERPETUAL**",
+        "no Hermes cron",
+        "GitHub Actions `schedule:`",
+        "no second dispatcher",
+        "`LOOP_COMPLETE`",
+        "re-fetches `origin/master`",
+        "never hand-merges",
+        "`tll-implementer` → reviewer → tester → gate",
+        "stable/green board",
+        "only the owner stops the loop",
+    )
+    failed = 0
+    for needle in needles:
+        failed += check(needle in text, f"collaboration doc §8 states {needle!r}")
+    failed += check(
+        "Perpetual CI/PR watch loop — a session cadence, not a timer" in doc_text(),
+        "weekly maintenance doc cross-references the perpetual watch loop section",
+    )
+    return failed
+
+
 def main() -> int:
     global _FAIL
     _FAIL = 0
@@ -132,6 +161,7 @@ def main() -> int:
         test_the_pass_defines_the_drift_filing_path,
         test_the_pass_covers_roster_collab_board_and_record,
         test_the_collaboration_doc_points_at_this_checklist,
+        test_the_collaboration_doc_describes_the_perpetual_watch_loop,
     ):
         failed += fn()
     if failed:
