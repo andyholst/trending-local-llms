@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **629**
+Active changes: **1** · archived: **630**
 
 ## Active changes
 
@@ -136,6 +136,7 @@ Active changes: **1** · archived: **629**
 | `agent-work-host-only` | archived | #1055 | #1056 | [fleet-cadence](openspec/changes/archive/agent-work-host-only/specs/fleet-cadence/spec.md) | 4/5 · 1 blocked | [proposal.md](openspec/changes/archive/agent-work-host-only/proposal.md) |
 | `agents-8-engine-min-version-detector-rows` | archived | #1128 | #1151 | [agents-guard-registry](openspec/changes/archive/agents-8-engine-min-version-detector-rows/specs/agents-guard-registry/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/agents-8-engine-min-version-detector-rows/proposal.md) |
 | `agents-8-slice-resolution-row-1796` | archived | #1796 | #1877 | [agents-guard-registry](openspec/changes/archive/agents-8-slice-resolution-row-1796/specs/agents-guard-registry/spec.md) | 10/10 | [proposal.md](openspec/changes/archive/agents-8-slice-resolution-row-1796/proposal.md) |
+| `agents-auto-merge-hold-row-1709` | archived | #1709 | #1879 | [agents-auto-merge-hold-owed-row](openspec/changes/archive/agents-auto-merge-hold-row-1709/specs/agents-auto-merge-hold-owed-row/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/agents-auto-merge-hold-row-1709/proposal.md) |
 | `agents-collab-doc-guards-1841` | archived | #1841 | #1872 | [agents-collab-doc-owed-row](openspec/changes/archive/agents-collab-doc-guards-1841/specs/agents-collab-doc-owed-row/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/agents-collab-doc-guards-1841/proposal.md) |
 | `agents-file-findings-prepush-1806` | archived | #1806 | #1853 | [agents-prepush-guard-row](openspec/changes/archive/agents-file-findings-prepush-1806/specs/agents-prepush-guard-row/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/agents-file-findings-prepush-1806/proposal.md) |
 | `agents-md-blocked-box-rule` | archived | #635 | #849 | [rulebook](openspec/changes/archive/agents-md-blocked-box-rule/specs/rulebook/spec.md) | 3/3 | [proposal.md](openspec/changes/archive/agents-md-blocked-box-rule/proposal.md) |
