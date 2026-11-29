@@ -16,6 +16,9 @@ by a running planner session — **a cadence, not a timer**:
   these lanes, and do not edit an existing schedule. The only scheduled pipeline in the tree is the data gatherer; this pass is not that pipeline.
 - The pass never dispatches a CI pipeline, pushes `master`, or merges a PR. It reports drift and
   files small issues; `tll-implementer` writes the tree only when the planner names an issue.
+- Between passes the planner runs the perpetual CI/PR watch loop of §8,
+  "[Perpetual CI/PR watch loop — a session cadence, not a timer](fleet-collaboration.md)":
+  re-fetch, monitor, route RED, let `qa-validate` auto-merge GREEN, dispatch the next issue.
 
 ## The checklist
 

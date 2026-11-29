@@ -149,3 +149,27 @@ on ANY machine:
 A machine that goes away leaves its last signed comment as state, not a lock: the next reader
 takes the newest claim, checks the lease, and either resumes the handover or reports the drift to
 `tll-planner` on the issue thread. No timer ever advances the fleet.
+
+## 8. Perpetual CI/PR watch loop — a session cadence, not a timer
+
+The planner also runs a **perpetual CI/PR watch loop** inside the session the owner started with
+`hermes -p tll-planner chat`. The loop is **PERPETUAL**: no Hermes cron, no new
+GitHub Actions `schedule:`, no second dispatcher, no timer that declares it finished.
+`LOOP_COMPLETE` is never emitted while work remains. A stable/green board is a normal steady state,
+not a finish condition; only the owner stops the loop.
+
+Each tick is work the running planner performs, not a scheduled pipeline:
+
+1. **Re-fetch and re-read**: the planner re-fetches `origin/master`, records the sha and re-reads
+   the newest signed comments on each thread that carries state (§7).
+2. **Monitor and route**: read main and open-PR pipelines; a RED pipeline is routed to the lane
+   that owns it with a signed comment, and a running gate gets one status note, not a poll loop.
+3. **Merge GREEN at the exact head**: `qa-validate` auto-merge squashes a green PR. The planner
+   never hand-merges, never uses `--admin` and never pushes the base branch.
+4. **Dispatch the next actionable issue** through `tll-implementer` → reviewer → tester → gate,
+   with a signed dispatch on that issue's own thread and a twice-claimed, lease-checked branch.
+
+This is the same cadence-not-timer discipline as §6's weekly pass: both are work a planner session
+does when the owner starts it, never a cron or a new Actions schedule. The runnable weekly
+checklist is [`docs/weekly-lane-maintenance.md`](weekly-lane-maintenance.md); the loop above is what
+runs between those passes.
