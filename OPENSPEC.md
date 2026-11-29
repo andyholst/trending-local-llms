@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **632**
+Active changes: **1** · archived: **633**
 
 ## Active changes
 
@@ -269,6 +269,7 @@ Active changes: **1** · archived: **632**
 | `engine-name-case-warn` | archived | #645 | #899 | [engine-name-case-warning](openspec/changes/archive/engine-name-case-warn/specs/engine-name-case-warning/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/engine-name-case-warn/proposal.md) |
 | `ensure-image-corrupt-blob-fallback` | archived | #1118 — "ensure_image treats a published-but-undownloadable base tag as pullable" | #1119 | [agent-image-publish](openspec/changes/archive/ensure-image-corrupt-blob-fallback/specs/agent-image-publish/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/ensure-image-corrupt-blob-fallback/proposal.md) |
 | `env-int-empty-is-missing` | archived | #487 — pr-health: the sweep is red on every run | — | [env-settings](openspec/changes/archive/env-int-empty-is-missing/specs/env-settings/spec.md) | 10/10 | [proposal.md](openspec/changes/archive/env-int-empty-is-missing/proposal.md) |
+| `error-block-region-first-1578` | archived | #1578 | #1882 | [pipeline-failure-filing](openspec/changes/archive/error-block-region-first-1578/specs/pipeline-failure-filing/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/error-block-region-first-1578/proposal.md) |
 | `failure-shape-whole-block` | archived | #1175 | #1179 | [failure-shape-whole-block](openspec/changes/archive/failure-shape-whole-block/specs/failure-shape-whole-block/spec.md) | 12/12 | [proposal.md](openspec/changes/archive/failure-shape-whole-block/proposal.md) |
 | `fake-gh-marker-newline-contract` | archived | #1002 — "The fake-gh `issue create` stubs and the final-marker newline | #1003 | [fake-gh-marker-newline-contract](openspec/changes/archive/fake-gh-marker-newline-contract/specs/fake-gh-marker-newline-contract/spec.md) | 5/6 · 1 blocked | [proposal.md](openspec/changes/archive/fake-gh-marker-newline-contract/proposal.md) |
 | `fetch-base-before-any-work` | archived | #440 (filed first, with the rule-3c declaration) | — | [working-copy](openspec/changes/archive/fetch-base-before-any-work/specs/working-copy/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/fetch-base-before-any-work/proposal.md) |
