@@ -1,6 +1,7 @@
 # Proposal: rulebook-store-shape
 
 Issue: #1402
+PR: #1883
 
 ## Why
 
