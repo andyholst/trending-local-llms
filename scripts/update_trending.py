@@ -1097,6 +1097,12 @@ ENGINE_BACKEND = {
     "MLX-fast (Bonsai 2)": "Metal", "LiteRT": None, "WebLLM": None,
 }
 _METAL_HW = ("apple", "mac", "m1 ", "m2 ", "m3 ", "m4 ", "m5 ", "m6 ", "m1)", "m2)", "m3)", "m4)", "m5)", "m6)", "mlx")
+# A hardware string that names an Apple-silicon chip but no literal "Apple"/
+# "Mac" (e.g. "M4 Pro, 48GB unified memory"). Word-bounded so a part number such
+# as 'sxm4' can never read as a chip. Checked AFTER the NVIDIA/AMD guards and
+# BEFORE the single-backend engine lookup (issue #1885): SGLang -> CUDA used to
+# win over the _METAL_HW keyword fallback, putting an MPS-on-Mac row in CUDA.
+_BARE_APPLE_CHIP_RE = re.compile(r"\bm[1-6]\b", re.I)
 _CPU_HW = ("cpu", "intel", "amd ryzen", "ryzen", "epyc", "xeon", "threadripper", "no gpu", "raspberry", "arm64", "snapdragon")
 _CUDA_HW = ("rtx", "nvidia", "cuda", "geforce", "tesla", "a100", "h100", "l40", "aic",
             # DGX Spark / GB10 is NVIDIA Blackwell hardware; rows naming the box
@@ -1185,15 +1191,18 @@ def measurement_backend(e: dict, registry: dict | None = None) -> str:
     """Which backend table a measurement belongs to: CUDA, Metal, CPU or ROCm.
     Priority: explicit Apple hardware -> explicit CPU-only wording -> AMD GPU
     hardware (Radeon / RX / Strix Halo / ROCm / HIP ..., no NVIDIA token) ->
-    NVIDIA / CUDA hardware -> CPU hardware -> the engine registry when it names
-    ONE backend -> the built-in single-backend map -> GPU/Apple keywords in
-    hardware+quant -> CUDA (default until evidence says otherwise). AMD and
-    NVIDIA hardware are checked BEFORE the engine lookups because an engine can
-    be registered or mapped to one backend (TensorFold -> Metal, llama.cpp ->
-    CUDA) while a measurement still names the other vendor's hardware; AMD is
-    also before CPU because AMD GPU strings often carry the host CPU ('Ryzen 5
-    7600 + RX 7800 XT'). Apple hardware and explicit CPU-only wording keep their
-    higher priority, so a TensorFold-on-Mac row still renders as Metal. Pass
+    NVIDIA / CUDA hardware -> a bare Apple-silicon chip token (M1-M6) -> CPU
+    hardware -> the engine registry when it names ONE backend -> the built-in
+    single-backend map -> GPU/Apple keywords in hardware+quant -> CUDA (default
+    until evidence says otherwise). AMD and NVIDIA hardware are checked BEFORE
+    the engine lookups because an engine can be registered or mapped to one
+    backend (TensorFold -> Metal, llama.cpp -> CUDA) while a measurement still
+    names the other vendor's hardware; AMD is also before CPU because AMD GPU
+    strings often carry the host CPU ('Ryzen 5 7600 + RX 7800 XT'). Apple
+    hardware and explicit CPU-only wording keep their higher priority, so a
+    TensorFold-on-Mac row still renders as Metal; a bare Apple chip token is
+    likewise treated as high-priority hardware, so an SGLang-on-M4 row stays
+    Metal instead of losing to SGLang's CUDA registry entry (issue #1885). Pass
     the store's `engines` registry so a new registry-only engine (e.g. a
     Mac-only server) never falls through to the CUDA default."""
     hw = (" " + (e.get("hardware") or "") + " ").lower()
@@ -1205,6 +1214,12 @@ def measurement_backend(e: dict, registry: dict | None = None) -> str:
         return "ROCm"
     if is_nvidia_gpu(hw):
         return "CUDA"
+    # A bare Apple chip is high-priority hardware too, but only AFTER the AMD
+    # and NVIDIA guards: 'Bosgame M5' must stay ROCm and DGX/GB10 must stay
+    # CUDA. Placed before the engine lookup so a single-backend CUDA engine
+    # (SGLang) cannot steal an MPS-on-Apple-Silicon row (issue #1885).
+    if _BARE_APPLE_CHIP_RE.search(hw):
+        return "Metal"
     if any(k in hw for k in _CPU_HW) and not any(k in hw for k in _CUDA_HW):
         return "CPU"
     b = registry_backend(e.get("engine", ""), registry) or ENGINE_BACKEND.get(e.get("engine", ""))
