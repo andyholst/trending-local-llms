@@ -1343,14 +1343,20 @@ issue that skips a section is refused.
 
 The README is **generated**, not hand-maintained:
 
-- `data/models.json` — canonical store. One row per model with: id, name, full
-  name, HF link, license, params, type (LLM / GGUF / other), VRAM tier,
+- The store is persisted as **three files** (issue #689), and every reader reaches
+  them through `scripts/update_trending.py::load_store()` / `flatten_store()`,
+  which reconstructs the flat pre-split shape (models with inline `engines[]`)
+  from them: `data/models.json` — the CATALOG, one row per model with id, name,
+  full name, HF link, license, params, type (LLM / GGUF / other), VRAM tier,
   backend(s), **supported_engines** (list of engines the model is supported by),
-  and a list of **per-engine t/s measurements**, each with date, engine,
-  hardware, quant, and the engagement + source post URL of the newest post
-  supporting it. A measurement may also carry the **footprint of THAT run** —
-  optional `weight_gb`, `context_tokens`, `system_ram_min`, `storage_offload`,
-  `engine_min_version` (additive, never `required`, rule 3b) — because one
+  the per-model `engagement` aggregate and the top-level `engines` registry, and
+  NO inline per-engine t/s measurement list on a model row; `data/measurements.json`
+  — the per-engine t/s rows keyed by `model_id`, each with date, engine, hardware,
+  quant and `source_post`; `data/posts.json` — the engagement published once per
+  source post and referenced by measurement rows. A measurement may also carry the
+  **footprint of THAT run** — optional `weight_gb`, `context_tokens`,
+  `system_ram_min`, `storage_offload`, `engine_min_version` (additive, never
+  `required`, rule 3b) — because one
   model's quants fit different cards and its minimum engine build belongs to the
   engine that produced the figure, and the card-fit tables are built from that
   evidence (issue #337, #371). A footprint value must trace to the post its row cites:

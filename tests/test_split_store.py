@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+AGENTS = ROOT / "AGENTS.md"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import update_trending as UT  # noqa: E402
@@ -166,6 +167,38 @@ def test_refresh_bot_commits_the_split_files():
           "data/posts.json" in add_line, add_line)
 
 
+def _section4_first_bullet() -> str:
+    """The §4 FIRST bullet, read from the real rulebook (rule 6m — no fixture).
+
+    Start at the `## 4. Data store & regeneration model` heading and stop at the
+    `- scripts/update_trending.py` bullet, exactly the boundary the footprint pin
+    in test_measurement_footprint.py uses. Names-only counts are bound to this
+    region on purpose: `data/measurements.json` occurs TWICE whole-file (the #1395
+    §8 row at AGENTS.md:2363), so a global count would be wrong."""
+    text = AGENTS.read_text(encoding="utf-8")
+    start = text.index("\n## 4. Data store & regeneration model")
+    stop = text.index("\n- `scripts/update_trending.py`", start)
+    return text[start:stop]
+
+
+def test_rulebook_section4_names_the_split_store():
+    """§4's first bullet must teach the shipped three-file store (issue #689) and
+    the load_store()/flatten_store() seam every reader goes through. The stale
+    'canonical store' / 'per-engine t/s measurements' wording must be gone."""
+    bullet = _section4_first_bullet()
+    for needle, want in (
+        ("`data/models.json`", 1),
+        ("`data/measurements.json`", 1),
+        ("`data/posts.json`", 1),
+        ("load_store()", 1),
+        ("flatten_store()", 1),
+        ("per-engine t/s measurements", 0),
+        ("canonical store", 0),
+    ):
+        got = bullet.count(needle)
+        check(f"agents §4 first bullet: {needle!r} occurs {want}x", got == want,
+              f"got {got}")
+
 
 def main() -> int:
     test_split_pulls_counters_off_rows()
@@ -176,6 +209,7 @@ def main() -> int:
     test_validate_split_flatten_is_green()
     test_shipped_split_matches_flat_store()
     test_refresh_bot_commits_the_split_files()
+    test_rulebook_section4_names_the_split_store()
     print(f"\nPASSED {_PASS} | FAILED {_FAIL}")
     return 1 if _FAIL else 0
 

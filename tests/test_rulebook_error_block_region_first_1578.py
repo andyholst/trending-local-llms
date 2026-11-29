@@ -6,6 +6,8 @@ stale "log order" claims. This module pins those exact bytes AND drives the REAL
 `scripts/pipeline_failure_issue.py::extract_error_block` on the repo's real planted log, so the
 documentation and the behaviour it describes are locked together. RED against the base blob, where
 line 940 still carried `always presented in log order` and the §8 row `the block keeps log order`.
+The §8 row is found by its unique clause text, not by an absolute whole-file line: an approved
+insertion in §4 (issue #1402) shifts §8 down without changing a byte of it.
 """
 from __future__ import annotations
 
@@ -35,6 +37,12 @@ S8_CLAUSE = (
 )
 OLD_NEEDLES = ("always presented in log order", "the block keeps log order", "keeps log order")
 
+#: Derived from the approved rulebook board, not from an absolute line number: the
+#: clause sits this far inside §8 and §8's own length is byte-stable on base and head.
+#: An insertion BEFORE §8 is tolerated; an edit INSIDE §8 still fails this module.
+S8_CLAUSE_OFFSET_IN_SECTION = 156
+S8_SECTION_LINES = 239
+
 
 def test_rulebook_names_region_first_at_both_approved_anchors() -> None:
     print("\n#1578: rule 6r:940 and the §8 guard row name region-first, never log order")
@@ -43,17 +51,31 @@ def test_rulebook_names_region_first_at_both_approved_anchors() -> None:
     check("§6r line 940 is the approved AFTER fence byte-for-byte",
           len(lines) > 940 and lines[939] == S6R_AFTER,
           lines[939][:200] if len(lines) > 940 else "")
-    check("§8 line 2448 carries the approved region-first clause",
-          len(lines) > 2448 and S8_CLAUSE in lines[2447],
-          lines[2447][-300:] if len(lines) > 2448 else "")
+    h8 = next((i for i, line in enumerate(lines)
+               if line.startswith("## 8. Regression guards")), None)
+    check("§8 heading is present", h8 is not None, "")
+    clause_rows = [i for i, line in enumerate(lines) if S8_CLAUSE in line]
+    check("the approved §8 region-first clause appears exactly once",
+          len(clause_rows) == 1, str(clause_rows))
+    row = clause_rows[0] if clause_rows else -1
+    check("the clause row is INSIDE §8 (content anchor, not an absolute line)",
+          h8 is not None and row > h8, f"§8 heading={h8} row={row}")
     check("the §8 row keeps 'never raw log-order chatter'",
-          len(lines) > 2448 and "never raw log-order chatter" in lines[2447], "")
+          row >= 0 and "never raw log-order chatter" in lines[row], "")
     for needle in OLD_NEEDLES:
         check(f"stale needle {needle!r} is gone", not any(needle in line for line in lines), needle)
-    check("the §8 row keeps its four pipes", lines[2447].count("|") == 4,
-          str(lines[2447].count("|")))
-    check("no line inserted or deleted (no section drift)",
-          len(lines) == 2530 and raw.count(b"\n") == 2529,
+    check("the §8 row keeps its four pipes", row >= 0 and lines[row].count("|") == 4,
+          str(lines[row].count("|")) if row >= 0 else "no row")
+    s8_end = next((i for i in range((h8 or 0) + 1, len(lines))
+                   if lines[i].startswith("## ")), len(lines))
+    check("no §8 section drift (clause offset inside §8)",
+          row - (h8 or 0) == S8_CLAUSE_OFFSET_IN_SECTION,
+          f"offset={row - (h8 or 0)} expected={S8_CLAUSE_OFFSET_IN_SECTION}")
+    check("no §8 section drift (section length)",
+          s8_end - (h8 or 0) == S8_SECTION_LINES,
+          f"length={s8_end - (h8 or 0)} expected={S8_SECTION_LINES}")
+    check("the line split is consistent with the file's LFs",
+          len(lines) - 1 == raw.count(b"\n"),
           f"{len(lines)} lines, {raw.count(bytes([10]))} LF")
     check("the file still ends with 0a", raw.endswith(b"\n"), "")
 
