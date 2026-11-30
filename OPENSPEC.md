@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **635**
+Active changes: **1** · archived: **636**
 
 ## Active changes
 
@@ -389,6 +389,7 @@ Active changes: **1** · archived: **635**
 | `live-free-tier-verification-1226` | archived | #1226 | #1227 | [fleet-model-chain](openspec/changes/archive/live-free-tier-verification-1226/specs/fleet-model-chain/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/live-free-tier-verification-1226/proposal.md) |
 | `live-smoke-merge-gate-claim` | archived | #1033 | #1135 | [architecture-job-behaviour-claim](openspec/changes/archive/live-smoke-merge-gate-claim/specs/architecture-job-behaviour-claim/spec.md) | 10/11 · 1 blocked | [proposal.md](openspec/changes/archive/live-smoke-merge-gate-claim/proposal.md) |
 | `local-endpoint-probe-1352` | archived | #1352 | #1353 | [local-endpoint-probe](openspec/changes/archive/local-endpoint-probe-1352/specs/local-endpoint-probe/spec.md) | 9/10 · 1 blocked | [proposal.md](openspec/changes/archive/local-endpoint-probe-1352/proposal.md) |
+| `mac-word-bound-cpu-only-1887` | archived | #1887 | #1888 | [measurement-backend](openspec/changes/archive/mac-word-bound-cpu-only-1887/specs/measurement-backend/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/mac-word-bound-cpu-only-1887/proposal.md) |
 | `make-hop-reachability-both-spellings-1596` | archived | #1596 | #1614 | [no-bare-host-python](openspec/changes/archive/make-hop-reachability-both-spellings-1596/specs/no-bare-host-python/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/make-hop-reachability-both-spellings-1596/proposal.md) |
 | `mark-untraceable-engine-build-prose-unverified` | archived | #883 | #1101 | [data-gap-analysis](openspec/changes/archive/mark-untraceable-engine-build-prose-unverified/specs/data-gap-analysis/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/mark-untraceable-engine-build-prose-unverified/proposal.md) |
 | `marker-written-outside-registry` | archived | #474 | — | [bot-markers](openspec/changes/archive/marker-written-outside-registry/specs/bot-markers/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/marker-written-outside-registry/proposal.md) |
