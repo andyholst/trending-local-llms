@@ -1097,6 +1097,11 @@ ENGINE_BACKEND = {
     "MLX-fast (Bonsai 2)": "Metal", "LiteRT": None, "WebLLM": None,
 }
 _METAL_HW = ("apple", "mac", "m1 ", "m2 ", "m3 ", "m4 ", "m5 ", "m6 ", "m1)", "m2)", "m3)", "m4)", "m5)", "m6)", "mlx")
+# Explicit Apple/Mac hardware. Word-bounded on purpose: the raw substring
+# "mac" also occurs in the ordinary word "machine", so a row saying
+# "CPU-only machine (no GPU)" never reached _CPU_ONLY_RE and rendered Metal
+# (issue #1887). MacBook/macOS are whole words of their own and stay Metal.
+_APPLE_HW_RE = re.compile(r"\bapple\b|\bmac(?:book|os)?\b", re.I)
 # A hardware string that names an Apple-silicon chip but no literal "Apple"/
 # "Mac" (e.g. "M4 Pro, 48GB unified memory"). Word-bounded so a part number such
 # as 'sxm4' can never read as a chip. Checked AFTER the NVIDIA/AMD guards and
@@ -1206,7 +1211,7 @@ def measurement_backend(e: dict, registry: dict | None = None) -> str:
     the store's `engines` registry so a new registry-only engine (e.g. a
     Mac-only server) never falls through to the CUDA default."""
     hw = (" " + (e.get("hardware") or "") + " ").lower()
-    if "apple" in hw or "mac" in hw:
+    if _APPLE_HW_RE.search(hw):
         return "Metal"
     if _CPU_ONLY_RE.search(hw):
         return "CPU"
