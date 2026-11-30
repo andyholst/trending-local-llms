@@ -1,4 +1,5 @@
 Issue: #1887
+PR: #1888
 
 # Proposal: mac-word-bound-cpu-only-1887
 
