@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **636**
+Active changes: **1** · archived: **637**
 
 ## Active changes
 
@@ -210,6 +210,7 @@ Active changes: **1** · archived: **636**
 | `code-review-refusal-names-its-cost` | archived | #278 | — | [code-review-scan](openspec/changes/archive/code-review-refusal-names-its-cost/specs/code-review-scan/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/code-review-refusal-names-its-cost/proposal.md) |
 | `code-review-secrets-contract` | archived | #278 | — | [code-review-scan](openspec/changes/archive/code-review-secrets-contract/specs/code-review-scan/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/code-review-secrets-contract/proposal.md) |
 | `comment-monitor-cron-1243` | archived | #1243 | #1244 | [agent-coordination](openspec/changes/archive/comment-monitor-cron-1243/specs/agent-coordination/spec.md) | 5/6 | [proposal.md](openspec/changes/archive/comment-monitor-cron-1243/proposal.md) |
+| `comment-watch-baseline-1893` | archived | #1893 | #1894 | [cron-baseline](openspec/changes/archive/comment-watch-baseline-1893/specs/cron-baseline/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/comment-watch-baseline-1893/proposal.md) |
 | `comment-watch-trigger-1243` | archived | #1243 (owner directive 2026-11-22) | #1244 | [agent-coordination](openspec/changes/archive/comment-watch-trigger-1243/specs/agent-coordination/spec.md) | 6/7 | [proposal.md](openspec/changes/archive/comment-watch-trigger-1243/proposal.md) |
 | `commit-authorship-guard` | archived | #317 | — | [commit-authorship](openspec/changes/archive/commit-authorship-guard/specs/commit-authorship/spec.md) | 10/10 | [proposal.md](openspec/changes/archive/commit-authorship-guard/proposal.md) |
 | `commit-engine-meta-fixture` | archived | #505 | — | [engine-meta-fixture-committed](openspec/changes/archive/commit-engine-meta-fixture/specs/engine-meta-fixture-committed/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/commit-engine-meta-fixture/proposal.md) |
