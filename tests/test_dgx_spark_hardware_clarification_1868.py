@@ -10,13 +10,16 @@ monkeypatch and no mocked business logic. It asserts:
     substring (rule-3b additive-only: append, never replace or shrink);
   * the appended clarification names the NVIDIA DGX Spark (GB10) and cites the
     sibling post whose rows carry the identical figures;
-  * EVERY other measurement value in the whole store is byte-for-byte the
-    base value (a digest with only these two hardware fields normalised), and
-    neither sibling store file moved;
+  * EVERY other measurement value in the whole store is the pre-change value:
+    with only these two hardware fields normalised to a placeholder the
+    measurements digest is the SAME as on the pre-change store, and the two
+    sibling store files are pinned to THIS PR's refreshed head (see the pin
+    comments for exactly what the refresh moved);
   * the two rows' other fields are unchanged;
   * both rows still classify CUDA (PR #1867's guard stays green).
 
-RED on base 3c00bf44 (no clarification), GREEN on the head that appends it.
+RED when any value outside the two clarified hardware strings moves; GREEN when
+the store carries the clarification and the pins are the refreshed head's.
 
 Run:  python3 tests/test_dgx_spark_hardware_clarification_1868.py   or   make test
 """
@@ -56,13 +59,18 @@ NVIDIA_TOKEN = "NVIDIA DGX Spark (GB10)"
 SIBLING_POST = "niklaslenz_ai/status/2111204284453044383"
 SIBLING_LABEL = "NVIDIA DGX Spark (one)"
 
-# Pinned from the untouched base 3c00bf44: a digest of the WHOLE measurements
-# store with ONLY these two hardware fields normalised to a placeholder, so it
-# is identical on base and on the corrected head. Any other value change moves
-# it and reddens the guard.
+# Pinned from this PR's refreshed head 21d1c453 (2026-12-03), not from the base:
+# EXPECTED_OTHERS_DIGEST is a digest of the WHOLE measurements store with ONLY
+# these two hardware fields normalised to a placeholder — it is identical to the
+# pre-change store, so the clarification is the ONLY measurement value the refresh
+# moved. EXPECTED_MODELS_DIGEST / EXPECTED_POSTS_DIGEST are this head's whole-file
+# bytes: the refresh legitimately rewrote them (8 models' engagement rollups and the
+# generated_utc stamp in models.json; a re-serialisation of posts.json whose
+# canonical content is unchanged). They move when the data moves, not when the
+# clarification does.
 EXPECTED_OTHERS_DIGEST = "d574b5b9e389936a121f448901f4ef9fbec345e8980ab7317f6e351a19853598"
-EXPECTED_MODELS_DIGEST = "fc5abc2d224f515ac553f9ddf5384f0771ef4a529553fc6fcddec853aad5b220"
-EXPECTED_POSTS_DIGEST = "d5a76e3b0bcd9d115d7fbc0c65fe22f795bdb654bda7f27e4b41cbd6aeaf9877"
+EXPECTED_MODELS_DIGEST = "e900a730501f4a9a232bc521be77ecabb0f58457c52643a2a6fdcfd93bf0bfc9"
+EXPECTED_POSTS_DIGEST = "8d551631415c171cef82b6d9c805a4a4f0f17fca68f602b7ed99dbfe4940a30d"
 
 # Every non-hardware field of the two rows, pinned from base.
 EXPECTED_FIELDS = {
