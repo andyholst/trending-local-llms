@@ -41,15 +41,16 @@
       "at": "2026-11-21T20:14:30Z",
       "endpoint": "https://inference-api.nousresearch.com/v1",
       "models": 415,
-      "free_count": 5,
+      "free_count": 6,
       "free_ids": [
         "meituan/longcat-2.5:free",
         "tencent/hy4-flash:free",
         "qwen/qwen4-max:free",
         "upstage/solar-mini4:free",
-        "stepfun/step-3.7-flash:free"
+        "stepfun/step-3.7-flash:free",
+        "upstage/solar-mini-4-5:free"
       ],
-      "how": "GET /v1/models answered HTTP 200 with 415 models; the Nous portal OAuth credential was passed by NAME in-process (never printed); the payload was saved outside the repo. All five `:free` ids and their context_length values match the free steps below, so the refresh seam correctly wrote nothing (issue #1226)."
+      "how": "GET /v1/models answered HTTP 200 with 415 models; the Nous portal OAuth credential was passed by NAME in-process (never printed); the payload was saved outside the repo. That 2026-11-21 read carried five `:free` ids; the 2026-12-03 refresh (see refresh_history) added upstage/solar-mini-4-5:free and retired tencent/hy4-flash:free and upstage/solar-mini4:free. This list is the union of both reads so every CURRENT free step is named and no recorded id is lost (rule 3b: a value may only be ADDED) — the sixth id is not claimed to have been in the 2026-11-21 payload (issue #1226)."
     },
     "refresh_history": [
       {
