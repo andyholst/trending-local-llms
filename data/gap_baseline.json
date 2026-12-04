@@ -1,5 +1,16 @@
 {
-  "as_of": "2026-11-17T08:25:02Z",
+  "as_of": "2026-12-03T19:11:24Z",
+  "judged": {
+    "context_tokens": "2026-11-17T17:16:58Z",
+    "cpu": "2026-11-27T16:58:51Z",
+    "engine_min_version": "2026-11-17T17:16:58Z",
+    "measurement-identity": "2026-11-17T17:16:58Z",
+    "nvidia": "2026-11-27T16:58:51Z",
+    "stale_last_seen": "2026-11-27T16:02:42Z",
+    "storage_offload": "2026-11-17T17:16:58Z",
+    "system_ram_min": "2026-11-17T17:16:58Z",
+    "weight_gb": "2026-11-17T17:16:58Z"
+  },
   "signature": [
     "missing:context_tokens",
     "missing:engine_min_version",
@@ -12,7 +23,10 @@
     "reask_estimate:system_ram_min",
     "reask_estimate:weight_gb",
     "refused:measurement-identity",
+    "stale_last_seen",
     "starved_leg:amd",
+    "starved_leg:cpu",
+    "starved_leg:nvidia",
     "unstructured:context_tokens",
     "unstructured:engine_min_version",
     "unstructured:storage_offload",

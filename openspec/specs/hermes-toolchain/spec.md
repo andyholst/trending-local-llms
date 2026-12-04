@@ -20,7 +20,7 @@ The repository SHALL name the same Hermes agent release in the Makefile's `HERME
 
 - **Given** the Makefile and Dockerfile after the raise
 - **When** the install pin guard compares the two version defaults
-- **Then** both name `0.23.4` and the Dockerfile still forwards the pin into the build seam
+- **Then** both name `0.23.6` and the Dockerfile still forwards the pin into the build seam
 - **Test:** tests/test_install_hermes_ci.py::test_the_version_pin_has_one_definition_across_the_two_files
 
 ### Requirement: The channel fixture is recorded through the one seam
