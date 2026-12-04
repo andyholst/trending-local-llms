@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +71,11 @@ def test_watcher():
         check("the cursor never moves backwards", CW.load_cursor(state, NOW) == "2026-11-22T02:30:00Z")
 
 
+def _parse_cursor(value: str) -> datetime:
+    """Parse a cursor `scripts/comment_monitor.since()` writes: `YYYY-MM-DDTHH:MM:SSZ`."""
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
 def test_cron_monitor():
     import tempfile
     calls = []
@@ -81,8 +86,23 @@ def test_cron_monitor():
 
     with tempfile.TemporaryDirectory() as td:
         cursor = Path(td) / "cursor.json"
+        # The baseline is RELATIVE TO THE RUN DATE: `since()` writes now - 1 day,
+        # so the expectation is computed, never a literal month. A frozen date here
+        # reddens every PR (issue #1893); the two-hour window absorbs a run that
+        # crosses midnight without giving up the one-day check.
+        before = datetime.now(timezone.utc)
         baseline = CW_MON.since(cursor)
-        check("monitor baselines the cursor once", cursor.exists() and baseline.startswith("2026-11-"))
+        baseline_at = _parse_cursor(baseline)
+        window_lo = before - timedelta(hours=25)
+        window_hi = before - timedelta(hours=23)
+        check("monitor baselines the cursor once",
+              cursor.exists() and window_lo <= baseline_at <= window_hi,
+              f"baseline={baseline!r}, expected one day before "
+              f"{before:%Y-%m-%dT%H:%M:%SZ}")
+        again = CW_MON.since(cursor)
+        stored = json.loads(cursor.read_text(encoding="utf-8"))["since"]
+        check("a second since() is idempotent (the cursor is written once)",
+              again == baseline and stored == baseline, str(again))
         ids = CW_MON.comment_ids("andyholst/trending-local-llms", "2026-11-21T03:00:00Z", fake_runner)
         check("monitor emits sorted IDs only", ids == ["1", "3"], str(ids))
         check("monitor queries newest-first (no oldest-100 trap)",
