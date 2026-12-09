@@ -14,12 +14,16 @@ Wired into `make test` (rule 6d).
 """
 from __future__ import annotations
 
+import copy
+import http.server
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 from wiring import wired  # noqa: E402  (issues #176/#192)
@@ -552,6 +556,90 @@ def test_verification_record_refusals_are_red():
         check(f"refused: {name}", bool(verification_problems(scratch)), name)
 
 
+# ---------------------------------------------------------------- free-tier refresh (issue #1895)
+
+
+class _RefreshHandler(http.server.BaseHTTPRequestHandler):
+    payload: dict = {}
+
+    def do_GET(self):
+        if self.path.endswith("/models"):
+            body = json.dumps(self.payload).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(body)
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+    def log_message(self, format, *args):
+        pass
+
+
+def _refresh_server(payload: dict):
+    _RefreshHandler.payload = payload
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _RefreshHandler)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/v1"
+
+
+def test_a_refresh_extends_the_verification_record_truthfully():
+    """Issue #1895: the seam extends the dated verification record so every current
+    free step is named when the refresh writes."""
+    shipped = json.loads(CHAIN.read_text(encoding="utf-8"))
+    SHIPPED_FREE = F.free_steps(shipped)
+    live_free = [(mid, ctx) for mid, ctx in SHIPPED_FREE] + [("newlab/new-model:free", 55555)]
+    payload = {"object": "list",
+               "data": [{"id": mid, "context_length": ctx} for mid, ctx in live_free]
+                         + [{"id": "deepseek/deepseek-v4-flash-0731", "context_length": 1048576}]}
+    plant_verified = copy.deepcopy(shipped["measured"]["verified"])
+    plant_verified["free_ids"] = [mid for mid in plant_verified["free_ids"]
+                                  if mid != "stepfun/step-3.7-flash:free"]
+    plant_verified["free_count"] = len(plant_verified["free_ids"])
+    with tempfile.TemporaryDirectory() as td:
+        srv, url = _refresh_server(payload)
+        try:
+            root = Path(td)
+            (root / "scripts").mkdir(parents=True)
+            (root / "agents").mkdir(parents=True)
+            shutil.copy(ROOT / "Makefile", root / "Makefile")
+            shutil.copy(ROOT / "scripts" / "free_model_refresh.py", root / "scripts" / "free_model_refresh.py")
+            shutil.copy(ROOT / "scripts" / "require_env.py", root / "scripts" / "require_env.py")
+            planted = copy.deepcopy(shipped)
+            planted["base_url"] = url
+            planted["measured"]["verified"] = plant_verified
+            (root / "agents" / "model_chain.json").write_text(json.dumps(planted, indent=2) + "\n", encoding="utf-8")
+            env = dict(os.environ)
+            env["NOUS_API_KEY"] = "present-not-measured"
+            proc = subprocess.run(
+                [sys.executable, str(root / "scripts" / "free_model_refresh.py"), "--root", str(root), "--write"],
+                cwd=str(root), capture_output=True, text=True, env=env)
+            out = proc.stdout + proc.stderr
+            check("the refresh exits 0", proc.returncode == 0, out[-200:])
+            data = json.loads((root / "agents" / "model_chain.json").read_text(encoding="utf-8"))
+            v = data["measured"]["verified"]
+            current = {e["model"] for e in data["chain"] if e.get("role") in ("primary", "fallback")}
+            recorded = v.get("free_ids") or []
+            check("every current free step is recorded", current <= set(recorded), str(sorted(current)))
+            check("the new id is recorded as a current free step",
+                  "newlab/new-model:free" in recorded, str(recorded))
+            check("free_count matches the recorded ids", v.get("free_count") == len(recorded), str(v))
+            check("retired ids are retained in the record",
+                  all(mid in recorded for mid in ("meituan/longcat-2.5:free", "qwen/qwen4-max:free")),
+                  str(recorded))
+            check("at/models/endpoint/previous_read are unchanged",
+                  v.get("at") == "2026-11-21T20:14:30Z" and v.get("models") == 415
+                  and v.get("endpoint") == "https://inference-api.nousresearch.com/v1"
+                  and data["measured"]["previous_read"] == shipped["measured"]["previous_read"],
+                  str(v)[:120])
+            check("the extended record passes the shipped verification gate",
+                  not verification_problems(data), "; ".join(verification_problems(data)))
+        finally:
+            srv.shutdown()
+
+
 def test_the_gate_is_wired_where_it_bites():
     """Rule 6m: the check runs in `make lint` (qa-validate + the fix loop) and the suite runs it."""
     mk = (ROOT / "Makefile").read_text()
@@ -665,6 +753,7 @@ def main() -> int:
     test_the_shipped_chain_renders_every_lane_config_and_the_gate_is_green()
     test_the_chain_records_its_live_free_tier_verification()
     test_verification_record_refusals_are_red()
+    test_a_refresh_extends_the_verification_record_truthfully()
     test_every_free_step_comes_before_the_paid_last_resort()
     test_the_local_tier_is_guarded_like_every_other_tier()
     test_a_nous_step_carrying_base_url_or_key_env_is_refused()
