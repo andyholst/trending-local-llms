@@ -1,6 +1,7 @@
 # Raise the pinned Hermes agent version to the upstream channel (v1.0.0)
 
 **Issue:** #1897 (this issue), complementing #1889 (the already-filed 0.23.4→0.23.6 pin-lag issue, now superseded by the 0.23.6→1.0.0 drift)
+PR: #1898
 **Capability:** `hermes-toolchain` (the install pin contract: `HERMES_VERSION`/`ARG HERMES_VERSION`/`tests/fixtures/hermes_releases_latest.json`, rule 6k / issue #218)
 
 ## Why
