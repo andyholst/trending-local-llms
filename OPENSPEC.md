@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **638**
+Active changes: **1** · archived: **639**
 
 ## Active changes
 
@@ -317,6 +317,7 @@ Active changes: **1** · archived: **638**
 | `footprint-readback-store-gate-788` | archived | #788 — "Stored footprint values their captured source posts nowhere state are surfaced but never repaired". | #933 | [validate-source-post-readback](openspec/changes/archive/footprint-readback-store-gate-788/specs/validate-source-post-readback/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/footprint-readback-store-gate-788/proposal.md) |
 | `force-flag-parsing` | archived | #227 — `tech-debt: FORCE=0 forces: any non-empty value is truthy to make` | — | [force-flag](openspec/changes/archive/force-flag-parsing/specs/force-flag/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/force-flag-parsing/proposal.md) |
 | `forward-github-token-to-test-container` | archived | #1095 | #1100 | [test-container](openspec/changes/archive/forward-github-token-to-test-container/specs/test-container/spec.md) | 3/3 | [proposal.md](openspec/changes/archive/forward-github-token-to-test-container/proposal.md) |
+| `free-tier-refresh-free-ids-1895` | archived | #1895 | #1896 | [fleet-model-chain](openspec/changes/archive/free-tier-refresh-free-ids-1895/specs/fleet-model-chain/spec.md) | 4/4 | [proposal.md](openspec/changes/archive/free-tier-refresh-free-ids-1895/proposal.md) |
 | `freshness-alarm-window-follows-cadence` | archived | #1031 | #1034 | [alarms](openspec/changes/archive/freshness-alarm-window-follows-cadence/specs/alarms/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/freshness-alarm-window-follows-cadence/proposal.md) |
 | `gap-files-once-per-dimension` | archived | #472 (the measured re-file loop) | — | [data-gap-baseline](openspec/changes/archive/gap-files-once-per-dimension/specs/data-gap-baseline/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/gap-files-once-per-dimension/proposal.md) |
 | `gap-reader-drops-refused-misattribution` | archived | #1007 | #1117 | [data-gap-analysis](openspec/changes/archive/gap-reader-drops-refused-misattribution/specs/data-gap-analysis/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/gap-reader-drops-refused-misattribution/proposal.md) |

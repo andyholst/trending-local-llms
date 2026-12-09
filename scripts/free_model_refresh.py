@@ -176,6 +176,29 @@ def refresh_chain(data: dict, live_free: list[dict], stamp: str) -> tuple[dict |
                        f"suffix, every free `model` id below present in that payload with the "
                        f"`context_length` quoted below.")
     measured["refresh_history"] = history
+
+    # Issue #1895: keep the dated verification record truthful about the union the refresh
+    # just wrote — every CURRENT free step must be named, and the count must match the ids.
+    # The record's dated read (at/models/endpoint/previous_read) is left untouched (rule 3b:
+    # retired ids stay in the recorded set).
+    verified = (data.get("measured") or {}).get("verified")
+    new_free_ids = [str(e.get("model")) for e in new_free if isinstance(e.get("model"), str)]
+    if isinstance(verified, dict) and verified.get("free_ids"):
+        recorded = list(verified["free_ids"])
+        recorded_set = set(recorded)
+        additions = [mid for mid in new_free_ids if mid not in recorded_set]
+        if additions:
+            union = recorded + additions
+            extended = dict(verified)
+            extended["free_ids"] = union
+            extended["free_count"] = len(union)
+            extended["how"] = (str(extended.get("how", "")).rstrip()
+                               + f" The union was extended by the refresh at {stamp}: "
+                               f"{len(additions)} id(s) added to the recorded set "
+                               f"({', '.join(additions)}) — every current free step is recorded.")
+            measured["verified"] = extended
+            changes.append(f"verification record extended: {len(additions)} id(s) added ({', '.join(additions)})")
+
     new_data["measured"] = measured
     return new_data, changes
 
