@@ -1269,365 +1269,6 @@
       "source_post": "https://lightbrd.com/sudoingX/status/2045170387265392783"
     }
   ],
-  "qwen3.6-35b-a3b": [
-    {
-      "engine": "Ollama",
-      "tps": "61",
-      "hardware": "MacBook Pro M4 Pro 48GB (Apple Silicon, unified memory)",
-      "quant": "q4_K_M (qwen3.6:35b-a3b-q4_K_M), 23GB on disk, 24GB loaded",
-      "date": "2026-11-09",
-      "source_post": "https://lightbrd.com/StevenMatison/status/2119864841817223188",
-      "weight_gb": "23GB"
-    },
-    {
-      "engine": "Kapitsa",
-      "tps": "154",
-      "hardware": "MacBook Pro M4 Pro 48GB unified memory (Apple Silicon)",
-      "quant": "4-bit; with DFlash2 speculative decoding",
-      "date": "2026-10-27",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2114926668015951937",
-      "system_ram_min": "48GB unified memory"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "3.47",
-      "hardware": "CPU-only machine (no GPU)",
-      "quant": "Bolt model, llama.cpp with the drafter disabled",
-      "date": "2026-10-26",
-      "source_post": "https://lightbrd.com/CCIE4K/status/2114116609933721654"
-    },
-    {
-      "engine": "PyTorch",
-      "tps": "61.3",
-      "hardware": "Apple M3 Ultra (MPS backend, torch.compile)",
-      "quant": "BF16, PyTorch 2.15 MPS Metal kernels; up from 9.4 tok/s on 2.14",
-      "date": "2026-10-26",
-      "source_post": "https://lightbrd.com/AIQuanting/status/2114781884144370049",
-      "engine_min_version": "PyTorch 2.15 (MPS)"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "120",
-      "date": "2026-10-26",
-      "hardware": "NVIDIA GPU (card not named in the post)",
-      "quant": "MTP enabled, Q8 KV cache, mmproj offload; 262,144-token context",
-      "context_tokens": "262144",
-      "engine_min_version": "MTP enabled, Q8 KV cache, mmproj offload",
-      "source_post": "https://lightbrd.com/reponsedalarabi/status/2114766815653990805"
-    },
-    {
-      "engine": "vLLM",
-      "tps": "309",
-      "hardware": "RTX 5090 32GB",
-      "quant": "dense int4 27B (Qwen3.8-27B) 75.8 vs Marlin 77.1 on the same card; 35B MoE 309 tok/s with Humming vs 292 with Marlin",
-      "date": "2026-10-25",
-      "source_post": "https://lightbrd.com/witcheer/status/2114259758169432567",
-      "engine_min_version": "vLLM 0.32.0, --linear-backend humming"
-    },
-    {
-      "engine": "oMLX",
-      "tps": "123",
-      "hardware": "Apple Silicon M3 Max 36GB",
-      "quant": "MoE decode, oMLX",
-      "date": "2026-10-25",
-      "source_post": "https://lightbrd.com/ai_hakase_/status/2114163034922930455"
-    },
-    {
-      "engine": "Kapitsa",
-      "tps": "123",
-      "hardware": "Apple Silicon M3 Max 36GB",
-      "quant": "MoE decode, Kapitsa",
-      "date": "2026-10-25",
-      "source_post": "https://lightbrd.com/ai_hakase_/status/2114163034922930455"
-    },
-    {
-      "engine": "OpenVINO",
-      "tps": "30",
-      "hardware": "LattePanda Sigma 2 single-board computer (Intel Core Ultra X7 358H, Arc B390 graphics, up to 64GB LPDDR5X-8533)",
-      "quant": "INT4",
-      "date": "2026-10-24",
-      "source_post": "https://lightbrd.com/AIQuanting/status/2113876566547845590",
-      "system_ram_min": "64GB LPDDR5X (up to 59GB usable for AI work)"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "64",
-      "hardware": "DGX Spark (GB10)",
-      "quant": "MTP speculative decoding off",
-      "date": "2026-10-24",
-      "source_post": "https://lightbrd.com/jmurillocode/status/2091598658425004160"
-    },
-    {
-      "engine": "Ollama",
-      "tps": "1.34",
-      "hardware": "CPU-only machine (no GPU)",
-      "quant": "Ollama default build with its default drafter (MTP) enabled",
-      "date": "2026-10-24",
-      "engine_min_version": "Ollama with the default drafter (MTP) on",
-      "source_post": "https://lightbrd.com/CCIE4K/status/2114116609933721654"
-    },
-    {
-      "engine": "vLLM",
-      "tps": "143",
-      "hardware": "RTX 5090 32GB (one owner's benchmark)",
-      "quant": "NVFP4 (4-bit floats)",
-      "date": "2026-10-24",
-      "source_post": "https://lightbrd.com/0xaqt/status/2114002977413345358",
-      "weight_gb": "NVFP4"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "96.63",
-      "hardware": "NVIDIA RTX Spark laptop 128GB (ARM64, Windows 11 on ARM)",
-      "quant": "Q4_K_M (llama.cpp, RTX Spark laptop); AIPerf coding speed bench, third-party table quoted in the post",
-      "date": "2026-10-24",
-      "source_post": "https://lightbrd.com/urs69141/status/2114126182899666972",
-      "system_ram_min": "128GB"
-    },
-    {
-      "engine": "oMLX",
-      "tps": "127",
-      "hardware": "2024 MacBook Pro M4 Pro, 48GB unified memory",
-      "quant": "4-bit + DFlash2 speculative decoding (same reported benchmark)",
-      "date": "2026-10-23",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
-      "system_ram_min": "48GB unified memory",
-      "engine_min_version": "oMLX with DFlash2 draft"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "69",
-      "hardware": "2024 MacBook Pro M4 Pro, 48GB unified memory",
-      "quant": "4-bit + MTP speculative decoding (same reported benchmark)",
-      "date": "2026-10-23",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
-      "system_ram_min": "48GB unified memory",
-      "engine_min_version": "llama.cpp with MTP",
-      "weight_gb": "4-bit"
-    },
-    {
-      "engine": "Ollama",
-      "tps": "89",
-      "hardware": "MacBook Pro M4 Pro 48GB unified memory",
-      "quant": "4-bit Qwen3.6-35B-A3B with MTP multi-token prediction, reported comparison row (Kapitsa+DFlash2 154 t/s leads the same test)",
-      "date": "2026-10-23",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
-      "system_ram_min": "48GB",
-      "engine_min_version": "Ollama with MTP"
-    },
-    {
-      "engine": "mlx-serve",
-      "tps": "281",
-      "hardware": "M5 Max Mac, 128GB unified memory",
-      "quant": "4-bit Qwen3.6-35B-A3B; same report on a 2024 M4 Pro MacBook Pro 48GB: Kapitsa + DFlash2 154 tok/s, oMLX + DFlash2 127, Ollama + MTP 89, LM Studio 86, MTPLX 80, llama.cpp + MTP 69",
-      "date": "2026-10-23",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
-      "system_ram_min": "128GB unified memory"
-    },
-    {
-      "engine": "Kapitsa",
-      "tps": "281",
-      "hardware": "M5 Max Mac (128GB unified memory)",
-      "quant": "4-bit Qwen3.6-35B-A3B with DFlash2 speculative decoding; same report on a 2024 M4 Pro MacBook Pro 48GB: Kapitsa + DFlash2 154 tok/s, oMLX + DFlash2 127, Ollama + MTP 89, LM Studio 86, MTPLX 80, llama.cpp + MTP 69",
-      "date": "2026-10-23",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
-      "system_ram_min": "128GB unified memory",
-      "engine_min_version": "Kapitsa with DFlash2 speculative decoding"
-    },
-    {
-      "engine": "LM Studio",
-      "tps": "86",
-      "hardware": "Apple M4 Pro MacBook Pro 2024, 48GB unified memory",
-      "quant": "4-bit Qwen3.6-35B-A3B",
-      "date": "2026-10-23",
-      "system_ram_min": "48GB",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273"
-    },
-    {
-      "engine": "MTPLX",
-      "tps": "80",
-      "hardware": "Apple M4 Pro MacBook Pro 2024, 48GB unified memory",
-      "quant": "4-bit Qwen3.6-35B-A3B",
-      "date": "2026-10-23",
-      "system_ram_min": "48GB",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
-      "engine_min_version": "MTPLX draft"
-    },
-    {
-      "engine": "Kapitsa",
-      "tps": "281",
-      "hardware": "MacBook Pro M4 Pro 2024, 48GB unified memory",
-      "quant": "4-bit model with DFlash2 speculative decoding; hand-optimized Metal kernels, model-aware caching, optimized MoE execution; ~2.2x llama.cpp+MTP (69 tok/s) in the same reported benchmark; also 281 tok/s on M5 Max 128GB",
-      "date": "2026-10-21",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2112882922063634438",
-      "system_ram_min": "48GB unified memory",
-      "engine_min_version": "DFlash2 drafter on"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "57",
-      "hardware": "AMD Ryzen AI Max+ 395 (Strix Halo)",
-      "quant": "ROCm build (per the post)",
-      "date": "2026-10-20",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2112387747520369048",
-      "weight_gb": "Q4_K_M",
-      "context_tokens": "262K",
-      "system_ram_min": "16GB"
-    },
-    {
-      "engine": "Magnitude",
-      "tps": "188.9",
-      "hardware": "NVIDIA DGX Spark (one), both engines with default drafters",
-      "quant": "Magnitude 0.2.9 on an independent rebuild of the vendor's copy-a-passage test with a ~64K-token Moby-Dick prompt, 66K-token prompt; the same test gives Ollama 0.40.5 87.2 tok/s",
-      "date": "2026-10-16",
-      "source_post": "https://lightbrd.com/niklaslenz_ai/status/2111204284453044383",
-      "context_tokens": "66000"
-    },
-    {
-      "engine": "Ollama",
-      "tps": "87.2",
-      "hardware": "NVIDIA DGX Spark (one), Ollama 0.40.5 with its default drafter",
-      "quant": "generation of a new story after a 67K-token prompt - the honest half of the same test, against Magnitude's 50.4 tok/s on the copy task's 188.9",
-      "date": "2026-10-16",
-      "source_post": "https://lightbrd.com/niklaslenz_ai/status/2111204284453044383",
-      "engine_min_version": "Ollama 0.40.5",
-      "system_ram_min": "128GB",
-      "context_tokens": "66000"
-    },
-    {
-      "engine": "Ollama",
-      "tps": "87.2",
-      "hardware": "Radeon 8060S / Strix Halo 128GB (ASUS Ascent GX10, GB10) — figure measured on the NVIDIA DGX Spark (GB10) per niklaslenz_ai/status/2111204284453044383 (identical figure on a sibling row naming 'NVIDIA DGX Spark (one)')",
-      "quant": "Ollama 0.40.5 registry tag (Q4_K_M with built-in MTP), f16 KV cache; repeat-a-passage round at a 66K-token prompt, median of 3 runs, thinking off; new-story round on the same box 63.4 tok/s (Magnitude 50.4); prefill 1,834 tok/s which is prompt processing, never the decode figure",
-      "weight_gb": "Q4_K_M (Ollama registry tag)",
-      "context_tokens": "67584",
-      "date": "2026-10-16",
-      "source_post": "https://lightbrd.com/niklaslenz_ai/status/2111621869157044461",
-      "engine_min_version": "Ollama 0.40.5"
-    },
-    {
-      "engine": "Magnitude",
-      "tps": "188.9",
-      "hardware": "Radeon 8060S / Strix Halo 128GB (ASUS Ascent GX10, GB10) — figure measured on the NVIDIA DGX Spark (GB10) per niklaslenz_ai/status/2111204284453044383 (identical figure on a sibling row naming 'NVIDIA DGX Spark (one)')",
-      "quant": "Magnitude 0.2.9 with its DFlash drafter and quantized KV cache, unsloth UD-Q4_K_XL on the repeat-a-passage round at a 66K-token prompt (75% drafter acceptance); new-story round 50.4 tok/s at 43% acceptance; prefill 2,332 tok/s",
-      "weight_gb": "UD-Q4_K_XL",
-      "context_tokens": "67584",
-      "system_ram_min": "128GB",
-      "date": "2026-10-16",
-      "source_post": "https://lightbrd.com/niklaslenz_ai/status/2111621869157044461"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "50",
-      "hardware": "RTX 3060 12GB + 16GB system RAM",
-      "quant": "Q4_K_M; 262K context configured; Flash Attention + Q8 KV cache; ~550 tok/s prompt processing",
-      "date": "2026-10-15",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2110556141641998790",
-      "weight_gb": "Q4_K_M",
-      "context_tokens": "262K",
-      "system_ram_min": "16GB"
-    },
-    {
-      "engine": "vLLM",
-      "tps": "25.4",
-      "hardware": "Ryzen AI Max+ 395 (Radeon 8060S / Strix Halo)",
-      "quant": "same Agon bench run with LFM2.5-24B-A2B; the benchmark's median requests decoded at 25.4 tok/s; Qwen3.6-35B-A3B held first place at 89.9% before LFM2.5 took it",
-      "date": "2026-10-14",
-      "source_post": "https://lightbrd.com/GuideboardLabs/status/2110246672166699354"
-    },
-    {
-      "engine": "MLX",
-      "tps": "108.6",
-      "hardware": "M4 Pro 64GB",
-      "quant": "Qwen3.6-35B-A3B 4-bit (~3B active) on Rapid-MLX vs Nemotron 3.5 Lightning 30B-A3B on TensorFold: 108.6 tok/s + 15/15 tools, both 5/5 needles at 245K",
-      "date": "2026-10-14",
-      "source_post": "https://lightbrd.com/draslan_eth/status/2106705583718154587",
-      "system_ram_min": "64GB unified memory",
-      "context_tokens": "245000",
-      "engine_min_version": "Rapid-MLX"
-    },
-    {
-      "engine": "Janas",
-      "tps": "19",
-      "hardware": "Intel Core Ultra 9 185H (Arc iGPU) laptop, 32GB DDR5, NVMe SSD",
-      "quant": "Q4_K_M on the Janas runtime; Janas vs llama.cpp 12 tok/s in the same test",
-      "date": "2026-10-12",
-      "source_post": "https://lightbrd.com/MauCammalleri/status/2109656339043451014",
-      "system_ram_min": "32GB"
-    },
-    {
-      "engine": "FreeToken",
-      "tps": "61.4",
-      "hardware": "RTX PRO 2000 Blackwell 16GB",
-      "quant": "NVFP4 converted to FTW, FreeToken nightly, CPU pinned to E-cores",
-      "date": "2026-10-10",
-      "source_post": "https://lightbrd.com/8CEVSmSRMT32119/status/2108971713463792113",
-      "weight_gb": "NVFP4 (converted to FTW)",
-      "context_tokens": "32768"
-    },
-    {
-      "engine": "mlx-serve",
-      "tps": "239",
-      "hardware": "M4 Max",
-      "quant": "MLX-Serve 26.9.5 (MoE, ~3B active)",
-      "date": "2026-10-07",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2107649745275719898",
-      "engine_min_version": "MLX-Serve 26.9.5"
-    },
-    {
-      "engine": "FreeToken",
-      "tps": "39.3",
-      "hardware": "8GB GPU",
-      "quant": "MoE, experts in system RAM + GPU cache",
-      "date": "2026-09-27",
-      "source_post": "https://lightbrd.com/DailyDoseOfDS_/status/2104141556945134028"
-    },
-    {
-      "engine": "FreeToken",
-      "tps": "39.3",
-      "hardware": "RTX 4060 laptop 8GB",
-      "quant": "official checkpoints, no extreme quantization",
-      "date": "2026-08-23",
-      "source_post": "https://lightbrd.com/0x0SojalSec/status/2091576842771935619",
-      "weight_gb": "official checkpoints (no extreme quantization)",
-      "system_ram_min": "32GiB LPDDR5 (est)"
-    },
-    {
-      "engine": "Magnitude",
-      "tps": "128",
-      "hardware": "DGX Spark (GB10)",
-      "quant": "MTP speculative decoding on; 28 t/s with it off",
-      "date": "2026-08-23",
-      "source_post": "https://lightbrd.com/jmurillocode/status/2091598658425004160"
-    },
-    {
-      "engine": "Ollama",
-      "tps": "19",
-      "hardware": "Mac M5 (Ollama MLX backend)",
-      "quant": "35B model; prompt processing jumped ~57% (1,154 -> 1,810 tok/s) when Ollama swapped its engine to Apple's MLX framework",
-      "date": "2026-07-15",
-      "source_post": "https://lightbrd.com/BennyLam/status/2089620773119926380"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "190",
-      "hardware": "RX 7900 XTX 24GB",
-      "quant": "Vulkan, Q4_K_M, MTP head N=5, 291W power cap; 97% draft acceptance; MTP off 129 t/s",
-      "date": "2026-07-11",
-      "source_post": "https://lightbrd.com/Whimsicali/status/2075976039113904260",
-      "weight_gb": "Q4_K_M",
-      "engine_min_version": "llama.cpp b9292 (Vulkan, MTP)"
-    },
-    {
-      "engine": "MLX",
-      "tps": "19",
-      "hardware": "Mac mini M4 Pro 64GB",
-      "quant": "Qwen3.6-35B-A3B-4bit (~19GB model), Rapid-MLX upgraded to v0.9.12, used as a local backup agent lane",
-      "date": "2026-07-04",
-      "source_post": "https://lightbrd.com/Topaz750/status/2073331746217538012",
-      "system_ram_min": "64GB"
-    }
-  ],
   "gemma-4-e4b": [
     {
       "engine": "MLX",
@@ -1722,98 +1363,6 @@
       "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2100045376380100955"
     }
   ],
-  "deepseek-v4.1-flash": [
-    {
-      "engine": "Strata",
-      "tps": "3.6",
-      "hardware": "NVIDIA RTX 3060 12GB + 30GB system RAM",
-      "quant": "IQ2_XXS, experts streamed from SSD page cache, 9GB LRU cache in VRAM, greedy decode; decode 2-3.6 tok/s (fluctuates with page-cache behaviour), 249GB model",
-      "date": "2026-11-09",
-      "source_post": "https://lightbrd.com/FatimaYappin/status/2119841304037487030",
-      "storage_offload": "SSD page cache",
-      "weight_gb": "~249GB",
-      "context_tokens": "4096",
-      "engine_min_version": "Strata (RustingStrata)",
-      "system_ram_min": "30GB"
-    },
-    {
-      "engine": "Strata",
-      "tps": "14",
-      "hardware": "GMKtec EVO-X2 Windows mini PC, Ryzen AI Max+ 395 (Strix Halo integrated Radeon), 128GB unified memory, no discrete GPU",
-      "quant": "2-bit / ISTA-DASLab IQ2_XXS 2.00 bpw, Faster mode (5 of 6 selected experts per step), Strata 0.2.7 Windows engine for Strix Halo",
-      "date": "2026-10-30",
-      "source_post": "https://lightbrd.com/llmrequirements/status/2116236484738945104",
-      "system_ram_min": "128GB",
-      "weight_gb": "~257 GB on NVMe (138 GB weights + 111 GB shared lookup table + 8 GB drafter)",
-      "storage_offload": "part of the model read from the SSD while it answers",
-      "engine_min_version": "Strata 0.2.7"
-    },
-    {
-      "engine": "Strata",
-      "tps": "10",
-      "hardware": "RTX 3060 12GB + 46-64GB system RAM, experts read from SSD",
-      "quant": "2-bit build from ISTA DASLab low-bit files, Strata 0.2.4 (MIT); ~257GB download, terminal only",
-      "date": "2026-10-25",
-      "source_post": "https://lightbrd.com/ChaiWithAi/status/2114302473200640332",
-      "weight_gb": "~257GB download",
-      "system_ram_min": "46GB",
-      "storage_offload": "SSD (rest of the model read from storage)",
-      "engine_min_version": "Strata 0.2.4"
-    },
-    {
-      "engine": "MLX",
-      "tps": "26.87",
-      "hardware": "Mac M5 Max",
-      "quant": "ds4 (antirez); ~2.2 J/output token, ~0.61 kWh and EUR0.19 per million output tokens, single sequence",
-      "date": "2026-10-16",
-      "source_post": "https://lightbrd.com/ottaviofogliata/status/2083931974503178326"
-    },
-    {
-      "engine": "MLX",
-      "tps": "58.2",
-      "hardware": "1x M5 Ultra (unified memory)",
-      "quant": "DeepSeek V4 Flash decode on MLX; two clustered M5 Ultras first decoded more slowly (35.3) and reached 58.2 with an optimized Thunderbolt 5 RDMA pipeline",
-      "date": "2026-09-25",
-      "source_post": "https://lightbrd.com/FT_IOxCS/status/2103392458767741215"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "17.4",
-      "hardware": "1x DGX Spark (GB10)",
-      "quant": "DeepSeek V4 Flash 0731 (284B) on one DGX Spark, llama.cpp; two Sparks with speculation 20.0 tok/s",
-      "date": "2026-09-25",
-      "source_post": "https://lightbrd.com/FT_IOxCS/status/2103392458767741215"
-    },
-    {
-      "engine": "vLLM",
-      "tps": "75.6",
-      "hardware": "2x DGX Spark (GB10)",
-      "quant": "optimized vLLM, mixed FP8/FP4 weights, MTP speculative decoding; prefill 1,881 tok/s, TTFT 1.10 s",
-      "date": "2026-09-25",
-      "source_post": "https://lightbrd.com/FT_IOxCS/status/2103392458767741215"
-    },
-    {
-      "engine": "llama.cpp",
-      "tps": "2",
-      "hardware": "RTX A4500 16GB VRAM + 128GB DDR5, 192GB engram on Gen4 7GB/s NVMe (MoE experts streamed from SSD to CPU)",
-      "quant": "MXFP4 GGUF, full precision; custom llama.cpp build (hikicoder/llama.cpp branch dsv41-ada-medvram), --moe-stream SSD-streamed experts, heat-throttled",
-      "date": "2026-09-24",
-      "source_post": "https://lightbrd.com/HikiCoder/status/2103043114277486893"
-    },
-    {
-      "engine": "llama.cpp (hikicoder fork)",
-      "tps": "2",
-      "hardware": "RTX A4500 20GB (~17GB VRAM used) + 128GB DDR5",
-      "quant": "DeepSeek-V4.1-Flash-UNCENSORED-MXFP4-engram GGUF, 32K context at fp16, 16GB on VRAM + 60GB RAM; 192GB Engram on a Gen4 7GB/s NVMe with --moe-stream; generation slowed by thermal/IO pacing",
-      "date": "2026-09-24",
-      "source_post": "https://lightbrd.com/HikiCoder/status/2103043114277486893",
-      "system_ram_min": "128GB (60GB used by the run)",
-      "storage_offload": "192GB Engram on Gen4 7GB/s NVMe (--moe-stream)",
-      "context_tokens": "32K",
-      "engine_min_version": "-ngl 99 -c 32768 -nkvo --moe-stream --moe-stream-cache 12s --moe-stream-l2 32 --moe-stream-direct",
-      "weight_gb": "192GB engram on NVMe"
-    }
-  ],
   "gemma-4-26b": [
     {
       "engine": "turbo-fieldfare",
@@ -1852,37 +1401,6 @@
       "quant": "BigMoeOnEdge on stock llama.cpp (untouched upstream, submodule)",
       "date": "2026-08-13",
       "source_post": "https://lightbrd.com/heyrimsha/status/2087915282664968460"
-    }
-  ],
-  "qwen3.8-flash-next-125b-strix-halo-strata": [
-    {
-      "engine": "Strata",
-      "tps": "49.1",
-      "hardware": "AMD Strix Halo (Radeon 8060S / Ryzen AI Max, integrated Radeon)",
-      "quant": "UD-Q4_K_XL; ROCm; Strata v0.2.13; decode 46.6-49.1 t/s (upper recorded)",
-      "date": "2026-11-09",
-      "engine_min_version": "Strata v0.2.13",
-      "source_post": "https://lightbrd.com/uctive/status/2119777745848689029"
-    },
-    {
-      "engine": "Slotstream",
-      "tps": "23.69",
-      "hardware": "MacBook Pro M5 Pro 48GB (Apple Silicon); 33GB memory budget",
-      "quant": "4-bit, roughly 105GB of weights streamed from SSD; 20.91-23.69 tok/s (upper figure recorded)",
-      "date": "2026-10-26",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2114550873875472653",
-      "weight_gb": "105GB (4-bit)",
-      "system_ram_min": "48GB"
-    },
-    {
-      "engine": "Strata",
-      "tps": "58",
-      "hardware": "Strix Halo laptop, 16GB VRAM + 96GB RAM (Bosgame M5), 140W performance mode",
-      "quant": "Unsloth Q4 / GSQ-RCO weights; ROCm; 55-58 t/s decode at performance mode, 1400-1500 t/s prefill excluded",
-      "date": "2026-10-07",
-      "source_post": "https://lightbrd.com/EugeneSmarts/status/2107979786437926941",
-      "system_ram_min": "96GB (with 16GB VRAM)",
-      "context_tokens": "262144"
     }
   ],
   "gemma-4-e2b": [
@@ -3849,6 +3367,365 @@
       "weight_gb": "Q4_K_M"
     }
   ],
+  "qwen3.6-35b-a3b": [
+    {
+      "engine": "Ollama",
+      "tps": "61",
+      "hardware": "MacBook Pro M4 Pro 48GB (Apple Silicon, unified memory)",
+      "quant": "q4_K_M (qwen3.6:35b-a3b-q4_K_M), 23GB on disk, 24GB loaded",
+      "date": "2026-11-09",
+      "source_post": "https://lightbrd.com/StevenMatison/status/2119864841817223188",
+      "weight_gb": "23GB"
+    },
+    {
+      "engine": "Kapitsa",
+      "tps": "154",
+      "hardware": "MacBook Pro M4 Pro 48GB unified memory (Apple Silicon)",
+      "quant": "4-bit; with DFlash2 speculative decoding",
+      "date": "2026-10-27",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2114926668015951937",
+      "system_ram_min": "48GB unified memory"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "3.47",
+      "hardware": "CPU-only machine (no GPU)",
+      "quant": "Bolt model, llama.cpp with the drafter disabled",
+      "date": "2026-10-26",
+      "source_post": "https://lightbrd.com/CCIE4K/status/2114116609933721654"
+    },
+    {
+      "engine": "PyTorch",
+      "tps": "61.3",
+      "hardware": "Apple M3 Ultra (MPS backend, torch.compile)",
+      "quant": "BF16, PyTorch 2.15 MPS Metal kernels; up from 9.4 tok/s on 2.14",
+      "date": "2026-10-26",
+      "source_post": "https://lightbrd.com/AIQuanting/status/2114781884144370049",
+      "engine_min_version": "PyTorch 2.15 (MPS)"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "120",
+      "date": "2026-10-26",
+      "hardware": "NVIDIA GPU (card not named in the post)",
+      "quant": "MTP enabled, Q8 KV cache, mmproj offload; 262,144-token context",
+      "context_tokens": "262144",
+      "engine_min_version": "MTP enabled, Q8 KV cache, mmproj offload",
+      "source_post": "https://lightbrd.com/reponsedalarabi/status/2114766815653990805"
+    },
+    {
+      "engine": "vLLM",
+      "tps": "309",
+      "hardware": "RTX 5090 32GB",
+      "quant": "dense int4 27B (Qwen3.8-27B) 75.8 vs Marlin 77.1 on the same card; 35B MoE 309 tok/s with Humming vs 292 with Marlin",
+      "date": "2026-10-25",
+      "source_post": "https://lightbrd.com/witcheer/status/2114259758169432567",
+      "engine_min_version": "vLLM 0.32.0, --linear-backend humming"
+    },
+    {
+      "engine": "oMLX",
+      "tps": "123",
+      "hardware": "Apple Silicon M3 Max 36GB",
+      "quant": "MoE decode, oMLX",
+      "date": "2026-10-25",
+      "source_post": "https://lightbrd.com/ai_hakase_/status/2114163034922930455"
+    },
+    {
+      "engine": "Kapitsa",
+      "tps": "123",
+      "hardware": "Apple Silicon M3 Max 36GB",
+      "quant": "MoE decode, Kapitsa",
+      "date": "2026-10-25",
+      "source_post": "https://lightbrd.com/ai_hakase_/status/2114163034922930455"
+    },
+    {
+      "engine": "OpenVINO",
+      "tps": "30",
+      "hardware": "LattePanda Sigma 2 single-board computer (Intel Core Ultra X7 358H, Arc B390 graphics, up to 64GB LPDDR5X-8533)",
+      "quant": "INT4",
+      "date": "2026-10-24",
+      "source_post": "https://lightbrd.com/AIQuanting/status/2113876566547845590",
+      "system_ram_min": "64GB LPDDR5X (up to 59GB usable for AI work)"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "64",
+      "hardware": "DGX Spark (GB10)",
+      "quant": "MTP speculative decoding off",
+      "date": "2026-10-24",
+      "source_post": "https://lightbrd.com/jmurillocode/status/2091598658425004160"
+    },
+    {
+      "engine": "Ollama",
+      "tps": "1.34",
+      "hardware": "CPU-only machine (no GPU)",
+      "quant": "Ollama default build with its default drafter (MTP) enabled",
+      "date": "2026-10-24",
+      "engine_min_version": "Ollama with the default drafter (MTP) on",
+      "source_post": "https://lightbrd.com/CCIE4K/status/2114116609933721654"
+    },
+    {
+      "engine": "vLLM",
+      "tps": "143",
+      "hardware": "RTX 5090 32GB (one owner's benchmark)",
+      "quant": "NVFP4 (4-bit floats)",
+      "date": "2026-10-24",
+      "source_post": "https://lightbrd.com/0xaqt/status/2114002977413345358",
+      "weight_gb": "NVFP4"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "96.63",
+      "hardware": "NVIDIA RTX Spark laptop 128GB (ARM64, Windows 11 on ARM)",
+      "quant": "Q4_K_M (llama.cpp, RTX Spark laptop); AIPerf coding speed bench, third-party table quoted in the post",
+      "date": "2026-10-24",
+      "source_post": "https://lightbrd.com/urs69141/status/2114126182899666972",
+      "system_ram_min": "128GB"
+    },
+    {
+      "engine": "oMLX",
+      "tps": "127",
+      "hardware": "2024 MacBook Pro M4 Pro, 48GB unified memory",
+      "quant": "4-bit + DFlash2 speculative decoding (same reported benchmark)",
+      "date": "2026-10-23",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
+      "system_ram_min": "48GB unified memory",
+      "engine_min_version": "oMLX with DFlash2 draft"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "69",
+      "hardware": "2024 MacBook Pro M4 Pro, 48GB unified memory",
+      "quant": "4-bit + MTP speculative decoding (same reported benchmark)",
+      "date": "2026-10-23",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
+      "system_ram_min": "48GB unified memory",
+      "engine_min_version": "llama.cpp with MTP",
+      "weight_gb": "4-bit"
+    },
+    {
+      "engine": "Ollama",
+      "tps": "89",
+      "hardware": "MacBook Pro M4 Pro 48GB unified memory",
+      "quant": "4-bit Qwen3.6-35B-A3B with MTP multi-token prediction, reported comparison row (Kapitsa+DFlash2 154 t/s leads the same test)",
+      "date": "2026-10-23",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
+      "system_ram_min": "48GB",
+      "engine_min_version": "Ollama with MTP"
+    },
+    {
+      "engine": "mlx-serve",
+      "tps": "281",
+      "hardware": "M5 Max Mac, 128GB unified memory",
+      "quant": "4-bit Qwen3.6-35B-A3B; same report on a 2024 M4 Pro MacBook Pro 48GB: Kapitsa + DFlash2 154 tok/s, oMLX + DFlash2 127, Ollama + MTP 89, LM Studio 86, MTPLX 80, llama.cpp + MTP 69",
+      "date": "2026-10-23",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
+      "system_ram_min": "128GB unified memory"
+    },
+    {
+      "engine": "Kapitsa",
+      "tps": "281",
+      "hardware": "M5 Max Mac (128GB unified memory)",
+      "quant": "4-bit Qwen3.6-35B-A3B with DFlash2 speculative decoding; same report on a 2024 M4 Pro MacBook Pro 48GB: Kapitsa + DFlash2 154 tok/s, oMLX + DFlash2 127, Ollama + MTP 89, LM Studio 86, MTPLX 80, llama.cpp + MTP 69",
+      "date": "2026-10-23",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
+      "system_ram_min": "128GB unified memory",
+      "engine_min_version": "Kapitsa with DFlash2 speculative decoding"
+    },
+    {
+      "engine": "LM Studio",
+      "tps": "86",
+      "hardware": "Apple M4 Pro MacBook Pro 2024, 48GB unified memory",
+      "quant": "4-bit Qwen3.6-35B-A3B",
+      "date": "2026-10-23",
+      "system_ram_min": "48GB",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273"
+    },
+    {
+      "engine": "MTPLX",
+      "tps": "80",
+      "hardware": "Apple M4 Pro MacBook Pro 2024, 48GB unified memory",
+      "quant": "4-bit Qwen3.6-35B-A3B",
+      "date": "2026-10-23",
+      "system_ram_min": "48GB",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
+      "engine_min_version": "MTPLX draft"
+    },
+    {
+      "engine": "Kapitsa",
+      "tps": "281",
+      "hardware": "MacBook Pro M4 Pro 2024, 48GB unified memory",
+      "quant": "4-bit model with DFlash2 speculative decoding; hand-optimized Metal kernels, model-aware caching, optimized MoE execution; ~2.2x llama.cpp+MTP (69 tok/s) in the same reported benchmark; also 281 tok/s on M5 Max 128GB",
+      "date": "2026-10-21",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2112882922063634438",
+      "system_ram_min": "48GB unified memory",
+      "engine_min_version": "DFlash2 drafter on"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "57",
+      "hardware": "AMD Ryzen AI Max+ 395 (Strix Halo)",
+      "quant": "ROCm build (per the post)",
+      "date": "2026-10-20",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2112387747520369048",
+      "weight_gb": "Q4_K_M",
+      "context_tokens": "262K",
+      "system_ram_min": "16GB"
+    },
+    {
+      "engine": "Magnitude",
+      "tps": "188.9",
+      "hardware": "NVIDIA DGX Spark (one), both engines with default drafters",
+      "quant": "Magnitude 0.2.9 on an independent rebuild of the vendor's copy-a-passage test with a ~64K-token Moby-Dick prompt, 66K-token prompt; the same test gives Ollama 0.40.5 87.2 tok/s",
+      "date": "2026-10-16",
+      "source_post": "https://lightbrd.com/niklaslenz_ai/status/2111204284453044383",
+      "context_tokens": "66000"
+    },
+    {
+      "engine": "Ollama",
+      "tps": "87.2",
+      "hardware": "NVIDIA DGX Spark (one), Ollama 0.40.5 with its default drafter",
+      "quant": "generation of a new story after a 67K-token prompt - the honest half of the same test, against Magnitude's 50.4 tok/s on the copy task's 188.9",
+      "date": "2026-10-16",
+      "source_post": "https://lightbrd.com/niklaslenz_ai/status/2111204284453044383",
+      "engine_min_version": "Ollama 0.40.5",
+      "system_ram_min": "128GB",
+      "context_tokens": "66000"
+    },
+    {
+      "engine": "Ollama",
+      "tps": "87.2",
+      "hardware": "Radeon 8060S / Strix Halo 128GB (ASUS Ascent GX10, GB10) — figure measured on the NVIDIA DGX Spark (GB10) per niklaslenz_ai/status/2111204284453044383 (identical figure on a sibling row naming 'NVIDIA DGX Spark (one)')",
+      "quant": "Ollama 0.40.5 registry tag (Q4_K_M with built-in MTP), f16 KV cache; repeat-a-passage round at a 66K-token prompt, median of 3 runs, thinking off; new-story round on the same box 63.4 tok/s (Magnitude 50.4); prefill 1,834 tok/s which is prompt processing, never the decode figure",
+      "weight_gb": "Q4_K_M (Ollama registry tag)",
+      "context_tokens": "67584",
+      "date": "2026-10-16",
+      "source_post": "https://lightbrd.com/niklaslenz_ai/status/2111621869157044461",
+      "engine_min_version": "Ollama 0.40.5"
+    },
+    {
+      "engine": "Magnitude",
+      "tps": "188.9",
+      "hardware": "Radeon 8060S / Strix Halo 128GB (ASUS Ascent GX10, GB10) — figure measured on the NVIDIA DGX Spark (GB10) per niklaslenz_ai/status/2111204284453044383 (identical figure on a sibling row naming 'NVIDIA DGX Spark (one)')",
+      "quant": "Magnitude 0.2.9 with its DFlash drafter and quantized KV cache, unsloth UD-Q4_K_XL on the repeat-a-passage round at a 66K-token prompt (75% drafter acceptance); new-story round 50.4 tok/s at 43% acceptance; prefill 2,332 tok/s",
+      "weight_gb": "UD-Q4_K_XL",
+      "context_tokens": "67584",
+      "system_ram_min": "128GB",
+      "date": "2026-10-16",
+      "source_post": "https://lightbrd.com/niklaslenz_ai/status/2111621869157044461"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "50",
+      "hardware": "RTX 3060 12GB + 16GB system RAM",
+      "quant": "Q4_K_M; 262K context configured; Flash Attention + Q8 KV cache; ~550 tok/s prompt processing",
+      "date": "2026-10-15",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2110556141641998790",
+      "weight_gb": "Q4_K_M",
+      "context_tokens": "262K",
+      "system_ram_min": "16GB"
+    },
+    {
+      "engine": "vLLM",
+      "tps": "25.4",
+      "hardware": "Ryzen AI Max+ 395 (Radeon 8060S / Strix Halo)",
+      "quant": "same Agon bench run with LFM2.5-24B-A2B; the benchmark's median requests decoded at 25.4 tok/s; Qwen3.6-35B-A3B held first place at 89.9% before LFM2.5 took it",
+      "date": "2026-10-14",
+      "source_post": "https://lightbrd.com/GuideboardLabs/status/2110246672166699354"
+    },
+    {
+      "engine": "MLX",
+      "tps": "108.6",
+      "hardware": "M4 Pro 64GB",
+      "quant": "Qwen3.6-35B-A3B 4-bit (~3B active) on Rapid-MLX vs Nemotron 3.5 Lightning 30B-A3B on TensorFold: 108.6 tok/s + 15/15 tools, both 5/5 needles at 245K",
+      "date": "2026-10-14",
+      "source_post": "https://lightbrd.com/draslan_eth/status/2106705583718154587",
+      "system_ram_min": "64GB unified memory",
+      "context_tokens": "245000",
+      "engine_min_version": "Rapid-MLX"
+    },
+    {
+      "engine": "Janas",
+      "tps": "19",
+      "hardware": "Intel Core Ultra 9 185H (Arc iGPU) laptop, 32GB DDR5, NVMe SSD",
+      "quant": "Q4_K_M on the Janas runtime; Janas vs llama.cpp 12 tok/s in the same test",
+      "date": "2026-10-12",
+      "source_post": "https://lightbrd.com/MauCammalleri/status/2109656339043451014",
+      "system_ram_min": "32GB"
+    },
+    {
+      "engine": "FreeToken",
+      "tps": "61.4",
+      "hardware": "RTX PRO 2000 Blackwell 16GB",
+      "quant": "NVFP4 converted to FTW, FreeToken nightly, CPU pinned to E-cores",
+      "date": "2026-10-10",
+      "source_post": "https://lightbrd.com/8CEVSmSRMT32119/status/2108971713463792113",
+      "weight_gb": "NVFP4 (converted to FTW)",
+      "context_tokens": "32768"
+    },
+    {
+      "engine": "mlx-serve",
+      "tps": "239",
+      "hardware": "M4 Max",
+      "quant": "MLX-Serve 26.9.5 (MoE, ~3B active)",
+      "date": "2026-10-07",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2107649745275719898",
+      "engine_min_version": "MLX-Serve 26.9.5"
+    },
+    {
+      "engine": "FreeToken",
+      "tps": "39.3",
+      "hardware": "8GB GPU",
+      "quant": "MoE, experts in system RAM + GPU cache",
+      "date": "2026-09-27",
+      "source_post": "https://lightbrd.com/DailyDoseOfDS_/status/2104141556945134028"
+    },
+    {
+      "engine": "FreeToken",
+      "tps": "39.3",
+      "hardware": "RTX 4060 laptop 8GB",
+      "quant": "official checkpoints, no extreme quantization",
+      "date": "2026-08-23",
+      "source_post": "https://lightbrd.com/0x0SojalSec/status/2091576842771935619",
+      "weight_gb": "official checkpoints (no extreme quantization)",
+      "system_ram_min": "32GiB LPDDR5 (est)"
+    },
+    {
+      "engine": "Magnitude",
+      "tps": "128",
+      "hardware": "DGX Spark (GB10)",
+      "quant": "MTP speculative decoding on; 28 t/s with it off",
+      "date": "2026-08-23",
+      "source_post": "https://lightbrd.com/jmurillocode/status/2091598658425004160"
+    },
+    {
+      "engine": "Ollama",
+      "tps": "19",
+      "hardware": "Mac M5 (Ollama MLX backend)",
+      "quant": "35B model; prompt processing jumped ~57% (1,154 -> 1,810 tok/s) when Ollama swapped its engine to Apple's MLX framework",
+      "date": "2026-07-15",
+      "source_post": "https://lightbrd.com/BennyLam/status/2089620773119926380"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "190",
+      "hardware": "RX 7900 XTX 24GB",
+      "quant": "Vulkan, Q4_K_M, MTP head N=5, 291W power cap; 97% draft acceptance; MTP off 129 t/s",
+      "date": "2026-07-11",
+      "source_post": "https://lightbrd.com/Whimsicali/status/2075976039113904260",
+      "weight_gb": "Q4_K_M",
+      "engine_min_version": "llama.cpp b9292 (Vulkan, MTP)"
+    },
+    {
+      "engine": "MLX",
+      "tps": "19",
+      "hardware": "Mac mini M4 Pro 64GB",
+      "quant": "Qwen3.6-35B-A3B-4bit (~19GB model), Rapid-MLX upgraded to v0.9.12, used as a local backup agent lane",
+      "date": "2026-07-04",
+      "source_post": "https://lightbrd.com/Topaz750/status/2073331746217538012",
+      "system_ram_min": "64GB"
+    }
+  ],
   "qwen3-1.7b-mlx-woodcock": [
     {
       "engine": "MLX",
@@ -4950,6 +4827,98 @@
       "weight_gb": "14.68 GiB INT4 (lm_head repacked to INT4, +16%)"
     }
   ],
+  "deepseek-v4.1-flash": [
+    {
+      "engine": "Strata",
+      "tps": "3.6",
+      "hardware": "NVIDIA RTX 3060 12GB + 30GB system RAM",
+      "quant": "IQ2_XXS, experts streamed from SSD page cache, 9GB LRU cache in VRAM, greedy decode; decode 2-3.6 tok/s (fluctuates with page-cache behaviour), 249GB model",
+      "date": "2026-11-09",
+      "source_post": "https://lightbrd.com/FatimaYappin/status/2119841304037487030",
+      "storage_offload": "SSD page cache",
+      "weight_gb": "~249GB",
+      "context_tokens": "4096",
+      "engine_min_version": "Strata (RustingStrata)",
+      "system_ram_min": "30GB"
+    },
+    {
+      "engine": "Strata",
+      "tps": "14",
+      "hardware": "GMKtec EVO-X2 Windows mini PC, Ryzen AI Max+ 395 (Strix Halo integrated Radeon), 128GB unified memory, no discrete GPU",
+      "quant": "2-bit / ISTA-DASLab IQ2_XXS 2.00 bpw, Faster mode (5 of 6 selected experts per step), Strata 0.2.7 Windows engine for Strix Halo",
+      "date": "2026-10-30",
+      "source_post": "https://lightbrd.com/llmrequirements/status/2116236484738945104",
+      "system_ram_min": "128GB",
+      "weight_gb": "~257 GB on NVMe (138 GB weights + 111 GB shared lookup table + 8 GB drafter)",
+      "storage_offload": "part of the model read from the SSD while it answers",
+      "engine_min_version": "Strata 0.2.7"
+    },
+    {
+      "engine": "Strata",
+      "tps": "10",
+      "hardware": "RTX 3060 12GB + 46-64GB system RAM, experts read from SSD",
+      "quant": "2-bit build from ISTA DASLab low-bit files, Strata 0.2.4 (MIT); ~257GB download, terminal only",
+      "date": "2026-10-25",
+      "source_post": "https://lightbrd.com/ChaiWithAi/status/2114302473200640332",
+      "weight_gb": "~257GB download",
+      "system_ram_min": "46GB",
+      "storage_offload": "SSD (rest of the model read from storage)",
+      "engine_min_version": "Strata 0.2.4"
+    },
+    {
+      "engine": "MLX",
+      "tps": "26.87",
+      "hardware": "Mac M5 Max",
+      "quant": "ds4 (antirez); ~2.2 J/output token, ~0.61 kWh and EUR0.19 per million output tokens, single sequence",
+      "date": "2026-10-16",
+      "source_post": "https://lightbrd.com/ottaviofogliata/status/2083931974503178326"
+    },
+    {
+      "engine": "MLX",
+      "tps": "58.2",
+      "hardware": "1x M5 Ultra (unified memory)",
+      "quant": "DeepSeek V4 Flash decode on MLX; two clustered M5 Ultras first decoded more slowly (35.3) and reached 58.2 with an optimized Thunderbolt 5 RDMA pipeline",
+      "date": "2026-09-25",
+      "source_post": "https://lightbrd.com/FT_IOxCS/status/2103392458767741215"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "17.4",
+      "hardware": "1x DGX Spark (GB10)",
+      "quant": "DeepSeek V4 Flash 0731 (284B) on one DGX Spark, llama.cpp; two Sparks with speculation 20.0 tok/s",
+      "date": "2026-09-25",
+      "source_post": "https://lightbrd.com/FT_IOxCS/status/2103392458767741215"
+    },
+    {
+      "engine": "vLLM",
+      "tps": "75.6",
+      "hardware": "2x DGX Spark (GB10)",
+      "quant": "optimized vLLM, mixed FP8/FP4 weights, MTP speculative decoding; prefill 1,881 tok/s, TTFT 1.10 s",
+      "date": "2026-09-25",
+      "source_post": "https://lightbrd.com/FT_IOxCS/status/2103392458767741215"
+    },
+    {
+      "engine": "llama.cpp",
+      "tps": "2",
+      "hardware": "RTX A4500 16GB VRAM + 128GB DDR5, 192GB engram on Gen4 7GB/s NVMe (MoE experts streamed from SSD to CPU)",
+      "quant": "MXFP4 GGUF, full precision; custom llama.cpp build (hikicoder/llama.cpp branch dsv41-ada-medvram), --moe-stream SSD-streamed experts, heat-throttled",
+      "date": "2026-09-24",
+      "source_post": "https://lightbrd.com/HikiCoder/status/2103043114277486893"
+    },
+    {
+      "engine": "llama.cpp (hikicoder fork)",
+      "tps": "2",
+      "hardware": "RTX A4500 20GB (~17GB VRAM used) + 128GB DDR5",
+      "quant": "DeepSeek-V4.1-Flash-UNCENSORED-MXFP4-engram GGUF, 32K context at fp16, 16GB on VRAM + 60GB RAM; 192GB Engram on a Gen4 7GB/s NVMe with --moe-stream; generation slowed by thermal/IO pacing",
+      "date": "2026-09-24",
+      "source_post": "https://lightbrd.com/HikiCoder/status/2103043114277486893",
+      "system_ram_min": "128GB (60GB used by the run)",
+      "storage_offload": "192GB Engram on Gen4 7GB/s NVMe (--moe-stream)",
+      "context_tokens": "32K",
+      "engine_min_version": "-ngl 99 -c 32768 -nkvo --moe-stream --moe-stream-cache 12s --moe-stream-l2 32 --moe-stream-direct",
+      "weight_gb": "192GB engram on NVMe"
+    }
+  ],
   "laya-mlx-decision-models": [
     {
       "engine": "MLX",
@@ -5108,6 +5077,37 @@
       "quant": "Qwen3.6 27B at Q4 via MLX (~32 tok/s with MTP); the same box runs Qwen3.6 35B-A3B continuously for crons",
       "date": "2026-07-15",
       "source_post": "https://lightbrd.com/yume_arasaki/status/2077391029947510903"
+    }
+  ],
+  "qwen3.8-flash-next-125b-strix-halo-strata": [
+    {
+      "engine": "Strata",
+      "tps": "49.1",
+      "hardware": "AMD Strix Halo (Radeon 8060S / Ryzen AI Max, integrated Radeon)",
+      "quant": "UD-Q4_K_XL; ROCm; Strata v0.2.13; decode 46.6-49.1 t/s (upper recorded)",
+      "date": "2026-11-09",
+      "engine_min_version": "Strata v0.2.13",
+      "source_post": "https://lightbrd.com/uctive/status/2119777745848689029"
+    },
+    {
+      "engine": "Slotstream",
+      "tps": "23.69",
+      "hardware": "MacBook Pro M5 Pro 48GB (Apple Silicon); 33GB memory budget",
+      "quant": "4-bit, roughly 105GB of weights streamed from SSD; 20.91-23.69 tok/s (upper figure recorded)",
+      "date": "2026-10-26",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2114550873875472653",
+      "weight_gb": "105GB (4-bit)",
+      "system_ram_min": "48GB"
+    },
+    {
+      "engine": "Strata",
+      "tps": "58",
+      "hardware": "Strix Halo laptop, 16GB VRAM + 96GB RAM (Bosgame M5), 140W performance mode",
+      "quant": "Unsloth Q4 / GSQ-RCO weights; ROCm; 55-58 t/s decode at performance mode, 1400-1500 t/s prefill excluded",
+      "date": "2026-10-07",
+      "source_post": "https://lightbrd.com/EugeneSmarts/status/2107979786437926941",
+      "system_ram_min": "96GB (with 16GB VRAM)",
+      "context_tokens": "262144"
     }
   ],
   "mellum-2-1-12b-a2-5b": [
