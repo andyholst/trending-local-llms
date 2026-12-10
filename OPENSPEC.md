@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **663**
+Active changes: **1** · archived: **664**
 
 ## Active changes
 
@@ -305,6 +305,7 @@ Active changes: **1** · archived: **663**
 | `findings-prepush-guard-1804` | archived | #1804 | #1805 | [findings-prepush](openspec/changes/archive/findings-prepush-guard-1804/specs/findings-prepush/spec.md) | 7/9 · 2 blocked | [proposal.md](openspec/changes/archive/findings-prepush-guard-1804/proposal.md) |
 | `findings-seam-per-issue-1493` | archived | #1493 | #1592 | [findings-analysis](openspec/changes/archive/findings-seam-per-issue-1493/specs/findings-analysis/spec.md) | 7/9 · 2 blocked | [proposal.md](openspec/changes/archive/findings-seam-per-issue-1493/proposal.md) |
 | `findings-slice-resolution-1778` | archived | #1778 | #1794 | [findings-resolution](openspec/changes/archive/findings-slice-resolution-1778/specs/findings-resolution/spec.md) | 4/5 · 1 blocked | [proposal.md](openspec/changes/archive/findings-slice-resolution-1778/proposal.md) |
+| `firecrawl-410-outage-1919` | archived | #1919 | #1921 | [firecrawl-endpoint-outage](openspec/changes/archive/firecrawl-410-outage-1919/specs/firecrawl-endpoint-outage/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/firecrawl-410-outage-1919/proposal.md) |
 | `fix-bot-announces-its-window` | archived | #198 | — | [bot-coordination](openspec/changes/archive/fix-bot-announces-its-window/specs/bot-coordination/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/fix-bot-announces-its-window/proposal.md) |
 | `fix-bot-guard-own-job` | archived | #259 | — | [bot-dispatch-guards](openspec/changes/archive/fix-bot-guard-own-job/specs/bot-dispatch-guards/spec.md) | 10/10 | [proposal.md](openspec/changes/archive/fix-bot-guard-own-job/proposal.md) |
 | `fix-bot-repairs-with-the-base` | archived | #383 | #384 | [fix-bot-repair-loop](openspec/changes/archive/fix-bot-repairs-with-the-base/specs/fix-bot-repair-loop/spec.md) | 11/11 | [proposal.md](openspec/changes/archive/fix-bot-repairs-with-the-base/proposal.md) |
