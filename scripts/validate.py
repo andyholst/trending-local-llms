@@ -32,7 +32,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1188,6 +1188,51 @@ def check_vram_min_vocabulary(store: dict) -> None:
     if prose:
         print(f"  vram_min (report only): {len(prose)} prose value(s) — "
               + " · ".join(p[:60] for p in prose))
+
+
+def check_vram_tier_audit(store: dict, as_of: "date | None" = None) -> None:
+    """REPORT ONLY (issue #1902): the per-VRAM-tier completeness + freshness audit.
+
+    The owner directive of 2026-12-10 asks that every VRAM tier answer what a card
+    needs in RAM and weight — and that the tier tables cannot silently rot (#1234's
+    class: a row whose capture aged out while the row itself stayed, rule 3). This
+    prints, per `vram_tier` value, the four gap classes the issue names: rows with no
+    measured RAM floor (`system_ram_min`), rows with no weight (`weight_gb`), rows
+    whose newest capture (`last_seen`) is older than the retention window
+    (`data_gap_analysis.STALE_DAYS`), and the rows whose tier is `not stated`. It
+    never fails: filling a gap is a data-collection act (rule 2 — never invent), and
+    the report — re-run by every `make validate`, including the refresh pipeline's
+    aggregate job — is what keeps the gaps visible instead of silent.
+    """
+    import data_gap_analysis as gaps
+
+    as_of_d = as_of if as_of is not None else date.today()
+    cutoff = (as_of_d - timedelta(days=gaps.STALE_DAYS)).isoformat()
+    tiers: dict[str, list[dict]] = {}
+    for m in store.get("models", []):
+        tiers.setdefault(str(m.get("vram_tier") or "(none)"), []).append(m)
+    print(f"  vram-tier audit (report only, issue #1902): {len(store.get('models', []))} model "
+          f"rows across {len(tiers)} tier value(s); as of {as_of_d.isoformat()}, capture cutoff "
+          f"{cutoff} ({gaps.STALE_DAYS}-day retention):")
+    for tier in sorted(tiers):
+        rows = tiers[tier]
+        no_ram = [str(m.get("id", "?")) for m in rows if not m.get("system_ram_min")]
+        no_weight = [str(m.get("id", "?")) for m in rows if not m.get("weight_gb")]
+        stale = [str(m.get("id", "?")) for m in rows
+                 if m.get("last_seen") and str(m["last_seen"]) < cutoff]
+        print(f"    {tier}: {len(rows)} row(s) — no RAM floor: {len(no_ram)}, "
+              f"no weight: {len(no_weight)}, capture older than {gaps.STALE_DAYS}d: {len(stale)}")
+        if no_ram:
+            print(f"      no RAM floor: {', '.join(no_ram[:10])}" + (" …" if len(no_ram) > 10 else ""))
+        if stale:
+            print(f"      stale capture: {', '.join(stale[:10])}" + (" …" if len(stale) > 10 else ""))
+    tot_ram = sum(1 for m in store.get("models", []) if not m.get("system_ram_min"))
+    tot_weight = sum(1 for m in store.get("models", []) if not m.get("weight_gb"))
+    tot_stale = sum(1 for m in store.get("models", [])
+                    if m.get("last_seen") and str(m["last_seen"]) < cutoff)
+    unstated = sum(len(v) for k, v in tiers.items() if k in ("not stated", "(none)"))
+    print(f"    TOTAL: no RAM floor: {tot_ram}, no weight: {tot_weight}, "
+          f"capture older than {gaps.STALE_DAYS}d: {tot_stale}, tier not stated: {unstated}")
 
 
 def check_backends_cover_measurements(store: dict) -> None:
@@ -2711,6 +2756,7 @@ def main() -> int:
     add("models.json order == README Most loved order", "data", lambda: check_models_order_matches_readme(store))
     add("vram_tier vocabulary (report only)", "data", lambda: check_vram_tier_vocabulary(store))
     add("vram_min vocabulary (report only)", "data", lambda: check_vram_min_vocabulary(store))
+    add("vram-tier completeness audit (report only)", "data", lambda: check_vram_tier_audit(store))
     add("card gaps (report only)", "readme", lambda: check_card_gap_report(store))
     add("no duplicate engines", "data", lambda: check_no_duplicate_engines(store))
     add("tps starts with a numeric token", "data", lambda: check_tps_shape(store))

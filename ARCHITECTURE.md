@@ -862,7 +862,9 @@ backend rules by `tests/test_amd_backend.py`, `tests/test_post_signal.py`,
 the spec/architecture/index rules by `tests/test_check_openspec_tasks.py`,
 `tests/test_openspec_index.py`, `tests/test_file_findings.py`,
 `tests/test_architecture.py`; secrets by `tests/test_secret_scan.py`, the
-tracker-hygiene procedure by `tests/test_triage_skill_sync.py` (issue #1904).
+tracker-hygiene procedure by `tests/test_triage_skill_sync.py` (issue #1904), and
+the per-VRAM-tier RAM/weight/freshness audit by `tests/test_vram_tier_audit.py`
+(issue #1902).
 
 ---
 
