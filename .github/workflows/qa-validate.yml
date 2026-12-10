@@ -165,6 +165,14 @@ jobs:
       - name: Lint (every tracked text file ends with a newline)
         run: make lint
 
+      # (issue #1907, owner directive 2026-12-10) The ONE pre-push chain, run here
+      # too: the command a lane runs locally before a push and the command CI runs
+      # are byte-identical (rule 6m). The findings step is context-aware — on a
+      # merge commit or a branch naming no issue it SKIPS (exit-2 shapes), because
+      # CI's own shape-aware findings gate runs as a step of its own (rule 6g).
+      - name: Pre-push gate chain — the ONE local command (issue #1907)
+        run: make prepush-check
+
       # (issue #1209) The issue thread is the shared board across machines. CI
       # cannot see a host's profile home, but it can exercise the SAME seam the
       # host runs against ~/.hermes/profiles: here it proves the repo's lane bytes
