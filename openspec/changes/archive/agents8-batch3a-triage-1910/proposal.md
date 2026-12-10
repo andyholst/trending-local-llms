@@ -11,4 +11,4 @@ AGENTS.md §8, the guard module.
 Other owed rows.
 
 Issue: #1910
-PR: #1912
+PR: #1916
