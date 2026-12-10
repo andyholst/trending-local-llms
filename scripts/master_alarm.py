@@ -105,6 +105,12 @@ GATES: dict[str, tuple[str, str]] = {
     # nothing, so a red master goes to the alarm — no keeper regenerates a protocol.
     "stale-claim-sweep": ("alarm", "master-alarm"),
     "lint": ("alarm", "master-alarm"),
+    # Issue #1907: the ONE pre-push chain runs in `validate` (the owner directive of
+    # 2026-12-10: every fast local gate in ONE chained command before a push). It is a
+    # composite verifier — it regenerates no artifact of its own — so a red master goes
+    # to the alarm; its sub-gates (lint, openspec-check, architecture-check, …) keep
+    # their own registry entries above.
+    "prepush-check": ("alarm", "master-alarm"),
     "check-commit-authorship": ("alarm", "master-alarm"),
     "pr-closure": ("alarm", "master-alarm"),
     "image-ensure": ("alarm", "master-alarm"),

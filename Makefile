@@ -589,6 +589,46 @@ FINDINGS_BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null)
 findings-check-for-pr: ## Shape-aware analysis gate: fail when an implementation-shaped PR has no findings/<issue>.md; keepers/refreshes/docs are exempt (issue #1454, per-issue seam #1493). PREPUSH=1 ISSUE=<n> is the fast offline pre-push guard (issue #1804).
 	python3 scripts/file_findings.py --check $(if $(PREPUSH),--prepush,) $(if $(ISSUE),--issue "$(ISSUE)",) $(if $(PR_EVENT),--event "$(PR_EVENT)",) $(if $(FINDINGS_BRANCH),--branch "$(FINDINGS_BRANCH)",) $(if $(BODY_FILE),--body-file "$(BODY_FILE)",)
 
+# The ONE pre-push chain (issue #1907, owner directive 2026-12-10): every fast local
+# gate in ONE command, fail-fast, per-step banner — the command a lane runs before a
+# push and the command qa-validate's validate job runs are byte-identical (rule 6m).
+# The full suite + live smoke stay CI-only (owner directive 2026-11-23, #1423/#1589),
+# so this chain never runs them. The findings step mirrors the CI gate's shape
+# exemption: keeper/refresh branches carry no implemented issue (rule 6e) and are
+# SKIPPED instead of reddened; every other step delegates to the ONE existing target.
+PREPUSH_BRANCH := $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null)
+PREPUSH_EXEMPT := $(filter ci/keeper ci/keeper-% ci/trending-refresh-%,$(PREPUSH_BRANCH))
+PREPUSH_REPO := $(shell git remote get-url origin 2>/dev/null | sed -E 's#^https://github.com/##; s#^git@github.com:##; s#[.]git$$##')
+.PHONY: prepush-check
+prepush-check: ## The ONE pre-push chain: lint → findings pre-push (#1804) → OpenSpec (6f) → architecture (6h) → pipeline-failure ledger (#802) → owed-rows report (#523) — fail-fast, per-step banner; full suite + live smoke stay CI-only (issue #1907)
+	@echo "[prepush] 1/6 lint (rule 6i + the bundled lint gates)"
+	@$(MAKE) --no-print-directory lint
+ifeq ($(PREPUSH_EXEMPT),)
+	@echo "[prepush] 2/6 findings pre-push (rule 6g, issue #1804)"
+	@rc=0; $(MAKE) --no-print-directory findings-check-for-pr PREPUSH=1 || rc=$$?; \
+	if [ "$$rc" = "2" ]; then \
+		echo "[prepush] 2/6 findings pre-push SKIPPED — no issue bound to this branch (master, a CI merge commit, or a branch naming no issue; CI's shape-aware gate owns it)"; \
+	elif [ "$$rc" != "0" ]; then \
+		echo "[prepush] FAIL at step 2 — findings pre-push refused"; exit "$$rc"; \
+	fi
+else
+	@echo "[prepush] 2/6 findings pre-push SKIPPED — branch $(PREPUSH_BRANCH) names no issue (keeper/refresh shape, rule 6e)"
+endif
+	@echo "[prepush] 3/6 OpenSpec gate (rule 6f)"
+	@$(MAKE) --no-print-directory openspec-check
+	@echo "[prepush] 4/6 architecture description (rule 6h)"
+	@$(MAKE) --no-print-directory architecture-check
+	@echo "[prepush] 5/6 pipeline-failure ledger (issue #802)"
+	@$(MAKE) --no-print-directory pipeline-failure-guard-check
+	@echo "[prepush] 6/6 owed-row ledger report (issue #523, report-only)"
+	@rc=0; $(MAKE) --no-print-directory owed-rows-check REPO="$(PREPUSH_REPO)" || rc=$$?; \
+	if [ "$$rc" = "2" ]; then \
+		echo "[prepush] 6/6 owed-row ledger WARN — unreadable/malformed item(s): repairing the ledger is the queued-alarm sweep's job, not this push's gate"; \
+	elif [ "$$rc" != "0" ]; then \
+		echo "[prepush] FAIL at step 6 — owed-rows-check"; exit "$$rc"; \
+	fi
+	@echo "[prepush] PASS — every fast gate green; push when ready (full suite + live smoke are CI-only)"
+
 # Immutable-SHA pin guard (issue #735, #714 Slice 1, folding #717): every
 # third-party workflow `uses:` ref must be a 40-hex SHA or on the allow-ref list,
 # and every third-party tool image (Makefile *_IMAGE / scripts / Dockerfile ARG)
