@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **661**
+Active changes: **1** · archived: **662**
 
 ## Active changes
 
@@ -155,6 +155,7 @@ Active changes: **1** · archived: **661**
 | `agents8-batch3a-triage-1910` | archived | #1910 | #1916 | [triage](openspec/changes/archive/agents8-batch3a-triage-1910/specs/triage/spec.md) | 2/2 | [proposal.md](openspec/changes/archive/agents8-batch3a-triage-1910/proposal.md) |
 | `agents8-batch3b-endpoint-1354` | archived | #1354 | #1917 | [endpoint](openspec/changes/archive/agents8-batch3b-endpoint-1354/specs/endpoint/spec.md) | 2/2 | [proposal.md](openspec/changes/archive/agents8-batch3b-endpoint-1354/proposal.md) |
 | `agents8-batch3b-pr-resolve-1370` | archived | #1370 | #1917 | [pr-resolve](openspec/changes/archive/agents8-batch3b-pr-resolve-1370/specs/pr-resolve/spec.md) | 2/2 | [proposal.md](openspec/changes/archive/agents8-batch3b-pr-resolve-1370/proposal.md) |
+| `agents8-batch3c-reconcile-1483` | archived | #1483 | #1918 | [fleet-reconcile](openspec/changes/archive/agents8-batch3c-reconcile-1483/specs/fleet-reconcile/spec.md) | 2/2 | [proposal.md](openspec/changes/archive/agents8-batch3c-reconcile-1483/proposal.md) |
 | `agents8-filer-owed-rows-1444` | archived | #1444 · #1611 · #1637 · #1674 · #1388 · #1655 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-owed-rows-1444/specs/agents-guard-registry/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/agents8-filer-owed-rows-1444/proposal.md) |
 | `agents8-filer-row-1388` | archived | #1388 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1388/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1388/proposal.md) |
 | `agents8-filer-row-1611` | archived | #1611 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1611/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1611/proposal.md) |
