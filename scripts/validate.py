@@ -1235,6 +1235,30 @@ def check_vram_tier_audit(store: dict, as_of: "date | None" = None) -> None:
           f"capture older than {gaps.STALE_DAYS}d: {tot_stale}, tier not stated: {unstated}")
 
 
+def check_quant_tag_coverage(store: dict) -> None:
+    """REPORT ONLY (issue #1901): how many measurement rows carry a canonical
+    quant tag the store can filter/rank by. The `quant` field is free-text
+    prose the source post wrote; `update_trending.canonical_quant_tag` derives
+    a canonical family token from its LEADING known token — the post's own text,
+    never invented or guessed (rule 2). Derived on the fly, never stored:
+    `split_store` rewrites measurements.json on every write, so a persisted
+    derived field must ride the write path (a separate reviewed change). Rows
+    whose prose leads with a weight, a context window or a model name are
+    honestly 'unextracted', never misattributed."""
+    ut = _ut()
+    rows = 0
+    tagged = 0
+    for m in store.get("models", []):
+        for e in m.get("engines", []):
+            rows += 1
+            if ut.canonical_quant_tag(e.get("quant")):
+                tagged += 1
+    pct = (100.0 * tagged / rows) if rows else 0.0
+    print(f"  quant-tag coverage (report only, issue #1901): {tagged} of {rows} "
+          f"measurement rows canonicalize to a known quant token ({pct:.0f}%); "
+          f"the rest are unextracted prose, never misattributed (rule 2)")
+
+
 def check_backends_cover_measurements(store: dict) -> None:
     """Every backend a model has a measurement on is listed in its `backends`
     (the README table it renders in must be one the model claims). Catches an
@@ -2757,6 +2781,7 @@ def main() -> int:
     add("vram_tier vocabulary (report only)", "data", lambda: check_vram_tier_vocabulary(store))
     add("vram_min vocabulary (report only)", "data", lambda: check_vram_min_vocabulary(store))
     add("vram-tier completeness audit (report only)", "data", lambda: check_vram_tier_audit(store))
+    add("quant-tag coverage audit (report only)", "data", lambda: check_quant_tag_coverage(store))
     add("card gaps (report only)", "readme", lambda: check_card_gap_report(store))
     add("no duplicate engines", "data", lambda: check_no_duplicate_engines(store))
     add("tps starts with a numeric token", "data", lambda: check_tps_shape(store))

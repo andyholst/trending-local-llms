@@ -24,6 +24,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Callable
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -330,6 +331,54 @@ def footprint_query(m: dict) -> str:
     weight footprint), so a post that states one can actually be found. Built
     from the same id, so it names the same model and never a sibling."""
     return f"{m.get('id', '')} {MODEL_FOOTPRINT_SUFFIX}"
+
+
+# Canonical quant-tag vocabulary (issue #1901). The `quant` field is free-text
+# prose the source post wrote; these patterns derive a canonical quant-family
+# token from the LEADING token ONLY, so an ambiguous prose ("0.43GB ternary …",
+# "131K context", "MiaAI_lab's one-click kit, …") yields None — never a
+# misattributed tag (rule 2: a figure only the post gives, never invented or
+# guessed). The Unsloth "UD-" prefix is grouped with its base token (UD-Q3_K_XL
+# and Q3_K_XL are one quant family); the token is upper-cased for determinism.
+_QUANT_TAG_PATTERNS: "list[tuple[re.Pattern, Callable[[re.Match], str]]]" = [
+    # GGUF / IQ quants, optionally UD- prefixed: Q4_K_M, Q8_0, IQ2_XXS, UD-Q3_K_XL …
+    (re.compile(r"^(?:UD-)?(IQ\d[A-Z0-9_]*|Q\d(?:_[A-Z0-9]+)+)", re.IGNORECASE),
+     lambda m: m.group(1).upper()),
+    # explicit bit widths: "4-bit", "~2.4-bit", "2.00-bit" → "2.4-bit" / "2-bit"
+    (re.compile(r"^~?(\d+(?:\.\d+)?)\s*-bit", re.IGNORECASE),
+     lambda m: f"{m.group(1)}-bit"),
+    # ternary / 1.58-bit families (Bonsai-style ternary weights)
+    (re.compile(r"^ternary\b", re.IGNORECASE), lambda m: "ternary"),
+    # Weyl/WQ activation quantization: W4A16, W8A16 …
+    (re.compile(r"^(W\dA\d+)\b", re.IGNORECASE), lambda m: m.group(1).upper()),
+    # float formats: FP16, BF16, FP8, FP4
+    (re.compile(r"^(FP16|BF16|FP8|FP4)\b", re.IGNORECASE), lambda m: m.group(1).upper()),
+    # ExLlama formats: EXL3, EXL2
+    (re.compile(r"^(EXL\d)\b", re.IGNORECASE), lambda m: m.group(1).upper()),
+]
+
+
+def canonical_quant_tag(quant) -> "str | None":
+    """The canonical quant-family token a measurement row ran in, or ``None``.
+
+    Issue #1901: ``quant`` is free-text prose, so a quant is invisible to
+    queries — two quants of one model cannot be joined, filtered or ranked.
+    This normalizes the LEADING known quant token (what the post actually
+    wrote) into a canonical family tag (``Q4_K_M``, ``IQ2_XXS``, ``2-bit``,
+    ``ternary``, ``W4A16``, …). Prose that leads with a weight, a context
+    window, a model name or anything other than a known quant token yields
+    ``None`` — an honest "unextracted", never a guess (rule 2). Deterministic:
+    the same prose always yields the same tag, and the tag always traces to the
+    post's own text (nothing is derived from a card name or a spec sheet).
+    """
+    if not quant:
+        return None
+    text = str(quant).strip()
+    for pattern, canon in _QUANT_TAG_PATTERNS:
+        m = pattern.match(text)
+        if m:
+            return canon(m)
+    return None
 
 
 def query_names_model(query: str, m: dict) -> bool:
