@@ -1,6 +1,7 @@
 # Sync the issue-triage procedure into the planner lane
 
 Issue: #1904
+PR: #1908
 **Capability:** `triage-skill` (new — the repo's mirror of the operator's issue-triage procedure)
 
 ## Why
