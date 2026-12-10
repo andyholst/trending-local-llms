@@ -1,6 +1,7 @@
 # Per-VRAM-tier completeness + freshness audit
 
 Issue: #1902
+PR: #1913
 **Capability:** `vram-tier-audit` (new — per-tier RAM/weight/freshness visibility)
 
 ## Why
