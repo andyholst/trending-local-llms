@@ -40,8 +40,8 @@ OLD_NEEDLES = ("always presented in log order", "the block keeps log order", "ke
 #: Derived from the approved rulebook board, not from an absolute line number: the
 #: clause sits this far inside §8 and §8's own length is byte-stable on base and head.
 #: An insertion BEFORE §8 is tolerated; an edit INSIDE §8 still fails this module.
-S8_CLAUSE_OFFSET_IN_SECTION = 156
-S8_SECTION_LINES = 240
+S8_CLAUSE_OFFSET_IN_SECTION = 157
+S8_SECTION_LINES = 241
 
 
 def test_rulebook_names_region_first_at_both_approved_anchors() -> None:
