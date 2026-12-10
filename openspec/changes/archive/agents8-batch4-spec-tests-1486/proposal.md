@@ -11,3 +11,4 @@ AGENTS.md §8 (new row) and `tests/test_rulebook_error_block_region_first_1578.p
 Other owed rows; the reference gate's own implementation.
 
 Issue: #1486
+PR: #1923
