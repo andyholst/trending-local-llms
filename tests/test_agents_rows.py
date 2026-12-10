@@ -538,6 +538,48 @@ def test_the_engine_min_version_bare_engine_name_row_is_written():
               guard in (ROOT / mod).read_text(), guard)
 
 
+def test_the_filer_read_cap_and_error_class_rows_are_written():
+    """#1444/#1611/#1637/#1674: the four owed §8 row extensions on the ONE
+    `tests/test_pipeline_failure_issue.py` row, pinned so the ledger cannot rot
+    back to prose (rule 6c: every needle below occurs 0 times in `AGENTS.md` at
+    the base revision, so each check is RED before the landing change).
+    """
+    sec = section8()
+    row = next((l for l in sec.splitlines()
+                if l.startswith("| `tests/test_pipeline_failure_issue.py` + `make pipeline-failure-issue`")), "")
+    check("rows: the #1444/#1611/#1637/#1674 row exists", bool(row),
+          "no §8 row for the filer module")
+    needles = [
+        ("#1444 the read cap", "test_the_read_cap_is_spent_after_the_red_open_pr_filter"),
+        ("#1444 the branch set", "test_the_open_pr_branch_set_is_read_once_and_passed_down"),
+        ("#1611 the error class", "test_the_master_schedule_half_files_one_issue_per_error_class"),
+        ("#1611 the dry-run preview", "test_the_error_class_dry_run_previews_without_writing"),
+        ("#1637 the cancelled blockage", "test_cancelled_and_empty_signature_runs_never_form_a_pr_blockage"),
+        ("#1637 the end-to-end blockage", "test_two_cancelled_open_pr_runs_file_no_pr_blockage_end_to_end"),
+        ("#1674 the cancelled push", "test_a_cancelled_push_run_is_not_filed"),
+        ("#1674 the announced skip", "test_the_superseded_skip_is_announced_in_dry_output"),
+        ("#1674 the readable diagnosis", "test_a_cancelled_push_run_with_a_readable_diagnosis_still_files"),
+    ]
+    for label, needle in needles:
+        check(f"rows: {label} names {needle}", needle in row, row[:120])
+
+
+def test_the_filer_owed_rows_refusal_pins_are_written():
+    """#1388/#1655: the two owed §8 row extensions on the ONE
+    `tests/test_filer_owed_rows.py` row — the derived-needle refusal (#1367,
+    the #1357 false-`LANDED` class) and the non-heading-section refusal.
+    RED on the base revision where both needles occur 0 times (rule 6c).
+    """
+    sec = section8()
+    row = next((l for l in sec.splitlines() if "`tests/test_filer_owed_rows.py`" in l), "")
+    check("rows: the #1388/#1655 row exists", bool(row),
+          "no §8 row for test_filer_owed_rows")
+    check("rows: #1388 the derived-needle refusal",
+          "test_a_derived_needle_already_in_the_section_is_refused" in row, row[:120])
+    check("rows: #1655 the non-heading section refusal",
+          "test_an_explicit_owed_row_section_that_is_not_a_heading_is_refused" in row, row[:120])
+
+
 def main() -> int:
     print("the owed §8 rows (issues #310/#391/#400/#369)")
     test_the_owed_rows_are_present()
@@ -550,6 +592,8 @@ def main() -> int:
     test_the_per_entry_dedup_row_is_written()
     test_the_gap_body_newline_row_is_written()
     test_the_ledger_evidence_close_row_is_written()
+    test_the_filer_read_cap_and_error_class_rows_are_written()
+    test_the_filer_owed_rows_refusal_pins_are_written()
     test_the_implement_stream_row_is_written()
     test_the_docstring_staleness_row_is_written()
     test_the_invalid_change_repair_rows_are_written()
