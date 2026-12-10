@@ -9,13 +9,12 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **2** · archived: **640**
+Active changes: **1** · archived: **646**
 
 ## Active changes
 
 | Change | State | Issue | PR | Capability specs | Tasks | Proposal |
 |---|---|---|---|---|---|---|
-| `agents8-filer-owed-rows-1444` | active | #1444 · #1611 · #1637 · #1674 · #1388 · #1655 | (this PR) | [agents-guard-registry](openspec/changes/agents8-filer-owed-rows-1444/specs/agents-guard-registry/spec.md) | 8/8 | [proposal.md](openspec/changes/agents8-filer-owed-rows-1444/proposal.md) |
 | `heartbeat-1282` | active | — | — | [fleet-watch](openspec/changes/heartbeat-1282/specs/fleet-watch/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/heartbeat-1282/proposal.md) |
 
 ## Archived changes
@@ -150,6 +149,12 @@ Active changes: **2** · archived: **640**
 | `agents-store-rows` | archived | #1482 | #1597 | [rulebook-store-rows](openspec/changes/archive/agents-store-rows/specs/rulebook-store-rows/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents-store-rows/proposal.md) |
 | `agents2-docstring-inventory-row-947` | archived | #947 | #1066 | [agents-guard-registry](openspec/changes/archive/agents2-docstring-inventory-row-947/specs/agents-guard-registry/spec.md) | 4/5 | [proposal.md](openspec/changes/archive/agents2-docstring-inventory-row-947/proposal.md) |
 | `agents2-owed-row-1014` | archived | #1014 | #1064 | [agents-guard-registry](openspec/changes/archive/agents2-owed-row-1014/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents2-owed-row-1014/proposal.md) |
+| `agents8-filer-owed-rows-1444` | archived | #1444 · #1611 · #1637 · #1674 · #1388 · #1655 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-owed-rows-1444/specs/agents-guard-registry/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/agents8-filer-owed-rows-1444/proposal.md) |
+| `agents8-filer-row-1388` | archived | #1388 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1388/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1388/proposal.md) |
+| `agents8-filer-row-1611` | archived | #1611 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1611/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1611/proposal.md) |
+| `agents8-filer-row-1637` | archived | #1637 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1637/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1637/proposal.md) |
+| `agents8-filer-row-1655` | archived | #1655 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1655/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1655/proposal.md) |
+| `agents8-filer-row-1674` | archived | #1674 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1674/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1674/proposal.md) |
 | `agents8-implement-stream-row-1062` | archived | #1062 | #1065 | [agents-guard-registry](openspec/changes/archive/agents8-implement-stream-row-1062/specs/agents-guard-registry/spec.md) | 2/5 | [proposal.md](openspec/changes/archive/agents8-implement-stream-row-1062/proposal.md) |
 | `agents8-owed-guard-rows-1005-998` | archived | #1005 · #998 | #1063 | [agents-guard-registry](openspec/changes/archive/agents8-owed-guard-rows-1005-998/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-owed-guard-rows-1005-998/proposal.md) |
 | `agents8-per-entry-dedup-row` | archived | #1001 | #1013 | [agents-guard-registry](openspec/changes/archive/agents8-per-entry-dedup-row/specs/agents-guard-registry/spec.md) | 3/3 | [proposal.md](openspec/changes/archive/agents8-per-entry-dedup-row/proposal.md) |
