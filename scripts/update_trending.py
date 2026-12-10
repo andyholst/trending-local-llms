@@ -535,10 +535,12 @@ class FirecrawlRefusal(FirecrawlError):
 
 
 class UpstreamOutage(FirecrawlError):
-    """Firecrawl scraped fine and the page IS an error page FROM THE TARGET
-    (`metadata.statusCode >= 500`, Cloudflare's "Error code 502"). The MIRROR is
-    down: nothing about our key, our queries or our code is wrong, and the live
-    check must say so instead of blocking every open PR (issue #291)."""
+    """The scrape path is down — EXTERNAL, not our key/quota/code. Two shapes:
+    Firecrawl scraped fine and the page IS an error page FROM THE TARGET
+    (`metadata.statusCode >= 500`, Cloudflare's "Error code 502"), or Firecrawl's
+    OWN endpoint answered HTTP 410 Gone / 5xx (the scrape source is gone or the
+    endpoint down — issue #1919). Either way the mirror/scrape path is down and
+    the live check must say so instead of blocking every open PR (issue #291)."""
 
 
 #: Cloudflare's own error-page wording and its 5xx landing link, in the markdown
@@ -573,9 +575,11 @@ def fetch_via_firecrawl(url: str, api_key: str) -> str:
     * a REFUSAL — HTTP 200 with `{"success": false, "error": …}` (no credits, a
       banned target, an invalid key), no page at all, or a non-JSON body. The
       mirror was never reached: fix the credential/quota (`FirecrawlRefusal`);
-    * an UPSTREAM OUTAGE — the scrape succeeded and the page is the TARGET's own
-      error page (Cloudflare 502 `Error code 502` / `metadata.statusCode >= 500`).
-      The mirror is down; nothing of ours is wrong (`UpstreamOutage`);
+    * an UPSTREAM OUTAGE — the scrape path is down: either the scrape succeeded
+      and the page is the TARGET's own error page (Cloudflare 502 `Error code 502`
+      / `metadata.statusCode >= 500`), or Firecrawl's OWN endpoint answered HTTP
+      410 Gone / 5xx (the scrape source is gone or the endpoint down — issue
+      #1919). Nothing of ours is wrong (`UpstreamOutage`);
     * the page.
 
     Returning a refusal *as if it were a page* made every query "succeed" with
@@ -585,6 +589,7 @@ def fetch_via_firecrawl(url: str, api_key: str) -> str:
     whole live check finished in 6 s, no `[warn]`, because Firecrawl answered
     `success: true` with the mirror's 502 error page).
     """
+    import urllib.error as _uer
     import urllib.request as _ur
 
     payload = json.dumps({
@@ -598,8 +603,24 @@ def fetch_via_firecrawl(url: str, api_key: str) -> str:
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
         method="POST",
     )
-    with _ur.urlopen(req, timeout=max(float(FETCH_TIMEOUT), 5.0)) as resp:
-        raw = resp.read().decode("utf-8", "replace")
+    try:
+        with _ur.urlopen(req, timeout=max(float(FETCH_TIMEOUT), 5.0)) as resp:
+            raw = resp.read().decode("utf-8", "replace")
+    except _uer.HTTPError as e:
+        # Firecrawl ITSELF answered a non-2xx: the scrape infrastructure is down
+        # or gone — NOT our key, quota or query set (unchanged since the last green
+        # run). 410 Gone and 5xx are EXTERNAL failures, so excuse them loudly like
+        # a mirror outage (issue #291) instead of letting them fall through as a
+        # neutral `failed` into the misleading QUIET verdict that reds every PR
+        # (issue #1919, measured 2026-12-10: all 35 queries `HTTP Error 410: Gone`,
+        # `failed=35 outage=0 refused=0 timeouts=0` → quiet → every open PR blocked).
+        # 4xx auth/quota codes (401/402/403) stay OURS and propagate as before.
+        if e.code == 410 or e.code >= 500:
+            raise UpstreamOutage(
+                f"Firecrawl's scrape endpoint answered HTTP {e.code} — the scrape "
+                f"source is unreachable or gone (an external failure, not our key "
+                f"or query set; issue #1919)") from e
+        raise
     try:
         body = json.loads(raw)
     except json.JSONDecodeError as e:

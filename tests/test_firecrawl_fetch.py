@@ -243,6 +243,68 @@ def test_an_error_page_without_a_reported_status_is_still_an_outage():
     httpd.shutdown()
 
 
+def test_firecrawl_410_gone_is_an_excused_outage_not_a_neutral_failure():
+    """issue #1919: Firecrawl's OWN endpoint answered HTTP 410 Gone for every
+    scrape (measured 2026-12-10, all 35 queries `HTTP Error 410: Gone`, runs
+    48574254474 / 48584132418 / 48589456737). A non-2xx from Firecrawl raises at
+    `urlopen` and was NOT classified in `fetch_via_firecrawl`, so it fell through
+    `gather_x`'s generic handler as a NEUTRAL `failed` (`failed=35 outage=0
+    refused=0 timeouts=0`) and `zero_hit_verdict` fell through every excusing
+    prong to the misleading QUIET verdict — red on every open PR. A 410 (or 5xx)
+    from Firecrawl's own endpoint is an EXTERNAL scrape-infrastructure failure:
+    excuse it loudly like a mirror outage (#291), never a neutral failure."""
+    httpd, url = _serve(b"", status=410)
+
+    with _endpoint(url):
+        err = _raises(UT.fetch_via_firecrawl, "https://lightbrd.com/search?f=tweets&q=x", "k")
+
+    check("410: it RAISES instead of returning a page", bool(err), err or "(returned)")
+    check("410: classified as an UPSTREAM OUTAGE (excused, loud), not a neutral failure",
+          "UpstreamOutage" in err, err)
+    check("410: it names the status Firecrawl's endpoint answered", "410" in err, err)
+    httpd.shutdown()
+
+
+def test_a_full_run_of_firecrawl_410s_is_a_non_blocking_outage():
+    """End to end (issue #1919): every query's scrape answers HTTP 410 from
+    Firecrawl's own endpoint, so `gather_x` must count them as OUTAGES and the
+    verdict must not block. Before the fix they were neutral `failed` and the
+    verdict fell to QUIET (exit 1), reding every open PR's auto-merge."""
+    httpd, url = _serve(b"", status=410)
+    stats: dict = {}
+    captured = io.StringIO()
+
+    with _endpoint(url), contextlib.redirect_stdout(captured):
+        UT.gather_x({"models": [{"name": "Qwen3.8-27B"}]}, stats)
+
+    httpd.shutdown()
+    out = captured.getvalue()
+    kind, code, _ = UT.zero_hit_verdict(stats)
+    check("410 run: every query is counted as an OUTAGE, none as a neutral failure",
+          stats["outage"] == stats["queries"] and stats["failed"] == 0, stats)
+    check("410 run: the verdict is a non-blocking OUTAGE, not a quiet search",
+          kind == "outage" and code == 0, (kind, code))
+    check("410 run: it warns loudly per query and names the 410",
+          out.count("[warn]") >= stats["queries"] and "410" in out, out[:300])
+
+
+def test_firecrawl_5xx_is_an_excused_outage_too():
+    """issue #1919: the SAME external-infrastructure classification covers
+    Firecrawl's own 5xx. A `500` was previously a NEUTRAL `failed` —
+    `is_upstream_timeout` only recognises 502/503/504/522 — so it too fell
+    through `zero_hit_verdict` to the quiet verdict and red every PR. The fix
+    classifies any 5xx from Firecrawl's own endpoint as an excused outage."""
+    httpd, url = _serve(b"", status=500)
+
+    with _endpoint(url):
+        err = _raises(UT.fetch_via_firecrawl, "https://lightbrd.com/search?f=tweets&q=x", "k")
+
+    check("5xx: classified as an UPSTREAM OUTAGE, not a neutral failure",
+          "UpstreamOutage" in err, err)
+    check("5xx: it names the status Firecrawl's endpoint answered", "500" in err, err)
+    httpd.shutdown()
+
+
 def test_a_bot_wall_is_a_refusal_not_an_outage():
     """A 403 challenge must stay OUR problem (still red): it is the scrape that
     failed, not the mirror that is down."""
@@ -609,6 +671,9 @@ def main() -> int:
     test_a_refused_scrape_warns_per_query_instead_of_reporting_a_quiet_search()
     test_a_mirror_error_page_is_an_upstream_outage_not_a_page()
     test_an_error_page_without_a_reported_status_is_still_an_outage()
+    test_firecrawl_410_gone_is_an_excused_outage_not_a_neutral_failure()
+    test_a_full_run_of_firecrawl_410s_is_a_non_blocking_outage()
+    test_firecrawl_5xx_is_an_excused_outage_too()
     test_a_bot_wall_is_a_refusal_not_an_outage()
     test_a_healthy_page_is_never_read_as_an_outage()
     test_the_verdict_tells_an_outage_from_a_refusal_and_a_quiet_search()
