@@ -11,3 +11,4 @@ AGENTS.md §8 (new row) and `tests/test_rulebook_error_block_region_first_1578.p
 Other owed rows; the audit check's own implementation.
 
 Issue: #1914
+PR: #1920

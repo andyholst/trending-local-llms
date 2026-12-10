@@ -9,13 +9,12 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **2** · archived: **662**
+Active changes: **1** · archived: **663**
 
 ## Active changes
 
 | Change | State | Issue | PR | Capability specs | Tasks | Proposal |
 |---|---|---|---|---|---|---|
-| `agents8-batch3d-vram-tier-1914` | active | #1914 | — | [vram-tier-audit](openspec/changes/agents8-batch3d-vram-tier-1914/specs/vram-tier-audit/spec.md) | 2/2 | [proposal.md](openspec/changes/agents8-batch3d-vram-tier-1914/proposal.md) |
 | `heartbeat-1282` | active | — | — | [fleet-watch](openspec/changes/heartbeat-1282/specs/fleet-watch/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/heartbeat-1282/proposal.md) |
 
 ## Archived changes
@@ -157,6 +156,7 @@ Active changes: **2** · archived: **662**
 | `agents8-batch3b-endpoint-1354` | archived | #1354 | #1917 | [endpoint](openspec/changes/archive/agents8-batch3b-endpoint-1354/specs/endpoint/spec.md) | 2/2 | [proposal.md](openspec/changes/archive/agents8-batch3b-endpoint-1354/proposal.md) |
 | `agents8-batch3b-pr-resolve-1370` | archived | #1370 | #1917 | [pr-resolve](openspec/changes/archive/agents8-batch3b-pr-resolve-1370/specs/pr-resolve/spec.md) | 2/2 | [proposal.md](openspec/changes/archive/agents8-batch3b-pr-resolve-1370/proposal.md) |
 | `agents8-batch3c-reconcile-1483` | archived | #1483 | #1918 | [fleet-reconcile](openspec/changes/archive/agents8-batch3c-reconcile-1483/specs/fleet-reconcile/spec.md) | 2/2 | [proposal.md](openspec/changes/archive/agents8-batch3c-reconcile-1483/proposal.md) |
+| `agents8-batch3d-vram-tier-1914` | archived | #1914 | #1920 | [vram-tier-audit](openspec/changes/archive/agents8-batch3d-vram-tier-1914/specs/vram-tier-audit/spec.md) | 2/2 | [proposal.md](openspec/changes/archive/agents8-batch3d-vram-tier-1914/proposal.md) |
 | `agents8-filer-owed-rows-1444` | archived | #1444 · #1611 · #1637 · #1674 · #1388 · #1655 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-owed-rows-1444/specs/agents-guard-registry/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/agents8-filer-owed-rows-1444/proposal.md) |
 | `agents8-filer-row-1388` | archived | #1388 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1388/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1388/proposal.md) |
 | `agents8-filer-row-1611` | archived | #1611 | #1906 | [agents-guard-registry](openspec/changes/archive/agents8-filer-row-1611/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/agents8-filer-row-1611/proposal.md) |
