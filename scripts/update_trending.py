@@ -1827,6 +1827,7 @@ def render_readme(store: dict, today: datetime) -> str:
     def trending_card_section() -> str:
         most_loved_anchor = ("#-most-loved-open-weight-models-on-x-ranked-by-trend-"
                              "7-day-buzz--speed")
+        no_ram = sum(1 for m in models if not m.get("system_ram_min"))
         parts = [
             "## 🔥 Trending for your card — low end first",
             "",
@@ -1845,6 +1846,10 @@ def render_readme(store: dict, today: datetime) -> str:
             " the **tier** and speed bonus come from the card in the **Best t/s that fits** cell, so a larger"
             " headline card in the badge does not mean the row is misplaced — see"
             " [🖥️ Pick your card](#-pick-your-card--what-fits-your-vram) for the tier rule.",
+            "",
+            f"**RAM floors are stated where a post measured them**: {no_ram} of {len(models)} model rows"
+            " carry no measured `system_ram_min` — those rows are **unmeasured**, never invented, and the"
+            " per-tier audit (`make validate`, data stage) enumerates every gap by tier (issue #1902).",
             "",
         ]
         for t in CARD_TIERS_GB:

@@ -20,6 +20,8 @@ Ranked by a **tier-local trend**: the model's own 7-day buzz, plus a speed bonus
 
 The `VRAM` badge is the model's least-needed VRAM and the card behind its **headline** figure; the **tier** and speed bonus come from the card in the **Best t/s that fits** cell, so a larger headline card in the badge does not mean the row is misplaced — see [🖥️ Pick your card](#-pick-your-card--what-fits-your-vram) for the tier rule.
 
+**RAM floors are stated where a post measured them**: 63 of 120 model rows carry no measured `system_ram_min` — those rows are **unmeasured**, never invented, and the per-tier audit (`make validate`, data stage) enumerates every gap by tier (issue #1902).
+
 ### Up to 8 GB
 
 _No trending model has evidence at 8 GB yet. That is a **collection gap, not “nothing fits”**: the search legs must ask for these cards (`skills/gather-data.md`, issue #337)._
