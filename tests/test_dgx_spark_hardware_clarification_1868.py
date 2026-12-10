@@ -59,18 +59,19 @@ NVIDIA_TOKEN = "NVIDIA DGX Spark (GB10)"
 SIBLING_POST = "niklaslenz_ai/status/2111204284453044383"
 SIBLING_LABEL = "NVIDIA DGX Spark (one)"
 
-# Pinned from this PR's refreshed head 21d1c453 (2026-12-03), not from the base:
+# Pinned from this PR's refreshed head cd7ab7a (2026-12-09), not from the base:
 # EXPECTED_OTHERS_DIGEST is a digest of the WHOLE measurements store with ONLY
 # these two hardware fields normalised to a placeholder — it is identical to the
 # pre-change store, so the clarification is the ONLY measurement value the refresh
 # moved. EXPECTED_MODELS_DIGEST / EXPECTED_POSTS_DIGEST are this head's whole-file
-# bytes: the refresh legitimately rewrote them (8 models' engagement rollups and the
-# generated_utc stamp in models.json; a re-serialisation of posts.json whose
-# canonical content is unchanged). They move when the data moves, not when the
+# bytes: the refresh legitimately rewrote them (two models' engagement rollups grew
+# from newly ingested posts — rule 3b, counters only grow — the table re-ranked and
+# the generated_utc stamp moved in models.json; posts.json was re-serialised with
+# its canonical content unchanged). They move when the data moves, not when the
 # clarification does.
 EXPECTED_OTHERS_DIGEST = "d574b5b9e389936a121f448901f4ef9fbec345e8980ab7317f6e351a19853598"
-EXPECTED_MODELS_DIGEST = "e900a730501f4a9a232bc521be77ecabb0f58457c52643a2a6fdcfd93bf0bfc9"
-EXPECTED_POSTS_DIGEST = "8d551631415c171cef82b6d9c805a4a4f0f17fca68f602b7ed99dbfe4940a30d"
+EXPECTED_MODELS_DIGEST = "7da82a5ab704e8b9437b75fd3ff562ed95a4a05b32d7f75378db37f9ad8063ac"
+EXPECTED_POSTS_DIGEST = "9f94dbaae97dc76a26827ccd2ffa60636265def81c40d03796a07cffb1446ece"
 
 # Every non-hardware field of the two rows, pinned from base.
 EXPECTED_FIELDS = {
