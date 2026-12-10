@@ -9,12 +9,13 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **648**
+Active changes: **2** · archived: **648**
 
 ## Active changes
 
 | Change | State | Issue | PR | Capability specs | Tasks | Proposal |
 |---|---|---|---|---|---|---|
+| `gh-identity-owed-rows-1667` | active | #1667 · #1671 · #1685 · #1721 · #1701 · #1687 | — | [agents-guard-registry](openspec/changes/gh-identity-owed-rows-1667/specs/agents-guard-registry/spec.md) | 8/8 | [proposal.md](openspec/changes/gh-identity-owed-rows-1667/proposal.md) |
 | `heartbeat-1282` | active | — | — | [fleet-watch](openspec/changes/heartbeat-1282/specs/fleet-watch/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/heartbeat-1282/proposal.md) |
 
 ## Archived changes

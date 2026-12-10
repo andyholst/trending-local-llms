@@ -580,6 +580,34 @@ def test_the_filer_owed_rows_refusal_pins_are_written():
           "test_an_explicit_owed_row_section_that_is_not_a_heading_is_refused" in row, row[:120])
 
 
+def test_the_gh_identity_owed_rows_are_written():
+    """The six gh-identity/field-contract owed rows are WRITTEN, not promised (issues
+    #1667/#1671/#1685/#1721/#1701/#1687, landed by gh-identity-owed-rows-1667): the
+    rebase seam's proven-identity guards, the field contract's `gh api --jq` surface
+    guards, and the closure proof's two credential guards — plus the §6s correction
+    that the printed identity line is LOCAL intent, not evidence."""
+    s8 = section8()
+    for needle in (
+        "test_the_seam_proves_the_pushed_identity_from_githubs_own_run",
+        "test_a_failing_rebase_seam_shows_its_own_output_in_the_job_log",
+        "test_the_recorded_actor_selects_the_push_identity_label",
+        "test_the_identity_read_uses_githubs_own_record_and_never_guesses",
+        "test_a_planted_jq_path_is_refused",
+        "test_a_planted_json_projection_path_is_refused",
+        "test_identity_jq_pick_rename_is_caught",
+        "test_the_api_read_surface_is_recorded",
+        "test_the_merge_job_proves_closure_with_a_credential_that_can_read_issues",
+        "test_a_gh_failure_names_the_credential_variable_in_use",
+    ):
+        check(f"§8 names {needle}", needle in s8, "the owed row is absent or was dropped")
+    check("§8 carries the verify-closure row",
+          "tests/test_verify_closure.py` (rules 6e/3d, issues #1687/#1701)" in s8,
+          "the new closure-proof row is missing")
+    check("§6s states the printed identity line is LOCAL intent, not evidence",
+          "LOCAL intent, NOT the" in AGENTS.read_text(encoding="utf-8"),
+          "the §6s correction is absent")
+
+
 def main() -> int:
     print("the owed §8 rows (issues #310/#391/#400/#369)")
     test_the_owed_rows_are_present()
@@ -587,6 +615,7 @@ def main() -> int:
     test_the_conflict_repair_path_is_named_in_6b()
     test_the_repair_contract_is_named_in_6s()
     test_the_rows_this_session_owed_are_written()
+    test_the_gh_identity_owed_rows_are_written()
     test_the_storage_offload_row_is_written()
     test_the_engine_meta_row_is_written()
     test_the_per_entry_dedup_row_is_written()
