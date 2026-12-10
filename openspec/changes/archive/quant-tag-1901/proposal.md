@@ -1,6 +1,7 @@
 # Canonical quant-tag derivation + coverage audit
 
 Issue: #1901
+PR: #1915
 **Capability:** `quant-tag` (new — the quant dimension becomes canonical/queryable)
 
 ## Why

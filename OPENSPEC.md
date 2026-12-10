@@ -9,14 +9,13 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **2** · archived: **654**
+Active changes: **1** · archived: **655**
 
 ## Active changes
 
 | Change | State | Issue | PR | Capability specs | Tasks | Proposal |
 |---|---|---|---|---|---|---|
 | `heartbeat-1282` | active | — | — | [fleet-watch](openspec/changes/heartbeat-1282/specs/fleet-watch/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/heartbeat-1282/proposal.md) |
-| `quant-tag-1901` | active | #1901 | — | [quant-tag](openspec/changes/quant-tag-1901/specs/quant-tag/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/quant-tag-1901/proposal.md) |
 
 ## Archived changes
 
@@ -517,6 +516,7 @@ Active changes: **2** · archived: **654**
 | `python-env-seam-in-container` | archived | #1411 | #1451 | [python-env-seam](openspec/changes/archive/python-env-seam-in-container/specs/python-env-seam/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/python-env-seam-in-container/proposal.md) |
 | `qa-validate-carries-the-guard` | archived | #279 | — | [qa-validate-carries-the-guard](openspec/changes/archive/qa-validate-carries-the-guard/specs/qa-validate-carries-the-guard/spec.md) | 10/10 | [proposal.md](openspec/changes/archive/qa-validate-carries-the-guard/proposal.md) |
 | `qa-validate-timeout-1845` | archived | #1845 | #1846 | [qa-validate-timeout](openspec/changes/archive/qa-validate-timeout-1845/specs/qa-validate-timeout/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/qa-validate-timeout-1845/proposal.md) |
+| `quant-tag-1901` | archived | #1901 | #1915 | [quant-tag](openspec/changes/archive/quant-tag-1901/specs/quant-tag/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/archive/quant-tag-1901/proposal.md) |
 | `query-coverage-guard` | archived | #264 | — | [query-coverage](openspec/changes/archive/query-coverage-guard/specs/query-coverage/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/query-coverage-guard/proposal.md) |
 | `query-coverage-unnamed-store` | archived | #1688 | #1692 | [query-coverage-unnamed-store](openspec/changes/archive/query-coverage-unnamed-store/specs/query-coverage-unnamed-store/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/query-coverage-unnamed-store/proposal.md) |
 | `query-coverage-window-independent-wiring` | archived | #1678 | #1684 | [query-coverage-prompt-wiring](openspec/changes/archive/query-coverage-window-independent-wiring/specs/query-coverage-prompt-wiring/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/query-coverage-window-independent-wiring/proposal.md) |
