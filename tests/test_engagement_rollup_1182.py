@@ -126,9 +126,12 @@ def test_the_shipped_store_carries_the_repair():
     store = json.loads((ROOT / "data" / "models.json").read_text())
     flash = next(m for m in store["models"] if m["id"] == "qwen3.8-flash-next-125b")
     e = flash["engagement"]
-    check("flash-next's 19,516 likes are now stored", e["likes"] == 19516, str(e["likes"]))
+    # Re-pinned by the 2026-12-09 refresh (cd7ab7a): the rollup grew with newly
+    # ingested posts — rule 3b, counters only grow, so the pin moves UP with the
+    # data (19,516 -> 31,186 likes, measured at the #1182 repair on 2026-11-21).
+    check("flash-next's 31,186 likes are now stored", e["likes"] == 31186, str(e["likes"]))
     check("and its comments / reshares / views", (e["comments"], e["reshares"], e["views"])
-          == (319, 210, 117971), str(e))
+          == (711, 884, 375144), str(e))
     zero_with_posts = 0
     for m in store["models"]:
         eng = m.get("engagement") or {}

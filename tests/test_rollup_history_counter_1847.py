@@ -132,8 +132,10 @@ def test_shipped_store_has_no_zero_with_liked_posts():
 def test_flash_next_pinned_counter_is_preserved():
     store = json.loads((ROOT / "data" / "models.json").read_text())
     flash = next(r for r in store["models"] if r["id"] == "qwen3.8-flash-next-125b")
-    check("flash-next stays at the pinned 19,516 likes (#1182)",
-          flash["engagement"]["likes"] == 19516, str(flash["engagement"]["likes"]))
+    # Re-pinned by the 2026-12-09 refresh (cd7ab7a): the #1182 rollup grew with
+    # newly ingested posts (rule 3b, counters only grow): 19,516 -> 31,186 likes.
+    check("flash-next stays at the pinned 31,186 likes (#1182)",
+          flash["engagement"]["likes"] == 31186, str(flash["engagement"]["likes"]))
 
 
 def test_wiring():
