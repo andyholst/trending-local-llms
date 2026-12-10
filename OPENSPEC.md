@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **648**
+Active changes: **1** · archived: **654**
 
 ## Active changes
 
@@ -330,6 +330,12 @@ Active changes: **1** · archived: **648**
 | `gh-api-identity-jq-read-guard` | archived | #1711 | #1719 | [gh-json-fields](openspec/changes/archive/gh-api-identity-jq-read-guard/specs/gh-json-fields/spec.md) | 14/14 | [proposal.md](openspec/changes/archive/gh-api-identity-jq-read-guard/proposal.md) |
 | `gh-api-jq-field-contract` | archived | #1668 | #1670 | [gh-api-jq-fields](openspec/changes/archive/gh-api-jq-field-contract/specs/gh-api-jq-fields/spec.md) | 7/8 · 1 blocked | [proposal.md](openspec/changes/archive/gh-api-jq-field-contract/proposal.md) |
 | `gh-api-python-read-guard` | archived | #1683 | #1712 | [gh-json-fields](openspec/changes/archive/gh-api-python-read-guard/specs/gh-json-fields/spec.md) | 14/14 | [proposal.md](openspec/changes/archive/gh-api-python-read-guard/proposal.md) |
+| `gh-identity-owed-rows-1667` | archived | #1667 · #1671 · #1685 · #1721 · #1701 · #1687 | #1911 | [agents-guard-registry](openspec/changes/archive/gh-identity-owed-rows-1667/specs/agents-guard-registry/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/gh-identity-owed-rows-1667/proposal.md) |
+| `gh-identity-row-1671` | archived | #1671 | #1911 | [agents-guard-registry](openspec/changes/archive/gh-identity-row-1671/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/gh-identity-row-1671/proposal.md) |
+| `gh-identity-row-1685` | archived | #1685 | #1911 | [agents-guard-registry](openspec/changes/archive/gh-identity-row-1685/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/gh-identity-row-1685/proposal.md) |
+| `gh-identity-row-1687` | archived | #1687 | #1911 | [agents-guard-registry](openspec/changes/archive/gh-identity-row-1687/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/gh-identity-row-1687/proposal.md) |
+| `gh-identity-row-1701` | archived | #1701 | #1911 | [agents-guard-registry](openspec/changes/archive/gh-identity-row-1701/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/gh-identity-row-1701/proposal.md) |
+| `gh-identity-row-1721` | archived | #1721 | #1911 | [agents-guard-registry](openspec/changes/archive/gh-identity-row-1721/specs/agents-guard-registry/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/gh-identity-row-1721/proposal.md) |
 | `gh-json-field-surface` | archived | #1160 | #1167 | [gh-json-field-surface](openspec/changes/archive/gh-json-field-surface/specs/gh-json-field-surface/spec.md) | 15/15 | [proposal.md](openspec/changes/archive/gh-json-field-surface/proposal.md) |
 | `gh-json-fields-scope-boundary` | archived | #1675 | #1700 | [gh-json-fields-scope-boundary](openspec/changes/archive/gh-json-fields-scope-boundary/specs/gh-json-fields-scope-boundary/spec.md) | 10/10 | [proposal.md](openspec/changes/archive/gh-json-fields-scope-boundary/proposal.md) |
 | `gh-json-projection-membership` | archived | #1676 | #1679 | [gh-json-projection-membership](openspec/changes/archive/gh-json-projection-membership/specs/gh-json-projection-membership/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/archive/gh-json-projection-membership/proposal.md) |
