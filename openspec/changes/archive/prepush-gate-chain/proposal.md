@@ -1,6 +1,7 @@
 # Proposal: prepush-gate-chain
 
 Issue: #1907
+PR: #1909
 
 ## Why
 
