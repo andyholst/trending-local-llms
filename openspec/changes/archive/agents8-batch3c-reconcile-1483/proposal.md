@@ -11,3 +11,4 @@ AGENTS.md §8 (fleet-lifecycle row, extended in place) and §7b (M:-wake duty); 
 Other owed rows; the reconcile seam's own implementation.
 
 Issue: #1483
+PR: #1918
