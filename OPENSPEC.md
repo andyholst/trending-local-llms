@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **669**
+Active changes: **1** · archived: **670**
 
 ## Active changes
 
@@ -468,6 +468,7 @@ Active changes: **1** · archived: **669**
 | `openspec-merge-tree-1239` | archived | #1239 (measured on origin/master `cebd71c7`) | #1240 | [openspec-index](openspec/changes/archive/openspec-merge-tree-1239/specs/openspec-index/spec.md) | 5/6 | [proposal.md](openspec/changes/archive/openspec-merge-tree-1239/proposal.md) |
 | `openspec-purpose-from-proposal` | archived | #1492 | #1927 | [openspec-purpose-derivation](openspec/changes/archive/openspec-purpose-from-proposal/specs/openspec-purpose-derivation/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/openspec-purpose-from-proposal/proposal.md) |
 | `openspec-purpose-retrofill` | archived | #1929 | #1930 | [openspec-purpose-retrofill](openspec/changes/archive/openspec-purpose-retrofill/specs/openspec-purpose-retrofill/spec.md) | 4/4 | [proposal.md](openspec/changes/archive/openspec-purpose-retrofill/proposal.md) |
+| `openspec-record-pr-aggregate` | archived | #1928 | #1932 | [openspec-record-pr-aggregate](openspec/changes/archive/openspec-record-pr-aggregate/specs/openspec-record-pr-aggregate/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/openspec-record-pr-aggregate/proposal.md) |
 | `order-guard-exact-heading` | archived | #718 | — | [order-guard-exact-heading](openspec/changes/archive/order-guard-exact-heading/specs/order-guard-exact-heading/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/order-guard-exact-heading/proposal.md) |
 | `order-guard-fixture-tolerant` | archived | #711 | — | [order-guard-fixture-tolerant](openspec/changes/archive/order-guard-fixture-tolerant/specs/order-guard-fixture-tolerant/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/order-guard-fixture-tolerant/proposal.md) |
 | `os-agnostic-make-cross-cutting-seams` | archived | #1496 | #1566 | [os-agnostic-make-cross-cutting-seams](openspec/changes/archive/os-agnostic-make-cross-cutting-seams/specs/os-agnostic-make-cross-cutting-seams/spec.md) | 13/13 | [proposal.md](openspec/changes/archive/os-agnostic-make-cross-cutting-seams/proposal.md) |

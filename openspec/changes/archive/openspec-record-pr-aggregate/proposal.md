@@ -1,6 +1,7 @@
 # openspec-record-pr-aggregate
 
 Issue: #1928
+PR: #1932
 
 ## Why
 
