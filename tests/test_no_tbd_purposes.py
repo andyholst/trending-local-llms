@@ -32,6 +32,12 @@ RE_PLACEHOLDER = re.compile(
     r"TBD - created by archiving change (.+)\. Update Purpose after archive\."
 )
 
+#: The aggregated spec's Purpose region: the text between the `## Purpose` header and
+#: the next section header (or end of file). The scanner checks THIS region only — a
+#: spec whose requirement prose merely QUOTES the placeholder (the #1492/#1929 meta
+#: deltas describe the seam they fill) is not a TBD Purpose and must not be flagged.
+PURPOSE_REGION = re.compile(r"^## Purpose[ \t]*\n(.*?)(?=^##[ \t]|\Z)", re.DOTALL | re.MULTILINE)
+
 _PASS = 0
 _FAIL = 0
 
@@ -47,10 +53,17 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 def scan(root: Path) -> list[tuple[str, str]]:
-    """Every aggregated spec whose Purpose is still the CLI's TBD placeholder."""
+    """Every aggregated spec whose PURPOSE is still the CLI's TBD placeholder.
+
+    Only the `## Purpose` region is inspected, so a spec that merely quotes the
+    placeholder in its requirement prose (a meta delta describing the seam) is not
+    a false positive; a spec with no Purpose region falls back to the whole file.
+    """
     problems: list[tuple[str, str]] = []
     for spec in sorted((root / "openspec" / "specs").glob("*/spec.md")):
-        m = RE_PLACEHOLDER.search(spec.read_text(encoding="utf-8"))
+        text = spec.read_text(encoding="utf-8")
+        region = PURPOSE_REGION.search(text)
+        m = RE_PLACEHOLDER.search(region.group(1) if region else text)
         if m:
             problems.append((str(spec.relative_to(root)), m.group(1)))
     return problems
@@ -102,11 +115,29 @@ def test_the_placeholder_grammar_round_trips() -> None:
           m.group(1) if m else "no match")
 
 
+def test_a_quoted_placeholder_in_requirements_is_not_flagged() -> None:
+    """The refinement (issue #1933): a spec whose requirement prose merely QUOTES the
+    placeholder (the #1492/#1929 meta deltas) has a real Purpose and is NOT a defect."""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        spec = root / "openspec" / "specs" / "demo-cap" / "spec.md"
+        spec.parent.mkdir(parents=True)
+        spec.write_text(
+            "# demo-cap Specification\n\n## Purpose\nA real derived purpose.\n\n## Requirements\n\n"
+            "The seam replaces the `TBD - created by archiving change <name>. "
+            "Update Purpose after archive.` line.\n",
+            encoding="utf-8",
+        )
+        check("a quoted placeholder in the requirements is not a false positive",
+              scan(root) == [], str(scan(root)))
+
+
 def main() -> int:
     test_the_scan_is_green_on_the_retrofilled_tree()
     test_the_scan_flags_a_planted_placeholder()
     test_the_scan_counts_every_planted_placeholder()
     test_the_placeholder_grammar_round_trips()
+    test_a_quoted_placeholder_in_requirements_is_not_flagged()
     print(f"PASSED {_PASS} | FAILED {_FAIL}")
     return 1 if _FAIL else 0
 
