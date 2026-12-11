@@ -1,6 +1,7 @@
 # live-smoke's data step is an offline store-existence check, not a network scrape
 
 Issue: #1922
+PR: #1924
 **Capability:** `live-smoke-offline-data-check` (new — live-smoke's data step becomes an offline store-existence check)
 
 ## Why
