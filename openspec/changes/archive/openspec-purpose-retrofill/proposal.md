@@ -1,6 +1,7 @@
 # openspec-purpose-retrofill
 
 Issue: #1929
+PR: #1930
 
 ## Why
 
