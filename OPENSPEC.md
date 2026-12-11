@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **666**
+Active changes: **1** · archived: **667**
 
 ## Active changes
 
@@ -564,6 +564,7 @@ Active changes: **1** · archived: **666**
 | `refresh-bot-stamps-its-window` | archived | #199 | — | [bot-coordination](openspec/changes/archive/refresh-bot-stamps-its-window/specs/bot-coordination/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/refresh-bot-stamps-its-window/proposal.md) |
 | `refresh-pr-on-the-fetched-tip` | archived | #177 (`tech-debt: Two overlapping refresh PRs conflict on the generated store, README and baseline`) | — | [refresh-publish](openspec/changes/archive/refresh-pr-on-the-fetched-tip/specs/refresh-publish/spec.md) | 12/12 | [proposal.md](openspec/changes/archive/refresh-pr-on-the-fetched-tip/proposal.md) |
 | `refresh-run-block-uses-gh-api` | archived | #320 | — | [refresh-run-block](openspec/changes/archive/refresh-run-block-uses-gh-api/specs/refresh-run-block/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/refresh-run-block-uses-gh-api/proposal.md) |
+| `refresh-safe-data-guard` | archived | #1925 | #1926 | [refresh-safe-data-guards](openspec/changes/archive/refresh-safe-data-guard/specs/refresh-safe-data-guards/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/refresh-safe-data-guard/proposal.md) |
 | `refresh-search-leg-hf-token` | archived | #363 | — | [bot-agent-run-safety](openspec/changes/archive/refresh-search-leg-hf-token/specs/bot-agent-run-safety/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/refresh-search-leg-hf-token/proposal.md) |
 | `refresh-sync-learns-ledger-stores` | archived | #997 — "`refresh_base.py`'s `GENERATED_PATHS` never learned the three ledger stores | #999 | [refresh-sync-guard](openspec/changes/archive/refresh-sync-learns-ledger-stores/specs/refresh-sync-guard/spec.md) | 5/5 | [proposal.md](openspec/changes/archive/refresh-sync-learns-ledger-stores/proposal.md) |
 | `refusals-ledger-landing-declaration` | archived | #1155 | #1157 | [data-refusal-ledger](openspec/changes/archive/refusals-ledger-landing-declaration/specs/data-refusal-ledger/spec.md) | 13/13 | [proposal.md](openspec/changes/archive/refusals-ledger-landing-declaration/proposal.md) |

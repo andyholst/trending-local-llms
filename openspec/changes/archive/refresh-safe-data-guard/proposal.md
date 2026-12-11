@@ -1,6 +1,7 @@
 # Proposal: refresh-safe-data-guard
 
 Issue: #1925
+PR: #1926
 
 ## Why
 
