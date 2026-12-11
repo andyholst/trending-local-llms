@@ -47,12 +47,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import openspec_index  # noqa: E402  (the ONE index generator + the shared _refs, rule 6d)
 import openspec_purpose  # noqa: E402  (the ONE Purpose derivation, issue #1492 — rule 6d)
+import openspec_aggregate_specs  # noqa: E402  (the ONE capability-spec aggregation, #1928/#1933 — rule 6d)
 
 ROOT = Path(__file__).resolve().parent.parent
-
-#: A change spec delta opens with this section header; the aggregated spec puts its
-#: requirements under `## Requirements`, so the delta header is stripped on aggregation.
-_DELTA_HEADER = re.compile(r"^## ADDED Requirements\s*\n", re.MULTILINE)
 
 #: A change's proposal already ends with a `PR:` header line? (either spelling)
 _EXISTING_PR = re.compile(r"^\**\s*PR:\**\s*[^\n]*$", re.MULTILINE)
@@ -215,35 +212,13 @@ def apply_ledger_stamp(root: Path, plan: dict, pr: int) -> list[int]:
 
 def _aggregate_specs(root: Path, change_dir: Path, proposal_path: Path) -> list[str]:
     """Create the capability specs this change ADDED that are still MISSING from
-    `openspec/specs/` — additive (rule 3b): an EXISTING capability spec is never
-    touched, only a missing one is created, carrying a real derived Purpose (the
-    ONE derivation from `openspec_purpose`, issue #1492) and the delta's
-    requirements under `## Requirements`. This is the record-pr archive path's
-    aggregation half (issue #1928): a bot-implemented change's capability must
-    reach the readable spec set, not sit only in `archive/`.
-
-    Returns the capability names it created. A capability whose spec already
-    exists is skipped (never overwritten/shrunk); one whose proposal cannot be
-    derived is skipped too (it stays missing — the additive-safe state).
+    `openspec/specs/` — additive (rule 3b). Delegates to the ONE aggregation in
+    `openspec_aggregate_specs` (issues #1928/#1933, rule 6d): a bot-implemented
+    change's capability must reach the readable spec set, not sit only in
+    `archive/`. An EXISTING spec is skipped; an undeterminable proposal leaves the
+    capability missing (additive-safe). Returns the capability names created.
     """
-    created: list[str] = []
-    for spec in sorted(change_dir.glob("specs/*/spec.md")):
-        cap = spec.parent.name
-        dest = root / "openspec" / "specs" / cap / "spec.md"
-        if dest.exists():
-            continue  # additive: never rewrite an existing capability spec
-        try:
-            purpose = openspec_purpose.derive_purpose(proposal_path)
-        except Exception:
-            continue  # undeterminable proposal — leave the capability missing
-        body = _DELTA_HEADER.sub("", spec.read_text(encoding="utf-8"), count=1)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(
-            f"# {cap} Specification\n\n## Purpose\n{purpose}\n\n## Requirements\n\n{body}",
-            encoding="utf-8",
-        )
-        created.append(cap)
-    return created
+    return openspec_aggregate_specs.aggregate_change(root, change_dir, proposal_path)
 
 
 def record(issue: int, pr: int, root: Path = ROOT) -> list[str]:
