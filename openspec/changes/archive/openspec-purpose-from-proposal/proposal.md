@@ -1,6 +1,7 @@
 # openspec-purpose-from-proposal
 
 Issue: #1492
+PR: #1927
 
 ## Why
 
