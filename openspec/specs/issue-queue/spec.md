@@ -1,7 +1,7 @@
 # issue-queue Specification
 
 ## Purpose
-TBD - created by archiving change reviewer-label-from-queue. Update Purpose after archive.
+The reviewer's default label is a THIRD copy of a shared literal.
 
 ## Requirements
 

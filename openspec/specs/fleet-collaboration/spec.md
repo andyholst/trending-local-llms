@@ -1,7 +1,7 @@
 # fleet-collaboration Specification
 
 ## Purpose
-TBD - created by archiving change fleet-collaboration-doc-1833. Update Purpose after archive.
+The owner directed (2026-11-27) that the tll fleet must document in detail how the bots work
 
 ## Requirements
 

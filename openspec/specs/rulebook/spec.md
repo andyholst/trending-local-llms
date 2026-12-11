@@ -1,7 +1,7 @@
 # rulebook Specification
 
 ## Purpose
-TBD - created by archiving change land-the-owed-rulebook-rows. Update Purpose after archive.
+Each of these issues was filed by rule 3c ("an issue that changes this file's behaviour must say
 
 ## Requirements
 

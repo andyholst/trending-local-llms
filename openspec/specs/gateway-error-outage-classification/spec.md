@@ -1,7 +1,7 @@
 # gateway-error-outage-classification Specification
 
 ## Purpose
-TBD - created by archiving change gateway-error-outage-class. Update Purpose after archive.
+A live search that reaches the lightbrd mirror and gets a TRANSPORT-level gateway error from it is
 
 ## Requirements
 

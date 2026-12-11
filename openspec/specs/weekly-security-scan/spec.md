@@ -1,7 +1,7 @@
 # weekly-security-scan Specification
 
 ## Purpose
-TBD - created by archiving change weekly-security-scan. Update Purpose after archive.
+The repo runs many third-party tools as pinned container images (gitleaks, and
 
 ## Requirements
 

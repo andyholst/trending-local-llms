@@ -1,7 +1,7 @@
 # fix-loop-self-archive-verdict Specification
 
 ## Purpose
-TBD - created by archiving change fix-loop-self-archive-exit-mapping. Update Purpose after archive.
+`scripts/fix_loop.sh` classifies the outcome of `make self-archive-guard` from the
 
 ## Requirements
 

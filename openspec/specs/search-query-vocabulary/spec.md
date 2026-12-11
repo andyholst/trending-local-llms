@@ -1,7 +1,7 @@
 # search-query-vocabulary Specification
 
 ## Purpose
-TBD - created by archiving change cpu-leg-query-vocabulary-audit. Update Purpose after archive.
+The CPU search leg went green on the 2026-11-11 refreshes while capturing ZERO
 
 ## Requirements
 

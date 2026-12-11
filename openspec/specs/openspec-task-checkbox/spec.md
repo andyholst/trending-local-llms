@@ -1,7 +1,7 @@
 # openspec-task-checkbox Specification
 
 ## Purpose
-TBD - created by archiving change single-checkbox-vocabulary. Update Purpose after archive.
+The two readers of an OpenSpec `tasks.md` spell the box vocabulary separately:
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # issue-review-queue Specification
 
 ## Purpose
-TBD - created by archiving change one-queue-reader. Update Purpose after archive.
+Two workflows read the same producer's output with two hand-rolled parsers, and only
 
 ## Requirements
 

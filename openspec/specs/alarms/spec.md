@@ -1,7 +1,7 @@
 # alarms Specification
 
 ## Purpose
-TBD - created by archiving change master-alarm-push-signal. Update Purpose after archive.
+`qa-validate`'s `validate` job runs on a `push` to master as well as on PRs, and every repair
 
 ## Requirements
 

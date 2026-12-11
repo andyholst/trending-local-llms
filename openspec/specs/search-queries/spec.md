@@ -1,7 +1,7 @@
 # search-queries Specification
 
 ## Purpose
-TBD - created by archiving change ranked-gaps-ask-every-dimension. Update Purpose after archive.
+Issue #414 gave every ranked model two queries — a throughput query and a
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # pr-message-preflight Specification
 
 ## Purpose
-TBD - created by archiving change live-pr-body-preflight-1710. Update Purpose after archive.
+Rule 6e makes the PR body the artifact that DECIDES which issue a squash closes, and #1704
 
 ## Requirements
 

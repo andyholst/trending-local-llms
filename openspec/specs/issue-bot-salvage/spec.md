@@ -1,7 +1,7 @@
 # issue-bot-salvage Specification
 
 ## Purpose
-TBD - created by archiving change issue-bot-salvage. Update Purpose after archive.
+The unattended contract (`bot-unattended`, preloaded into every leg) forbids asking a question, and
 
 ## Requirements
 

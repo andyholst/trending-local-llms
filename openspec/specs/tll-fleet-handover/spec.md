@@ -1,7 +1,7 @@
 # tll-fleet-handover Specification
 
 ## Purpose
-TBD - created by archiving change fleet-handover-live-pr-preflight. Update Purpose after archive.
+`make pr-message-check PR=<n>` exists and is proved by
 
 ## Requirements
 

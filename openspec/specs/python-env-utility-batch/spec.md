@@ -1,7 +1,7 @@
 # python-env-utility-batch Specification
 
 ## Purpose
-TBD - created by archiving change os-agnostic-make-utility-batch-seam. Update Purpose after archive.
+A bot/keeper job on a runner that has Docker but not the pinned Python/deps still runs eight public `make` targets through a bare HOST `python3 scripts/…`, so the runner OS/toolchain leaks into a generated artifact or report. The `$(PYTHON_RUN)` seam from Slice 1 already holds the container harness…
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # agent-log-capture Specification
 
 ## Purpose
-TBD - created by archiving change per-round-log-capture. Update Purpose after archive.
+`scripts/fix_loop.sh` runs up to `FIX_ROUNDS` (3) `make fix` rounds — plus a
 
 ## Requirements
 

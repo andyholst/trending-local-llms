@@ -1,7 +1,7 @@
 # fleet-mirror-union Specification
 
 ## Purpose
-TBD - created by archiving change fleet-mirror-union-zero-to-n-1478. Update Purpose after archive.
+`unexpected_growth()` in `tests/test_fleet_lifecycle.py` reports a unit only when it was
 
 ## Requirements
 

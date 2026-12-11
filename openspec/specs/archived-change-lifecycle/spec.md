@@ -1,7 +1,7 @@
 # archived-change-lifecycle Specification
 
 ## Purpose
-TBD - created by archiving change archive-record-pr-774. Update Purpose after archive.
+PR #753 implemented issue #518 (`record-the-pr-on-a-change`) and merged it on
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # check-counter-parity Specification
 
 ## Purpose
-TBD - created by archiving change check-counter-parity-1301. Update Purpose after archive.
+Every `tests/test_*.py` is a SCRIPT whose verdict is its own `check()` counter, turned into an exit code by `main()` and executed per-process by `scripts/run_tests.sh`. Plain `pytest` collects the `test_*` functions and never calls `main()`, so the two verdicts can disagree on the same bytes:…
 
 ## Requirements
 

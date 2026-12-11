@@ -1,7 +1,7 @@
 # fleet-cadence Specification
 
 ## Purpose
-TBD - created by archiving change weekly-cadence-wednesday. Update Purpose after archive.
+The owner asked that ALL periodic work stop its fine-grained cadence and run ONCE a
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # openspec-index Specification
 
 ## Purpose
-TBD - created by archiving change openspec-index-repair. Update Purpose after archive.
+`make openspec-check` is a gate of qa-validate's `validate` job, and `validate`
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # fetch-outage-verdict Specification
 
 ## Purpose
-TBD - created by archiving change gateway-status-shape-1714. Update Purpose after archive.
+`scripts/update_trending.py::is_upstream_timeout` classifies a transport failure by bare substring tokens, including the digit sequences `"522"`, `"504"`, `"502"` and `"503"`. Since #1707 made `timeouts > 0` the sole discriminator of the transport outage prong in `zero_hit_verdict`, any all-failed…
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # openspec-merge-tree-index Specification
 
 ## Purpose
-TBD - created by archiving change merge-tree-index-race-verdict-1822. Update Purpose after archive.
+The `OpenSpec index on the merge tree (issue #1239)` step in `qa-validate` merges
 
 ## Requirements
 

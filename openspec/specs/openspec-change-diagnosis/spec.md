@@ -1,7 +1,7 @@
 # openspec-change-diagnosis Specification
 
 ## Purpose
-TBD - created by archiving change openspec-active-twin-diagnosis. Update Purpose after archive.
+A branch can carry an ACTIVE `openspec/changes/<name>/` directory whose name is
 
 ## Requirements
 

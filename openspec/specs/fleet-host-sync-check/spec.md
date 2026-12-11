@@ -1,7 +1,7 @@
 # fleet-host-sync-check Specification
 
 ## Purpose
-TBD - created by archiving change fleet-host-sync-config-version. Update Purpose after archive.
+`make fleet-host-sync-check` compares every lane `config.yaml` byte-for-byte with
 
 ## Requirements
 

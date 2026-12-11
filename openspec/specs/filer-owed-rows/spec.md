@@ -1,7 +1,7 @@
 # filer-owed-rows Specification
 
 ## Purpose
-TBD - created by archiving change filer-owed-row-section-guard. Update Purpose after archive.
+`make owed-rows-check REPO=andyholst/trending-local-llms` exits 2 on the fetched base
 
 ## Requirements
 

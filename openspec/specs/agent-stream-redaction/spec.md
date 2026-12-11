@@ -1,7 +1,7 @@
 # agent-stream-redaction Specification
 
 ## Purpose
-TBD - created by archiving change scrub-run-attach-stdin. Update Purpose after archive.
+The `scrubbed_run` seam pipes the agent command into `$(PYTHON_RUN) python3
 
 ## Requirements
 

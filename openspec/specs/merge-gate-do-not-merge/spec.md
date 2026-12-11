@@ -1,7 +1,7 @@
 # merge-gate-do-not-merge Specification
 
 ## Purpose
-TBD - created by archiving change merge-gate-do-not-merge. Update Purpose after archive.
+GitHub-native auto-merge on the `qa-validate` pipeline's `auto-merge` job
 
 ## Requirements
 

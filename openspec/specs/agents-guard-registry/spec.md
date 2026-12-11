@@ -1,7 +1,7 @@
 # agents-guard-registry Specification
 
 ## Purpose
-TBD - created by archiving change owed-guard-rows-landed. Update Purpose after archive.
+Rule 6c requires a guard's §8 row in the same change as the guard. Ten changes shipped their guards
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # secret-scan Specification
 
 ## Purpose
-TBD - created by archiving change secret-scan-gitignored-artifact-fileset. Update Purpose after archive.
+`make secret-scan` is the pre-push gate (rule 3d), and it was going red on files
 
 ## Requirements
 

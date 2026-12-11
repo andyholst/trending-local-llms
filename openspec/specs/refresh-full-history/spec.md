@@ -1,7 +1,7 @@
 # refresh-full-history Specification
 
 ## Purpose
-TBD - created by archiving change refresh-full-history. Update Purpose after archive.
+The refresh `aggregate` job is the pipeline's QA pass (`make qa-report` → `validate` + `test`), and it
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # auxiliary-judge-route Specification
 
 ## Purpose
-TBD - created by archiving change goal-judge-served-pin-1798. Update Purpose after archive.
+Hermes pauses a goal after five judge transport failures when `auxiliary.goal_judge` is pinned to a
 
 ## Requirements
 
