@@ -447,6 +447,7 @@ openspec-archive: openspec-image python-env-image ## Move a completed change to 
 	@test -n "$(NAME)" || { echo "Usage: make openspec-archive NAME=<change>"; exit 1; }
 	docker run $(OS_OPTS) openspec archive $(NAME) -y
 	$(PYTHON_RUN) python3 scripts/openspec_archive_newline.py --name "$(NAME)"
+	$(PYTHON_RUN) python3 scripts/openspec_purpose.py --name "$(NAME)"
 
 openspec-shell: openspec-image ## Interactive shell into the repo with the openspec CLI
 	docker run --rm -it -v "$$PWD":/repo:rw -w /repo $(OPENSPEC_IMAGE) /bin/sh
