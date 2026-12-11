@@ -11,11 +11,11 @@ name: qa-validate
 #                   tests (incl. Makefile recipe, workflow wiring and fix-loop
 #                   control-flow tests). A red validate dispatches nothing (issue
 #                   #814): it stays red for the §6r sweep or a human.
-#   live-smoke      REAL network, bounded: one real Hermes call through the
-#                   search alias, the model-caps check and a real
-#                   --require-hits search. NO lightbrd reachability probe: it
-#                   timed out (522/read timeouts) and cancelled this job at 25m,
-#                   reddening every PR on a third-party mirror (#1278/#1279).
+#   live-smoke      Bounded, OFFLINE at the data edge (issue #1922): the
+#                   model-caps check and an offline data-store existence check
+#                   (make verify-store-exists). The former real --require-hits
+#                   Firecrawl->lightbrd scrape reddened every PR on a third-party
+#                   mirror outage (#1278/#1279/#1919); validate-fetch stays manual.
 #   auto-merge      when `validate` AND `live-smoke` are GREEN on a same-repo,
 #                   non-draft PR: squash-merge exactly the validated head commit
 #                   and delete the feature branch (owner PAT). Red -> stays open.
@@ -25,7 +25,8 @@ name: qa-validate
 #
 # Local equivalent:
 #   make docker-build docker-test-build && make validate validate-search validate-mapped test
-#   NOUS_API_KEY=... FIRECRAWL_API_KEY=... make pipeline-smoke validate-fetch
+#   make verify-store-exists            (offline live-smoke data step, issue #1922)
+#   NOUS_API_KEY=... FIRECRAWL_API_KEY=... make pipeline-smoke validate-fetch  (manual only)
 
 on:
   pull_request:
@@ -556,8 +557,12 @@ jobs:
           PROFILES_HOME: ${{ runner.temp }}/hermes-profiles
         run: make agent-image-smoke
 
-      - name: Search returns data (real Firecrawl->lightbrd, --require-hits)
-        run: make validate-fetch
+      # Owner directive (2026-12-10, issue #1922): this step was a REAL
+      # Firecrawl->lightbrd network scrape bound to an external mirror — a mirror
+      # outage (issue #1919) reddened every open PR. It is now an OFFLINE
+      # data-store existence check: pure filesystem, no network, no credential.
+      - name: Data store present (offline existence check, no network)
+        run: make verify-store-exists
 
   auto-merge:
     needs: [validate, live-smoke]

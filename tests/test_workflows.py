@@ -325,7 +325,12 @@ def test_qa_validate():
                                          "hermes -z", "make search-nvidia", "make search-metal",
                                          "make search-cpu", "make search-amd")), "")
     check("qa: live model-caps check", "make model-caps" in live, "")
-    check("qa: live --require-hits search", "make validate-fetch" in live, "")
+    # Owner directive (2026-12-10, issue #1922): the live network fetch was
+    # REPLACED by an OFFLINE data-store existence check. live-smoke must run
+    # `make verify-store-exists` and NOT the network-bound live scrape, so a
+    # mirror outage can never redden a PR again (issue #1919 class).
+    check("qa: live-smoke runs the OFFLINE store-existence check, not the network fetch (#1922)",
+          "make verify-store-exists" in live and "make validate-fetch" not in live, live[-200:])
     # Issue #814: the fix-bot repair pipeline was RETIRED. qa-validate dispatches
     # no repairer: a red validate stays red, and its qa-report artifact is the handoff.
     # (Its OWN `on: workflow_dispatch:` trigger — a human re-running validation — is
