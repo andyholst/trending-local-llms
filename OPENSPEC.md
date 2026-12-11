@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **1** · archived: **670**
+Active changes: **1** · archived: **671**
 
 ## Active changes
 
@@ -457,6 +457,7 @@ Active changes: **1** · archived: **670**
 | `only-refresh-cron-stays-active` | archived | #1029 | #1030 | [alarms](openspec/changes/archive/only-refresh-cron-stays-active/specs/alarms/spec.md)<br>[fleet-cadence](openspec/changes/archive/only-refresh-cron-stays-active/specs/fleet-cadence/spec.md)<br>[merge-gate-no-llm-calls](openspec/changes/archive/only-refresh-cron-stays-active/specs/merge-gate-no-llm-calls/spec.md) | 13/13 | [proposal.md](openspec/changes/archive/only-refresh-cron-stays-active/proposal.md) |
 | `openspec-archive-1763` | archived | #1763 | #1777 | [openspec-lifecycle](openspec/changes/archive/openspec-archive-1763/specs/openspec-lifecycle/spec.md) | 4/4 | [proposal.md](openspec/changes/archive/openspec-archive-1763/proposal.md) |
 | `openspec-archive-lifecycle` | archived | #183 | — | [openspec-lifecycle](openspec/changes/archive/openspec-archive-lifecycle/specs/openspec-lifecycle/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/openspec-archive-lifecycle/proposal.md) |
+| `openspec-backfill-specs` | archived | #1933 | #1934 | [openspec-backfill-specs](openspec/changes/archive/openspec-backfill-specs/specs/openspec-backfill-specs/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/openspec-backfill-specs/proposal.md) |
 | `openspec-backlog-cap` | archived | #938 — "openspec-check must FAIL the merge gate when 50 OpenSpec changes are | #939 | [openspec-backlog](openspec/changes/archive/openspec-backlog-cap/specs/openspec-backlog/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/openspec-backlog-cap/proposal.md) |
 | `openspec-image-local-shortcut` | archived | #767 | #921 | [openspec-image-seam](openspec/changes/archive/openspec-image-local-shortcut/specs/openspec-image-seam/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/openspec-image-local-shortcut/proposal.md) |
 | `openspec-image-multiarch-919` | archived | #919 — "Publishing the OpenSpec CLI image stays amd64-only, so a fresh arm64 | #957 | [openspec-image-publishing](openspec/changes/archive/openspec-image-multiarch-919/specs/openspec-image-publishing/spec.md) | 7/7 | [proposal.md](openspec/changes/archive/openspec-image-multiarch-919/proposal.md) |

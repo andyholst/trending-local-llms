@@ -1,6 +1,7 @@
 # openspec-backfill-specs
 
 Issue: #1933
+PR: #1934
 
 ## Why
 
