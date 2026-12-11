@@ -1,7 +1,7 @@
 # hermes-toolchain Specification
 
 ## Purpose
-TBD - created by archiving change pin-raise-1723. Update Purpose after archive.
+`make hermes-pin-freshness` filed #1723: the repository pins the Hermes agent to `0.23.3` in both `Makefile` and `Dockerfile`, while the upstream stable release channel now serves `v0.23.4`. A pinned build is reproducible but silently ages — every fleet image keeps baking a version the channel has…
 
 ## Requirements
 

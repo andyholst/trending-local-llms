@@ -1,7 +1,7 @@
 # worktree-base-checkout-provenance Specification
 
 ## Purpose
-TBD - created by archiving change worktree-base-mode-path-1334. Update Purpose after archive.
+`scripts/worktree_base.py`'s three modes that take NO target branch — `check`, `advance`
 
 ## Requirements
 

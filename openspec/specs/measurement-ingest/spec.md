@@ -1,7 +1,7 @@
 # measurement-ingest Specification
 
 ## Purpose
-TBD - created by archiving change joint-comparison-figure. Update Purpose after archive.
+`misattributed_measurement_reason` returns None as soon as the text carries a
 
 ## Requirements
 

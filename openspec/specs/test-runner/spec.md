@@ -1,7 +1,7 @@
 # test-runner Specification
 
 ## Purpose
-TBD - created by archiving change one-test-runner. Update Purpose after archive.
+`_test` was:
 
 ## Requirements
 

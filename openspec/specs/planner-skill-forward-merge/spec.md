@@ -1,7 +1,7 @@
 # planner-skill-forward-merge Specification
 
 ## Purpose
-TBD - created by archiving change planner-skill-ahead-1781. Update Purpose after archive.
+`make fleet-host-sync-check BASE=origin/master` measured one divergence at base `c33a62b1`:
 
 ## Requirements
 

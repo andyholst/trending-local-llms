@@ -1,7 +1,7 @@
 # os-agnostic-make-python-env-seam Specification
 
 ## Purpose
-TBD - created by archiving change os-agnostic-make-python-env-seam. Update Purpose after archive.
+Today `make` is not OS-agnostic: the OpenSpec CLI runs in its own image, but
 
 ## Requirements
 

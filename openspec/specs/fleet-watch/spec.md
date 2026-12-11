@@ -1,7 +1,7 @@
 # fleet-watch Specification
 
 ## Purpose
-TBD - created by archiving change watch-s-marker-1620. Update Purpose after archive.
+#1265's design (section 5, Child 3) adds an `S:<issue>:<claim-id>:stale|released` detector
 
 ## Requirements
 

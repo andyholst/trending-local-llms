@@ -1,7 +1,7 @@
 # issue-bot-artifacts Specification
 
 ## Purpose
-TBD - created by archiving change captured-recipe-is-silent. Update Purpose after archive.
+`make` echoes each recipe line to stdout. `#562` replaced the sweep's `sed` of the queue
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # owed-row-derivation Specification
 
 ## Purpose
-TBD - created by archiving change owed-row-derived-needle. Update Purpose after archive.
+`make owed-rows-check REPO=andyholst/trending-local-llms` reported `[owed-rows] #1357 section=8 needle='tests/test_watch_monitor.py' LANDED AGENTS.md:2439`, but `grep -c run_prs AGENTS.md` answers `0` — the §8 row was never extended. The marker was DERIVED by `scripts/owed_row_derive.py`, whose…
 
 ## Requirements
 

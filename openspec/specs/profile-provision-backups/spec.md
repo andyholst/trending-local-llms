@@ -1,7 +1,7 @@
 # profile-provision-backups Specification
 
 ## Purpose
-TBD - created by archiving change profile-provision-backup-skills-1754. Update Purpose after archive.
+`agent-profile-provision` copies a lane's rendered `config.yaml` into the Hermes profile home and
 
 ## Requirements
 

@@ -1,7 +1,7 @@
 # search-fetch Specification
 
 ## Purpose
-TBD - created by archiving change firecrawl-refusal-is-loud. Update Purpose after archive.
+Every PR's `live-smoke` job went red from ~03:05Z on 2026-10-16:
 
 ## Requirements
 

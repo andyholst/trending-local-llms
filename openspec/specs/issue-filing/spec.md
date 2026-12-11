@@ -1,7 +1,7 @@
 # issue-filing Specification
 
 ## Purpose
-TBD - created by archiving change issue-body-prefile-check-1730. Update Purpose after archive.
+`pr-closure.yml` runs `make issue-message-check ISSUE_EVENT=…` on `issues:opened/edited/reopened` for bodies that declare `<!-- message-pattern-opt-in -->`. Run 45597931849 failed in job `closure` on #1727's body: it declared the marker but omitted `## Technical Solution`, so the gate refused a…
 
 ## Requirements
 

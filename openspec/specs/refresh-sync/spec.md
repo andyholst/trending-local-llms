@@ -1,7 +1,7 @@
 # refresh-sync Specification
 
 ## Purpose
-TBD - created by archiving change refresh-fixture-generated-paths-1828. Update Purpose after archive.
+Refresh run 46022812623 got every leg green, then `aggregate` failed twice. #1826 and #1827 cover the two test modules. The second failure is `Commit + open PR if changed`: `refresh-sync` refused the tree because `tests/fixtures/hermes_releases_latest.json` is not in `GENERATED_PATHS`, so no…
 
 ## Requirements
 

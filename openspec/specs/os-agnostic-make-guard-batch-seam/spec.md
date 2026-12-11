@@ -1,7 +1,7 @@
 # os-agnostic-make-guard-batch-seam Specification
 
 ## Purpose
-TBD - created by archiving change os-agnostic-make-guard-batch-seam. Update Purpose after archive.
+Slice 1 (PR #727, merged to `f3e3805`) landed the `python-env` image + the ONE
 
 ## Requirements
 

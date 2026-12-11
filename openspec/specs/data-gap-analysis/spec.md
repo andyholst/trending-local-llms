@@ -1,7 +1,7 @@
 # data-gap-analysis Specification
 
 ## Purpose
-TBD - created by archiving change starved-leg-gap-files. Update Purpose after archive.
+`analyse()` treats every empty raw snapshot as a quiet query and keeps all of them
 
 ## Requirements
 

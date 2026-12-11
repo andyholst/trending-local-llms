@@ -1,7 +1,7 @@
 # fleet-host-sync Specification
 
 ## Purpose
-TBD - created by archiving change fleet-host-reconcile. Update Purpose after archive.
+`make fleet-host-sync-check` refuses byte divergence but names no direction and offers no
 
 ## Requirements
 

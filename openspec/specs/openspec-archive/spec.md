@@ -1,7 +1,7 @@
 # openspec-archive Specification
 
 ## Purpose
-TBD - created by archiving change fix-openspec-archive-newline-1782. Update Purpose after archive.
+`make openspec-archive NAME=<change>` runs the OpenSpec CLI, which writes the new `openspec/changes/archive/<change>/.openspec.yaml` without a final newline. That file is untracked at that moment, so rule 6i's `make lint-fix` (whose file set is `git ls-files`) cannot repair it, and the delivery's…
 
 ## Requirements
 

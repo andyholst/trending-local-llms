@@ -1,7 +1,7 @@
 # test-container Specification
 
 ## Purpose
-TBD - created by archiving change test-container-dies-with-client. Update Purpose after archive.
+`make test` and the other `TEST_RUN` targets use `docker run --rm`. That flag removes the container only after the container exits. A tool timeout that kills the client leaves the container running. Measured on 2026-11-03: two `make _test` containers stayed up for hours after the client was gone,…
 
 ## Requirements
 

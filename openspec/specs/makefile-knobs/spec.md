@@ -1,7 +1,7 @@
 # makefile-knobs Specification
 
 ## Purpose
-TBD - created by archiving change log-tail-honored. Update Purpose after archive.
+A `?=` knob is the shape an operator sets — `HERMES_LOG_TAIL=200 make fix` — and when nothing
 
 ## Requirements
 

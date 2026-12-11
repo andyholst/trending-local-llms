@@ -1,7 +1,7 @@
 # agent-leg-skills Specification
 
 ## Purpose
-TBD - created by archiving change agent-leg-skills. Update Purpose after archive.
+Every agent leg (four searches, the implementer, the two reviewer paths, the fixer) carried its
 
 ## Requirements
 

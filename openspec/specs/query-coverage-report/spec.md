@@ -1,7 +1,7 @@
 # query-coverage-report Specification
 
 ## Purpose
-TBD - created by archiving change query-coverage-report-named-queries. Update Purpose after archive.
+`scripts/query_coverage.py::prompt_queries(store)` drops every composed query that
 
 ## Requirements
 

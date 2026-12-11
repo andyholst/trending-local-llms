@@ -1,7 +1,7 @@
 # pipeline-failure-ledger Specification
 
 ## Purpose
-TBD - created by archiving change ci-keeper-ledger-45788860357. Update Purpose after archive.
+`make pipeline-failure-guard-check` is a required `qa-validate` gate. Merged keeper PR #1777
 
 ## Requirements
 

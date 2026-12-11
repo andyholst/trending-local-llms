@@ -1,7 +1,7 @@
 # fleet-model-chain-fixtures Specification
 
 ## Purpose
-TBD - created by archiving change free-model-refresh-fixtures-1744. Update Purpose after archive.
+Three weekly `ci/free-model-refresh-*` keeper PRs (#1722, #1728, #1738, then #1746) were all red at `validate` with the same guards. The 2026-11-25 live free-tier refresh legitimately retired `meituan/longcat-2.5:free` and `qwen/qwen4-max:free`, promoted `tencent/hy4-flash:free` to primary and…
 
 ## Requirements
 

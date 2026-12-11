@@ -1,7 +1,7 @@
 # change-lifecycle Specification
 
 ## Purpose
-TBD - created by archiving change openspec-record-pr-idempotent. Update Purpose after archive.
+`scripts/openspec_record_pr.py` (from #518) records the completing PR on a
 
 ## Requirements
 

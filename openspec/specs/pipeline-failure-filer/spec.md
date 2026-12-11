@@ -1,7 +1,7 @@
 # pipeline-failure-filer Specification
 
 ## Purpose
-TBD - created by archiving change filer-skip-cancelled-push-runs. Update Purpose after archive.
+A `push`-to-`master` run that GitHub CANCELLS is superseded by the newer push that replaced it
 
 ## Requirements
 

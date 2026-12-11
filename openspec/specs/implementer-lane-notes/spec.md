@@ -1,7 +1,7 @@
 # implementer-lane-notes Specification
 
 ## Purpose
-TBD - created by archiving change land-host-ahead-implementer-notes-1817. Update Purpose after archive.
+`make fleet-host-sync-check BASE=origin/master` reds on `tll-implementer/skills/tll-implementer/SKILL.md` because the host file carries two hard-won operational pitfalls that the checked-in mirror does not: GitHub's branch-rename REST endpoint does not carry an open PR (deleting the old head closes…
 
 ## Requirements
 

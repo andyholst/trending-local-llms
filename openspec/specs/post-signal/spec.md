@@ -1,7 +1,7 @@
 # post-signal Specification
 
 ## Purpose
-TBD - created by archiving change measurement-attribution-refusal. Update Purpose after archive.
+`data/models.json` → `qwen-3.6-27b`, measurement `llama.cpp` 140 t/s on `RTX 5090 32GB`:
 
 ## Requirements
 

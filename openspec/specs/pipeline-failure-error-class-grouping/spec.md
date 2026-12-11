@@ -1,7 +1,7 @@
 # pipeline-failure-error-class-grouping Specification
 
 ## Purpose
-TBD - created by archiving change filer-error-class-grouping-1557. Update Purpose after archive.
+The master/schedule half of `make pipeline-failure-issue` filed ONE ISSUE PER RUN. Measured on
 
 ## Requirements
 

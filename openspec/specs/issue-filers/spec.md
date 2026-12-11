@@ -1,7 +1,7 @@
 # issue-filers Specification
 
 ## Purpose
-TBD - created by archiving change other-filers-label-rest. Update Purpose after archive.
+`gh issue edit … --add-label <L>` goes through GitHub's GraphQL
 
 ## Requirements
 

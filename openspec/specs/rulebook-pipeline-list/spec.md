@@ -1,7 +1,7 @@
 # rulebook-pipeline-list Specification
 
 ## Purpose
-TBD - created by archiving change rulebook-names-every-pipeline. Update Purpose after archive.
+`AGENTS.md` §6b is the pipeline list a reader consults first, and it is
 
 ## Requirements
 
