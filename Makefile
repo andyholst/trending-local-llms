@@ -1475,6 +1475,16 @@ validate:
 validate-fetch:
 	$(TEST_RUN) make _validate-fetch
 
+# Owner directive (2026-12-10, issue #1922): the live-smoke job's final step was a
+# REAL Firecrawl->lightbrd network scrape (`make validate-fetch --require-hits`)
+# bound to an external mirror. A mirror outage (issue #1919: HTTP 410 on all 35
+# queries) reddened every open PR and blocked auto-merge. This OFFLINE target
+# replaces it in the live-smoke job: pure filesystem — no network, no credential,
+# no --require-hits — so it can never redden a PR because of an external service.
+.PHONY: verify-store-exists
+verify-store-exists: ## Offline data-store existence check — live-smoke's offline stand-in for the retired network fetch (issue #1922)
+	@python3 scripts/verify_store_exists.py
+
 .PHONY: validate-data
 validate-data:
 	$(TEST_RUN) make _validate-data
