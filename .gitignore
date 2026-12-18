@@ -51,3 +51,6 @@ hermes-run.scrubbed.log
 # /var/folders TMPDIR cannot be mounted into a colima container — gitleaks would
 # scan 0 bytes there (issue #836).
 .secret-self-test-tmp/
+
+# the runner report file (issue #1962) — per-run generated, never committed
+local-report.md
