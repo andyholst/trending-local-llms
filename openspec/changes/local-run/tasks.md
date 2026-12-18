@@ -1,0 +1,4 @@
+- [x] `scripts/local_run.py` — load + phase + run (parallel within a phase) + report + verdict — VERIFIED: `python3 tests/test_local_run.py` (14/14)
+- [x] `make local-run` wiring + host exception (Makefile + EXCEPTIONS) — VERIFIED: `make local-run FLAGS="--dry-run"` exits 0
+- [x] `tests/test_local_run.py` — RED then GREEN — VERIFIED: `make local-check` passes; test module drives the real script (14/14)
+- [x] OpenSpec change `openspec/changes/local-run/` (proposal, spec, tasks) — VERIFIED: `make openspec-validate NAME=local-run`
