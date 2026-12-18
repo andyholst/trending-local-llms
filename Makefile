@@ -16,6 +16,17 @@
 # models.json, README, snapshots) writes back to the host.
 #
 # Requires (passed into the container): NOUS_API_KEY, FIRECRAWL_API_KEY.
+#
+# Local CI on the host (chained + parallel): the Actions pipelines are disabled
+# for this fork (issue #1939). `make local-check` validates the registry
+# `dagger/local-stages.json`; `make local-run` executes the graph — lint,
+# openspec-check and image-cache in phase 0, validate and test in phase 1 —
+# concurrently per phase under per-stage timeouts, with `FLAGS=` forwarding
+# `--dry-run` / `--only <stage>` / `--no-fast-fail` / `--output` / `--pr`.
+# Every invocation writes `local-report.md` (gitignored scratch); `--pr <n>`
+# posts it as a PR comment — only with the flag, never from a test. These two
+# targets run on the HOST by design (HOST-EXCEPTION) — the rest of the repo
+# runs in the container.
 
 SHELL := /bin/bash
 
