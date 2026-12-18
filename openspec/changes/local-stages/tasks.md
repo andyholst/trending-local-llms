@@ -1,0 +1,5 @@
+- [x] Registry `dagger/local-stages.json` — one record per stage (lint, openspec-check, validate, test, image-cache) with target/group/needs/timeout/write_class — VERIFIED: `python3 scripts/local_stages.py --check` exits 0
+- [x] `scripts/local_stages.py` — load + validate + report; exit 2 on any defect — VERIFIED: `python3 tests/test_local_stages.py` (11/11)
+- [x] `make local-check` wiring + host exception (Makefile + EXCEPTIONS) — VERIFIED: `make local-check` exits 0; `tests/test_os_agnostic_make.py` (66/66)
+- [x] `tests/test_local_stages.py` — RED then GREEN — VERIFIED: RED on the base tree (7 failures), GREEN on the fixed tree (11/11)
+- [x] OpenSpec change `openspec/changes/local-stages/` (proposal, spec, tasks) — VERIFIED: `make openspec-validate NAME=local-stages`
