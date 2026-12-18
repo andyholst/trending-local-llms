@@ -5,7 +5,7 @@ One command runs every stage in dagger/local-stages.json: independent stages run
 concurrently, `needs` edges are honoured, a stage whose dependency is red or
 skipped does not run and is reported as SKIPPED. Nothing edits a file; nothing
 is pushed. Output is the typed report: per stage name, target, command, exit
-code and duration, plus the overall verdict. Fail-fast by default (--no-fast-fail
+code, duration and the full stage run output (a pure log), plus the overall verdict. Fail-fast by default (--no-fast-fail
 to keep going); --dry-run prints the plan without executing anything.
 
 Never touches GitHub. Runs stages through the live host Makefile (`make <target>`)
@@ -114,8 +114,8 @@ def run_stage(stage: dict, cwd: Path) -> dict:
         "exit_code": rc,
         "duration_seconds": round(duration, 1),
         "timed_out": timed_out,
-        "stdout_tail": (proc.stdout or "")[-2000:] if proc else "",
-        "stderr_tail": (proc.stderr or "")[-2000:] if proc else "",
+        "stdout": (proc.stdout or "") if proc else "",
+        "stderr": (proc.stderr or "") if proc else "",
     }
 
 
@@ -179,7 +179,7 @@ def main() -> int:
             "verdict": "DRY",
             "stages": [{"name": s["name"], "target": s["target"], "command": "make " + s["target"],
                         "exit_code": None, "duration_seconds": 0.0, "timed_out": False,
-                        "dry_run_planned": True, "stdout_tail": "", "stderr_tail": ""} for s in stages],
+                        "dry_run_planned": True, "stdout": "", "stderr": ""} for s in stages],
             "overall_exit": 0,
         }
         Path(args.output).write_text(report_md(report, args.registry), encoding="utf-8")
@@ -195,7 +195,7 @@ def main() -> int:
             results.append({"name": n, "target": by_name[n]["target"], "command": "make " + by_name[n]["target"],
                             "exit_code": None, "duration_seconds": 0.0, "timed_out": False,
                             "skipped": True, "skip_reason": "a dependency failed",
-                            "stdout_tail": "", "stderr_tail": ""})
+                            "stdout": "", "stderr": ""})
 
     failed_names = set()
 
@@ -292,6 +292,19 @@ def report_md(report: dict, registry: str) -> str:
         lines.append("\nDRY RUN — no stage was executed; the rows above are the plan.")
     else:
         lines.append("\nNo stage is published; every command above was run locally through make.")
+    lines.append("\n## Stage output (pure log)\n")
+    for r in report["stages"]:
+        if r.get("skipped"):
+            lines.append(f"### {r['name']} — skipped ({r.get('skip_reason', 'dependency failed')})\n\n"
+                        f"No output — the stage never ran.\n")
+            continue
+        if r.get("dry_run_planned"):
+            lines.append(f"### {r['name']} — planned\n\nNo output — the stage never ran (dry run).\n")
+            continue
+        combined = (r.get("stdout", "") or "") + (r.get("stderr", "") or "")
+        lines.append(f"### {r['name']} — `{r['command']}`\n")
+        lines.append(f"rc={r.get('exit_code')} | duration={r.get('duration_seconds', 0):.1f}s | timed_out={r.get('timed_out')}\n")
+        lines.append("```log\n" + (combined.strip("\n") if combined.strip() else "(no output captured)") + "\n```\n")
     return "\n".join(lines) + "\n"
 
 

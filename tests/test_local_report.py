@@ -98,6 +98,21 @@ def test_report_file_is_gitignored():
     assert "local-report.md" in text
 
 
+def test_report_carries_the_pure_log():
+    # The report must carry the stage's full run output as a pure log — the
+    # details, not just rc/duration — so another agent can work on the result.
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        fixture = _fixture(Path(d), broken=True)
+        out = Path(d) / "report.md"
+        proc = _run(["--registry", str(fixture), "--output", str(out)])
+        text = out.read_text()
+        assert "## Stage output (pure log)" in text
+        # the fixture's captured make error must appear verbatim in the log block
+        assert "make" in text and "No rule to make target" in text
+        assert "```log" in text
+
+
 def _main():
     tests = [v for k, v in globals().items() if isinstance(v, type) is False and callable(v) and k.startswith("test_")]
     failed = 0

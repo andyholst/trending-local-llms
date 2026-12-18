@@ -32,3 +32,12 @@ The runner shall post the report as a comment on the named PR only when `--pr <n
 **Then** the default is `local-report.md` and the path is gitignored
 - **Test:** tests/test_local_report.py::test_report_file_default_name_is_local_report_md
 - **Test:** tests/test_local_report.py::test_report_file_is_gitignored
+
+### Requirement: The report carries the full stage output as a pure log
+The runner shall write the stage's captured stdout+stderr into the report — every stage's raw run output as a fenced `log` block under a "## Stage output (pure log)" section — so another agent can read exactly how the CI steps went (not just name/rc/duration). A skipped stage is reported as skipped with no output; a dry-run report reports no output.
+
+#### Scenario: a real run includes the stage's captured output verbatim
+**Given** a fixture registry with a deliberately broken stage and `--output <file>`
+**When** the runner fails
+**Then** the report file reads "## Stage output (pure log)", contains the captured `make` error verbatim inside a fenced `log` block, and the dry-run path writes no output block
+- **Test:** tests/test_local_report.py::test_report_carries_the_pure_log
