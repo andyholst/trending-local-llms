@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "default_timeout_minutes": 60,
+  "stages": [
+    {
+      "name": "image-cache",
+      "target": "image-ensure",
+      "group": "image-cache",
+      "needs": [],
+      "timeout_minutes": 30,
+      "write_class": "local-build"
+    },
+    {
+      "name": "lint",
+      "target": "lint",
+      "group": "read-only",
+      "needs": [],
+      "timeout_minutes": 15,
+      "write_class": "read-only"
+    },
+    {
+      "name": "openspec-check",
+      "target": "openspec-check",
+      "group": "read-only",
+      "needs": [],
+      "timeout_minutes": 30,
+      "write_class": "read-only"
+    },
+    {
+      "name": "validate",
+      "target": "validate",
+      "group": "read-only",
+      "needs": ["image-cache"],
+      "timeout_minutes": 60,
+      "write_class": "read-only"
+    },
+    {
+      "name": "test",
+      "target": "test",
+      "group": "read-only",
+      "needs": ["image-cache"],
+      "timeout_minutes": 60,
+      "write_class": "read-only"
+    }
+  ]
+}
