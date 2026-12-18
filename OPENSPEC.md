@@ -16,7 +16,7 @@ Active changes: **4** · archived: **671**
 | Change | State | Issue | PR | Capability specs | Tasks | Proposal |
 |---|---|---|---|---|---|---|
 | `heartbeat-1282` | active | — | — | [fleet-watch](openspec/changes/heartbeat-1282/specs/fleet-watch/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/heartbeat-1282/proposal.md) |
-| `local-report` | active | — | — | [local-report](openspec/changes/local-report/specs/local-report/spec.md) | 5/5 | [proposal.md](openspec/changes/local-report/proposal.md) |
+| `local-report` | active | #1962 | — | [local-report](openspec/changes/local-report/specs/local-report/spec.md) | 7/7 | [proposal.md](openspec/changes/local-report/proposal.md) |
 | `local-run` | active | #1961 | — | [local-run](openspec/changes/local-run/specs/local-run/spec.md) | 4/4 | [proposal.md](openspec/changes/local-run/proposal.md) |
 | `local-stages` | active | #1960 | — | [local-stages](openspec/changes/local-stages/specs/local-stages/spec.md) | 5/5 | [proposal.md](openspec/changes/local-stages/proposal.md) |
 
