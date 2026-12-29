@@ -71,6 +71,9 @@ NON_ENGINE_NAMES = {
 ENGINE_NAME_ALIASES = {
     "mlx.fast": "MLX-fast (Bonsai 2)",
     "Bonsai Oryon": "llama.cpp (PrismML fork)",
+    # The post names StairCut as the decoding technique; the registered runtime
+    # is TandemLLM. Keep the raw spelling from becoming a stale REPEAT WARN.
+    "StairCut": "TandemLLM",
 }
 
 

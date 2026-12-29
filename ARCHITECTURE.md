@@ -425,6 +425,13 @@ breaks any of it, and its `PROMPT_BUDGET` is 900 characters so the rulebook cann
 | `worktree-new` (`BRANCH=<kebab> [BASE=master] [IN_PLACE=1] [DIR=<path>]`) | Start a NEW branch at the fetched tip, in a **worktree** at `../<repo>-wt/<kebab>` (default) or in place (`IN_PLACE=1`, the CI shape — a fresh runner checkout IS the working copy). Refuses an existing branch rather than re-cutting it, refuses a worktree inside the repository (the pipelines stage with `git add -A`), refuses the base branch as a target, and proves the caller's HEAD, branch and local base branch are untouched (`scripts/worktree_base.py new`) |
 | `worktree-resume` (`BRANCH=<kebab> [BASE=master] [IN_PLACE=1] [DIR=<path>]`) | Resume an existing branch (a re-run): **fetch it first**, then attach. A bare `git checkout <branch>` cannot work in a clone that fetched one ref (`pathspec … did not match any file(s) known to git` — the measured #271 failure). Reuses the worktree that already holds the branch, reports `behind_base=`, and refuses to reset a branch carrying commits that are not on the remote (never `-B` on the worktree path) (`scripts/worktree_base.py resume`) |
 
+### Local host stages (issues #1960–#1962)
+
+| Target | What it does |
+|---|---|
+| `local-check` | Validate `dagger/local-stages.json` through `scripts/local_stages.py --check`; refuses missing targets, dangling needs, duplicates, cycles and malformed stages |
+| `local-run` (`FLAGS=`) | Execute the registered host stages through `scripts/local_run.py`, with chained needs and parallel phases; forwards `--dry-run`, `--only`, `--no-fast-fail`, `--output` and `--pr` |
+
 ### Secrets / credentials
 
 | Target | What it does |
@@ -747,6 +754,8 @@ for a reviewer to hold true.
 | `scripts/openspec_archive_newline.py` | Give every text file an OpenSpec archive just created a final newline (issue #1782): reached only through `make openspec-archive`, it appends exactly one `0x0a` to each text file under `openspec/changes/archive/<name>/` that lacks one, leaving binary, empty and already-terminated files byte-identical (additive, rule 3b) so rule 6i's `lint` does not red on a file the CLI itself wrote; a missing archive dir refuses loudly; exercised by `tests/test_openspec_archive_newline.py` in `make test` |
 | `scripts/openspec_purpose.py` | Fill the TBD Purpose the OpenSpec CLI leaves in every aggregated spec it creates (issue #1492): reached only through `make openspec-archive`, it replaces the `TBD - created by archiving change <name>. Update Purpose after archive.` line in every `openspec/specs/<capability>/spec.md` carrying THAT change's placeholder with a one-line purpose derived from the archived proposal's `## Why` (falling back to `## What Changes`), leaving real-Purpose specs and every other byte untouched; a missing archive dir or an unusable proposal refuses loudly (exit 2); the placeholder grammar is pinned against the measured CLI output; exercised by `tests/test_openspec_purpose.py` in `make test` |
 | `scripts/openspec_aggregate_specs.py` | The ONE capability-spec aggregation (issues #1928/#1933 — rule 6d): create each MISSING capability spec an archived change ADDED in `openspec/specs/`, additively (rule 3b — an existing spec is never rewritten), carrying a real derived Purpose (the ONE `openspec_purpose` derivation, issue #1492) and the delta's requirements under `## Requirements`; an undeterminable proposal leaves the capability missing (nothing invented, rule 2). Reached through `make openspec-archive` (`--name`) and delegated to by `openspec_record_pr`; the 327 historical capability specs were retrofilled tree-wide through it; exercised by `tests/test_openspec_backfill_specs.py` in `make test` |
+| `scripts/local_stages.py` | The ONE host-side stage registry (#1960): `load`/`validate` read `dagger/local-stages.json` (version, default_timeout_minutes, stages) and fail loudly on an unknown stage / unknown scope / bad phase shape / malformed JSON; CLI `--check` exits 2 on any defect. Host-side by design (the pipelines are disabled); stdlib-only; wired as `make local-check` |
+| `scripts/local_run.py` | The ONE host-side stage runner (#1961/#1962): `plan` resolves each stage's phase (needs = topological order, cycles refused), `run` executes every phase's commands concurrently via a ThreadPoolExecutor under per-stage timeouts (fail-fast default, `--no-fast-fail` continues the phase), `--dry-run` prints the plan only, `--only <stage>` restricts one stage, `--output` writes the report (`local-report.md` by default, gitignored scratch class), and `--pr <n>` posts that report as a PR comment via `gh pr comment` — refused loudly with `--dry-run` (a PR comment must never claim stages ran that did not). Stdlib-only; wired as `make local-run` with `FLAGS=` forwarding |
 | `scripts/task_boxes.py` | The ONE task-box vocabulary both `tasks.md` readers share (issue #636): `BOX_STATES`, the `BOX_CORE` shape composed FROM the states (a state added there is in every reader's pattern by construction), `box_pattern()`, `BOX_RE` / `BOX_RE_MULTILINE`, and `open_box()` / `checked()` / `blocked()` — so the completion gate and the index can never disagree about what a box IS; `tests/test_task_boxes.py` runs the mutation scenario (a new state in this file only) against copies of both readers |
 | `scripts/openspec_archive_check.py` | The lifecycle's end (rules 6f/#518): fails when an ACTIVE change's `PR:` line names a MERGED pull request, OR when the change names no `PR:` yet its `Issue:` references a CLOSED issue (the merged-and-forgotten shape a PR-less change takes), naming the change, the reference and the two commands (`make openspec-archive`, `make openspec-index`); skips archived changes and any change with no reference to assert; exits 2 — never 0 — when the GitHub read fails. PR state via `gh api …/pulls/<n> --jq .merged`, issue state via `gh api …/issues/<n> --jq .state` |
 | `scripts/openspec_record_pr.py` | The recording half of the change lifecycle (issue #518): writes `PR: #<m>` into every ACTIVE change whose proposal references `Issue: #<n>` (through the shared `openspec_index._refs` parser, rule 6d) and regenerates `OPENSPEC.md`. Run by issue-bot the moment `gh pr create` returns a number, so no change can be merged-and-forgotten with a vacuous "none names a PR" again. REFUSES (exit 2) when no active change names the issue — a recording that silently matched nothing would leave the guard blind again. The same moment raises the issue's `data/pipeline_failures.json` row — `fix_pr: <m>`, `guard` KEPT when already named or FILLED from the change's `- **Test:**` modules, and a row needing a stamp with no resolvable guard REFUSES the whole recording (issue #1068; additive only, rule 3b; `tests/test_ledger_fix_pr_stamp.py`). The archive path also AGGREGATES the change's capability specs additively (issue #1928): a MISSING capability spec is created in `openspec/specs/` carrying a real derived Purpose (the ONE `openspec_purpose` derivation, issue #1492); an existing spec is never touched (`tests/test_openspec_record_pr_aggregate.py`) |
@@ -973,7 +982,7 @@ Do not edit between the markers by hand: change the code it describes, then run 
 <!-- architecture-bot:begin -->
 _Generated from the tree itself by `scripts/architecture_bot.py` (`make architecture-refresh`); `.github/workflows/architecture-bot.yml` regenerates it on owner dispatch and opens a PR only when it changed. Do not edit this block by hand — change the code it describes and run the target._
 
-### Bots in the tree (12 pipelines, 283 make targets, 118 files in `scripts/`)
+### Bots in the tree (12 pipelines, 285 make targets, 120 files in `scripts/`)
 
 Every pipeline, what starts it, the jobs it runs and the `make` targets those jobs call (with the Makefile's own description of each target).
 
@@ -1094,6 +1103,7 @@ How a model gets from an X post to a `README.md` row. Every step below is a real
 - 🟨 CPU — no GPU
 - 🟩 Metal — Apple Silicon (unified memory)
 - ⚙️ Inference engine / server guide
+- Local CI on the host (chained + parallel)
 - How to contribute
 - License
 
@@ -1169,6 +1179,8 @@ One line each, taken from the script's own docstring.
 - `scripts/lint_linefeeds.py` — Every tracked text file ends with a newline (issue #186).
 - `scripts/lint_syntax.py` — No tracked Python module raises a `SyntaxWarning` (issue #190).
 - `scripts/local_endpoint_probe.py` — Record a capped live probe of the fleet chain's LOCAL tier endpoint (issue #1352).
+- `scripts/local_run.py` — Local chained+parallel runner — make local-run (issue #1961).
+- `scripts/local_stages.py` — The local stage registry — parse, validate and report it (issue #1960).
 - `scripts/master_alarm.py` — The red-master alarm (issue #527): a deterministic gate on a `push` to master has no repairer.
 - `scripts/merge_tree_index.py` — Classify a merge-tree conflict in qa-validate's OpenSpec index check (issue #1822).
 - `scripts/model_caps_check.py` — Live model-catalog guard for the Hermes search/fix model.

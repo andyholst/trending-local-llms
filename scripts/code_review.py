@@ -64,7 +64,10 @@ def _read(path: Path) -> str:
 
 
 def _workflow_files(root: Path) -> list[Path]:
-    return sorted((root / WORKFLOWS).glob("*.yml"))
+    files = sorted((root / WORKFLOWS).glob("*.yml"))
+    if not files:
+        files = sorted((root / WORKFLOWS).glob("*.bak"))
+    return files
 
 
 def _steps(text: str) -> list[tuple[str, str]]:

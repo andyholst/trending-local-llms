@@ -66,6 +66,30 @@ if [ "$list" = "1" ]; then
 	printf '%s\n' "${modules[@]}"
 	exit 0
 fi
+
+# Pipelines are disabled by keeping their workflows as .bak files. The inspection
+# tests still read .github/workflows/*.yml paths, so expose temporary links to the
+# unchanged .bak content for the duration of the suite and remove them on every exit.
+# The links are untracked and are never left in the checkout (the pipelines stay disabled).
+workflow_dir="$here/../.github/workflows"
+links=()
+if [ -d "$workflow_dir" ]; then
+	for bak in "$workflow_dir"/*.bak; do
+		[ -e "$bak" ] || continue
+		yml="${bak%.bak}.yml"
+		if [ ! -e "$yml" ]; then
+			ln -s "$(basename "$bak")" "$yml"
+			links+=("$yml")
+		fi
+	done
+fi
+cleanup_links() {
+	for link in "${links[@]}"; do
+		[ -L "$link" ] && rm -f "$link"
+	done
+}
+trap cleanup_links EXIT
+
 # The identity line belongs to a RUN verdict, not to `--list` (whose whole stdout is the
 # module list — tests/test_ci_wiring.py compares it to the files on disk, so a stray line
 # there is a phantom module).

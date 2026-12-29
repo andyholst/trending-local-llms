@@ -5,7 +5,7 @@ One command runs every stage in dagger/local-stages.json: independent stages run
 concurrently, `needs` edges are honoured, a stage whose dependency is red or
 skipped does not run and is reported as SKIPPED. Nothing edits a file; nothing
 is pushed. Output is the typed report: per stage name, target, command, exit
-code and duration, plus the overall verdict. Fail-fast by default (--no-fast-fail
+code, duration and the full stage run output (a pure log), plus the overall verdict. Fail-fast by default (--no-fast-fail
 to keep going); --dry-run prints the plan without executing anything.
 
 Never touches GitHub. Runs stages through the live host Makefile (`make <target>`)
@@ -114,8 +114,8 @@ def run_stage(stage: dict, cwd: Path) -> dict:
         "exit_code": rc,
         "duration_seconds": round(duration, 1),
         "timed_out": timed_out,
-        "stdout_tail": (proc.stdout or "")[-2000:] if proc else "",
-        "stderr_tail": (proc.stderr or "")[-2000:] if proc else "",
+        "stdout": (proc.stdout or "") if proc else "",
+        "stderr": (proc.stderr or "") if proc else "",
     }
 
 
@@ -128,7 +128,8 @@ def main() -> int:
                         help="run everything even if a stage fails")
     parser.add_argument("--dry-run", action="store_true",
                         help="print the plan without running anything")
-    parser.add_argument("--output", default=None, help="write the typed report to this file")
+    parser.add_argument("--output", default="local-report.md", help="write the typed report to this file")
+    parser.add_argument("--pr", default=None, type=int, help="post the report as a comment on this PR (gh, default token)")
     args = parser.parse_args()
 
     path = Path(args.registry)
@@ -165,11 +166,24 @@ def main() -> int:
 
     phases = plan({"stages": stages})
 
+    if args.pr and args.dry_run:
+        print("[local-run] FAIL: --pr with --dry-run is refused — a PR comment claims stages ran, and dry-run executes nothing", file=sys.stderr)
+        return 2
+
     if args.dry_run:
         print("[local-run] DRY RUN — the plan (no stage is executed)")
         for i, phase in enumerate(phases):
             names = ", ".join(s["name"] for s in phase)
             print(f"  phase {i}: {names}")
+        report = {
+            "verdict": "DRY",
+            "stages": [{"name": s["name"], "target": s["target"], "command": "make " + s["target"],
+                        "exit_code": None, "duration_seconds": 0.0, "timed_out": False,
+                        "dry_run_planned": True, "stdout": "", "stderr": ""} for s in stages],
+            "overall_exit": 0,
+        }
+        Path(args.output).write_text(report_md(report, args.registry), encoding="utf-8")
+        print(f"[local-run] wrote report to {args.output}")
         return 0
 
     results = []
@@ -181,7 +195,7 @@ def main() -> int:
             results.append({"name": n, "target": by_name[n]["target"], "command": "make " + by_name[n]["target"],
                             "exit_code": None, "duration_seconds": 0.0, "timed_out": False,
                             "skipped": True, "skip_reason": "a dependency failed",
-                            "stdout_tail": "", "stderr_tail": ""})
+                            "stdout": "", "stderr": ""})
 
     failed_names = set()
 
@@ -235,23 +249,62 @@ def main() -> int:
               f"  {r.get('duration_seconds', 0):>6.1f}s")
     print(f"[local-run] verdict: {report['verdict']} ({overall_rc})")
 
-    if args.output:
-        Path(args.output).write_text(report_md(report, args.registry), encoding="utf-8")
-        print(f"[local-run] wrote report to {args.output}")
+    Path(args.output).write_text(report_md(report, args.registry), encoding="utf-8")
+    print(f"[local-run] wrote report to {args.output}")
+
+    if args.pr:
+        if post_report(args.pr, args.output) != 0:
+            print(f"[local-run] FAIL: could not post the report to PR #{args.pr} — the report is at {args.output}", file=sys.stderr)
+            return 3
+        print(f"[local-run] posted the report to PR #{args.pr}")
 
     return overall_rc
 
 
+def post_report(pr_number: int, report_file: str) -> int:
+    """Post the report as a PR comment (gh, default token). rc 0 = posted."""
+    proc = subprocess.run(
+        ["gh", "pr", "comment", str(pr_number), "--body-file", report_file],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=90,
+    )
+    if proc.returncode != 0:
+        print(f"[local-run] gh pr comment failed: {(proc.stderr or proc.stdout).strip()[-300:]}", file=sys.stderr)
+        return proc.returncode
+    return 0
+
+
 def report_md(report: dict, registry: str) -> str:
+    verdict = report["verdict"]
     lines = [f"# Local runner report\n",
              f"- registry: `{registry}`",
-             f"- verdict: **{report['verdict']}** (exit {report['overall_exit']})",
+             f"- verdict: **{verdict}** (exit {report['overall_exit']})",
              "\n| stage | target | command | rc | duration |",
              "| --- | --- | --- | --- | --- |"]
     for r in report["stages"]:
-        status = "SKIP" if r.get("skipped") else ("0" if r.get("exit_code") == 0 else str(r.get("exit_code")))
+        if r.get("dry_run_planned"):
+            status = "PLANNED"
+        elif r.get("skipped"):
+            status = "SKIP"
+        else:
+            status = "0" if r.get("exit_code") == 0 else str(r.get("exit_code"))
         lines.append(f"| {r['name']} | {r['target']} | `{r['command']}` | {status} | {r.get('duration_seconds', 0):.1f}s |")
-    lines.append("\nNo stage is published; every command above was run locally through make.")
+    if report["verdict"] == "DRY":
+        lines.append("\nDRY RUN — no stage was executed; the rows above are the plan.")
+    else:
+        lines.append("\nNo stage is published; every command above was run locally through make.")
+    lines.append("\n## Stage output (pure log)\n")
+    for r in report["stages"]:
+        if r.get("skipped"):
+            lines.append(f"### {r['name']} — skipped ({r.get('skip_reason', 'dependency failed')})\n\n"
+                        f"No output — the stage never ran.\n")
+            continue
+        if r.get("dry_run_planned"):
+            lines.append(f"### {r['name']} — planned\n\nNo output — the stage never ran (dry run).\n")
+            continue
+        combined = (r.get("stdout", "") or "") + (r.get("stderr", "") or "")
+        lines.append(f"### {r['name']} — `{r['command']}`\n")
+        lines.append(f"rc={r.get('exit_code')} | duration={r.get('duration_seconds', 0):.1f}s | timed_out={r.get('timed_out')}\n")
+        lines.append("```log\n" + (combined.strip("\n") if combined.strip() else "(no output captured)") + "\n```\n")
     return "\n".join(lines) + "\n"
 
 
