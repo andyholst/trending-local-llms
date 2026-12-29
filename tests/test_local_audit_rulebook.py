@@ -54,6 +54,30 @@ def test_rulebook_requires_fresh_base_and_pr_dedup() -> None:
         assert needle in region, f"AGENTS.md §7b dropped: {needle!r}"
 
 
+def test_rulebook_requires_full_local_suite_without_remote_pipelines() -> None:
+    text = AGENTS.read_text(encoding="utf-8")
+    region = _region(text, SECTION_7B, SECTION_8)
+    needles = (
+        "Every TLL lane requires full local tests",
+        "not publishing or triggering GitHub/GitLab pipelines",
+        "full `make test`",
+        "Do not publish an image or PR",
+        "local full tests are the verification path",
+    )
+    for needle in needles:
+        assert needle in region, f"AGENTS.md §7b dropped the local-only full-suite rule: {needle!r}"
+    declaration = next(
+        (line for line in region.splitlines()
+         if "local-only full-suite" in line and "#1963" in line),
+        "",
+    )
+    assert declaration, "AGENTS.md §7b dropped the #1963 local-only full-suite declaration"
+    row = next((line for line in _region(text, SECTION_8).splitlines() if MODULE in line), "")
+    assert row, "AGENTS.md §8 dropped the local-audit rulebook guard row"
+    for needle in ("local-only full", "`make test`"):
+        assert needle in row, f"the §8 guard row dropped the local-only full-suite requirement: {needle!r}"
+
+
 def test_rulebook_guard_row_and_declaration() -> None:
     text = AGENTS.read_text(encoding="utf-8")
     section8 = _region(text, SECTION_8)
@@ -75,6 +99,7 @@ def main() -> int:
     for fn in (
         test_rulebook_bans_registry_publication_and_remote_runners,
         test_rulebook_requires_fresh_base_and_pr_dedup,
+        test_rulebook_requires_full_local_suite_without_remote_pipelines,
         test_rulebook_guard_row_and_declaration,
     ):
         try:
@@ -84,7 +109,7 @@ def main() -> int:
             failed += 1
         else:
             print(f"ok   {fn.__name__}")
-    print(f"PASSED {3 - failed} | FAILED {failed}")
+    print(f"PASSED {4 - failed} | FAILED {failed}")
     return 1 if failed else 0
 
 
