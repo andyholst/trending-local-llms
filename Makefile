@@ -498,6 +498,10 @@ comment-watch: ## Report new trending-local-llms issue/PR comments via `gh` (iss
 model-type-report: ## Derive a read-only model-type trending rollup from models.json + measurements.json (issue #1246); never edits either store
 	@python3 scripts/model_type_rollup.py $(ARGS)
 
+.PHONY: trend-aggregates
+trend-aggregates: ## Write only the additive six-month type_trends/engine_trends fields into data/models.json (issue #1973)
+	@python3 scripts/update_trending.py --write-aggregates
+
 openspec-index: python-env-image ## Regenerate the root OPENSPEC.md index from openspec/changes/**
 	$(PYTHON_RUN) python3 scripts/openspec_index.py --write
 

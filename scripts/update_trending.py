@@ -14,6 +14,7 @@ Run:  python3 scripts/update_trending.py [--dry-run] [--no-fetch]
 from __future__ import annotations
 
 import argparse
+import calendar
 import copy
 import json
 import os
@@ -22,13 +23,14 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from hf_id import normalise as normalise_hf  # noqa: E402  (one HF-id definition)
+from model_type_rollup import group_of  # noqa: E402  (one model-family mapping, #1246)
 from query_vocab import CURATED as QUERY_VOCAB  # noqa: E402  (one curated vocabulary, #858)
 # Allow tests to run the make targets against a small fixture in a temp dir
 # instead of the real data/ tree. When set, all data paths resolve under it.
@@ -1155,6 +1157,90 @@ def peak_tps(m: dict) -> float:
     return max((_tps_core(e.get("tps")) for e in m.get("engines", [])), default=0.0)
 
 
+def six_month_cutoff(newest: str) -> str:
+    """Six calendar months before an ISO measurement date, clamped to month end."""
+    day = date.fromisoformat(newest[:10])
+    year = day.year - 1 if day.month <= 6 else day.year
+    month = day.month + 6 if day.month <= 6 else day.month - 6
+    day = min(day.day, calendar.monthrange(year, month)[1])
+    return date(year, month, day).isoformat()
+
+
+def build_trend_aggregates(store: dict, today: datetime) -> dict:
+    """Additive six-month leaders by model family and inference engine (issue #1973).
+
+    The window ends at the newest stored measurement date that is not after
+    `today`. Ranking is primarily by measured t/s; engagement only breaks ties.
+    Unknown type labels remain separate families instead of being bucketed together.
+    """
+    today_date = today.date().isoformat()
+    dated = [
+        (m, e)
+        for m in store.get("models", [])
+        for e in m.get("engines", [])
+        if str(e.get("date", ""))[:10] and str(e.get("date", ""))[:10] <= today_date
+    ]
+    if not dated:
+        return {"type_trends": [], "engine_trends": [], "window_start": "", "window_end": ""}
+
+    window_end = max(str(e.get("date", ""))[:10] for _, e in dated)
+    window_start = six_month_cutoff(window_end)
+    candidates = []
+    for m, e in dated:
+        row_date = str(e.get("date", ""))[:10]
+        if row_date < window_start or row_date > window_end:
+            continue
+        core = _tps_core(e.get("tps"))
+        if core <= 0:
+            continue
+        family = group_of(str(m.get("type") or ""))
+        if family == "unknown":
+            family = str(m.get("type") or "unknown")
+        engagement = m.get("engagement", {}) or {}
+        candidates.append({
+            "family": family,
+            "type": str(m.get("type") or ""),
+            "model_id": str(m.get("id") or ""),
+            "model": str(m.get("name") or ""),
+            "engine": str(e.get("engine") or ""),
+            "tps": str(e.get("tps") or ""),
+            "tps_core": core,
+            "date": row_date,
+            "hardware": str(e.get("hardware") or ""),
+            "quant": str(e.get("quant") or ""),
+            "source_post": str(e.get("source_post") or ""),
+            "likes": int(e.get("likes", 0) or 0),
+            "comments": int(e.get("comments", 0) or 0),
+            "views": int(e.get("views", 0) or 0),
+            "buzz_7d": float(engagement.get("buzz_7d", 0) or 0),
+        })
+
+    def leader_key(row: dict) -> tuple:
+        return (
+            row["tps_core"], row["buzz_7d"], row["likes"], row["comments"],
+            row["views"], row["date"], row["model"].lower(), row["model_id"],
+        )
+
+    def best_by(key: str) -> list[dict]:
+        best = {}
+        for row in candidates:
+            group = row[key]
+            if group not in best or leader_key(row) > leader_key(best[group]):
+                best[group] = row
+        return list(best.values())
+
+    def ranked(rows: list[dict], key: str) -> list[dict]:
+        rows = sorted(rows, key=lambda r: (-r["tps_core"], str(r[key]).lower(), r["model_id"]))
+        return [{"rank": i, **r} for i, r in enumerate(rows, 1)]
+
+    return {
+        "type_trends": ranked(best_by("family"), "family"),
+        "engine_trends": ranked(best_by("engine"), "engine"),
+        "window_start": window_start,
+        "window_end": window_end,
+    }
+
+
 # Engine -> backend for single-backend engines. Multi-backend engines (None)
 # are decided from the hardware/quant text. ONE classifier for every table.
 # AMD is decided by HARDWARE, never by engine name: llama.cpp / Ollama / vLLM /
@@ -1810,6 +1896,7 @@ def render_readme(store: dict, today: datetime) -> str:
     """
     models = sort_models(list(store["models"]), today)
     registry = store.get("engines", {})
+    aggregates = build_trend_aggregates(store, today)
 
     def elink(name: str) -> str:
         url = registry.get(name, {}).get("url")
@@ -2111,6 +2198,54 @@ def render_readme(store: dict, today: datetime) -> str:
         for k, v in registry.items()
     )
 
+    # ---- 1b. six-month family/engine leaders (issue #1973) -----------------
+    model_by_id = {m["id"]: m for m in models}
+
+    def leader_model(row: dict) -> str:
+        m = model_by_id.get(row["model_id"])
+        if m and m.get("hf"):
+            return f"[**{_cell(row['model'])}**]({hf_url(m)})"
+        return _cell(row["model"])
+
+    def leader_engagement(row: dict) -> str:
+        return (f"{_fmt_num(row.get('likes', 0))} likes · "
+                f"{_fmt_num(row.get('comments', 0))} comments · "
+                f"{_fmt_num(row.get('views', 0))} views · "
+                f"buzz {_fmt_num(row.get('buzz_7d', 0))}")
+
+    def leader_table(rows: list[dict], engine_view: bool) -> str:
+        if not rows:
+            return "_No leaders in this window._"
+        header = ("| Engine | Model | Family | Hardware | Best t/s | Date | Engagement |"
+                  if engine_view else
+                  "| Family | Model | Best engine | Hardware | Best t/s | Date | Engagement |")
+        lines = [header, "|---|---|---|---|---:|---|---|"]
+        for r in rows:
+            cells = (f"{elink(r['engine'])} | {leader_model(r)} | {_cell(r['family'])}"
+                     if engine_view else
+                     f"{_cell(r['family'])} | {leader_model(r)} | {elink(r['engine'])}")
+            hardware = _cell(r.get("hardware")) or "—"
+            lines.append(f"| {cells} | {hardware} | **{_fmt_num(r['tps_core'])}** | {r['date']} | {leader_engagement(r)} |")
+        return "\n".join(lines)
+
+    trend_leaders = "\n".join([
+        "## 📈 6-month t/s leaders by model family and engine",
+        "",
+        f"The window is **{aggregates['window_start'] or 'n/a'} through {aggregates['window_end'] or 'n/a'}**, "
+        "the six calendar months ending at the newest stored measurement date. "
+        "Ranked by **highest measured t/s**; likes, comments, views and seven-day buzz are "
+        "engagement context and deterministic tie-breakers, not invented benchmarks. "
+        "Hardware is shown so datacenter or aggregate-throughput figures stay labelled.",
+        "",
+        "### Model-family leaders",
+        "",
+        leader_table(aggregates["type_trends"], False),
+        "",
+        "### Inference-engine leaders",
+        "",
+        leader_table(aggregates["engine_trends"], True),
+    ])
+
     now_s = now_utc().strftime("%Y-%m-%d %H:%M UTC")
 
     return f"""# Trending Local LLMs
@@ -2142,6 +2277,10 @@ The **No limit** view: every model in rank order, whatever card it was measured 
 ---
 
 {card_fit}
+
+---
+
+{trend_leaders}
 
 ---
 
@@ -4157,6 +4296,9 @@ def main() -> int:
                     help="regenerate README.md from the store AS OF its own generated_utc — no "
                          "raw ingest, no store write, no snapshot (issue #195: a template change "
                          "must not need a data diff)")
+    ap.add_argument("--write-aggregates", action="store_true",
+                    help="write only the additive six-month type_trends/engine_trends fields "
+                         "into data/models.json as of its generated_utc (issue #1973)")
     ap.add_argument("--fetch", action="store_true",
                     help="fetch lightbrd.com search results directly (default: re-sort/re-render "
                          "from the store only; the Hermes CLI does the live fetch via web_extract)")
@@ -4178,6 +4320,11 @@ def main() -> int:
                          "data/refusals.json (issue #1155); without it a pass reports refusals "
                          "and leaves the ledger byte-identical. Never combinable with --dry-run")
     args = ap.parse_args()
+    if args.write_aggregates and any((args.dry_run, args.render_only, args.fetch,
+                                      args.land_refusals, args.write_raw, args.since is not None)):
+        print("[error] --write-aggregates cannot be combined with ingest, render-only, dry-run, "
+              "raw-snapshot or refusal-landing flags", file=sys.stderr)
+        return 2
     global FETCH_TIMEOUT
     FETCH_TIMEOUT = args.fetch_timeout if args.fetch_timeout > 0 else DEFAULT_FETCH_TIMEOUT
 
@@ -4203,6 +4350,21 @@ def main() -> int:
         print("[error] missing data/models.json", file=sys.stderr)
         return 1
     store = load_store()
+
+    if args.write_aggregates:
+        as_of = parse_utc_stamp(store.get("generated_utc"))
+        if as_of is None:
+            print("[error] the store has no usable generated_utc — run `make merge`", file=sys.stderr)
+            return 1
+        aggregates = build_trend_aggregates(store, as_of)
+        store["type_trends"] = aggregates["type_trends"]
+        store["engine_trends"] = aggregates["engine_trends"]
+        catalog, _, _ = split_store(store)
+        DATA.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
+        print(f"[ok] wrote {DATA.name} with {len(aggregates['type_trends'])} family leaders and "
+              f"{len(aggregates['engine_trends'])} engine leaders "
+              f"({aggregates['window_start']} through {aggregates['window_end']})")
+        return 0
 
     if args.render_only:
         # Render-only (issue #195). The README is rendered AS OF the store's own
@@ -4276,6 +4438,9 @@ def main() -> int:
     today = today.replace(microsecond=0)
     store["generated_utc"] = today.strftime("%Y-%m-%dT%H:%M:%SZ")
     store["models"] = sort_models(store["models"], today)
+    aggregates = build_trend_aggregates(store, today)
+    store["type_trends"] = aggregates["type_trends"]
+    store["engine_trends"] = aggregates["engine_trends"]
     readme = render_readme(store, today)
 
     if args.dry_run:

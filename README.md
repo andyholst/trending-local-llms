@@ -506,6 +506,77 @@ _Typically datacenter hardware._
 
 ---
 
+## 📈 6-month t/s leaders by model family and engine
+
+The window is **2026-05-17 through 2026-11-17**, the six calendar months ending at the newest stored measurement date. Ranked by **highest measured t/s**; likes, comments, views and seven-day buzz are engagement context and deterministic tie-breakers, not invented benchmarks. Hardware is shown so datacenter or aggregate-throughput figures stay labelled.
+
+### Model-family leaders
+
+| Family | Model | Best engine | Hardware | Best t/s | Date | Engagement |
+|---|---|---|---|---:|---|---|
+| llm | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | [SGLang](https://github.com/sgl-project/sglang) | datacenter GPUs, 512 concurrent requests | **28340** | 2026-10-21 | 2 likes · 2 comments · 584 views · buzz 0 |
+| moe | [**LFM2.5-24B-A2B**](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B) | [vLLM](https://github.com/vllm-project/vllm) | single NVIDIA B300 GPU (datacenter) | **21000** | 2026-10-14 | 70 likes · 1 comments · 0 views · buzz 0 |
+| vlm | [**Bonsai 2 9B**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf) | [MLX-fast (Bonsai 2)](https://github.com/Layr-Labs/mlxfast-bonsai2-27b-engine) | Apple Silicon (Apple M5 Max verification rig, mlx.fast open-optimization leaderboard) | **959.6** | 2026-10-23 | 8998 likes · 41 comments · 8 views · buzz 0 |
+| ternary | [**Bonsai 2 4B**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf) | [MLX](https://github.com/ml-explore/mlx) | MacBook Pro M5 Pro (32 concurrent streams, <4GB peak memory) | **700** | 2026-10-16 | 87 likes · 15 comments · 5269 views · buzz 0 |
+| format-only | [**Bonsai 2 27B (mlx.fast)**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf) | [MLX-fast (Bonsai 2)](https://github.com/Layr-Labs/mlxfast-bonsai2-27b-engine) | 16GB Apple Silicon Mac (mlx.fast leaderboard) | **237.4** | 2026-09-26 | 360 likes · 25 comments · 94771 views · buzz 0 |
+| adapter | [**Qwen3.8-27B Swift 1.5**](https://huggingface.co/Qwen/Qwen3.8-27B) | [llama.cpp](https://github.com/ggml-org/llama.cpp) | RX 9070 XT 16GB | **45** | 2026-10-07 | 1101 likes · 2 comments · 1650 views · buzz 0 |
+
+### Inference-engine leaders
+
+| Engine | Model | Family | Hardware | Best t/s | Date | Engagement |
+|---|---|---|---|---:|---|---|
+| [SGLang](https://github.com/sgl-project/sglang) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | datacenter GPUs, 512 concurrent requests | **28340** | 2026-10-21 | 2 likes · 2 comments · 584 views · buzz 0 |
+| [vLLM](https://github.com/vllm-project/vllm) | [**LFM2.5-24B-A2B**](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B) | moe | single NVIDIA B300 GPU (datacenter) | **21000** | 2026-10-14 | 70 likes · 1 comments · 0 views · buzz 0 |
+| [mlx-serve](https://github.com/ddalcu/mlx-serve) | [**Qwen3.8-Flash-Next 125B (MLX-Serve 26.10.1)**](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | llm | Apple M5 Ultra (prefill, up to ~5,400 PP) | **5400** | 2026-10-11 | 5 likes · 0 comments · 0 views · buzz 0 |
+| [TensorFold](https://github.com/ashhart/TensorFold) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | NVIDIA DGX Spark (GB10), 64K context | **1045** | 2026-10-25 | 1 likes · 1 comments · 634 views · buzz 0 |
+| [TokenSpeed](https://github.com/lightseekorg/tokenspeed) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | 4x NVIDIA B300 288GB (TP4), datacenter | **961.6** | 2026-10-21 | 431 likes · 2 comments · 497 views · buzz 0 |
+| [MLX](https://github.com/ml-explore/mlx) | [**Bonsai 2 9B**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf) | vlm | Apple Silicon (M-series Mac), MLX track | **959.6** | 2026-10-20 | 16 likes · 14 comments · 17712 views · buzz 0 |
+| [MLX-fast (Bonsai 2)](https://github.com/Layr-Labs/mlxfast-bonsai2-27b-engine) | [**Bonsai 2 9B**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf) | vlm | Apple Silicon (Apple M5 Max verification rig, mlx.fast open-optimization leaderboard) | **959.6** | 2026-10-23 | 8998 likes · 41 comments · 8 views · buzz 0 |
+| [strixite](https://github.com/shawnshekari/strixite) | [**Qwen3.8-Flash-Next 125B**](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | moe | AMD Strix Halo (Ryzen AI Max+ 395, 128 GB unified memory), ROCm | **938** | 2026-10-19 | 51 likes · 1 comments · 0 views · buzz 0 |
+| [DFlash2](https://github.com/z-lab/dflash) | [**Bonsai 2 9B**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf) | vlm | Apple Silicon (Mac track of the PrismML/Darkbloom Yukon optimization challenge), up from 144.9 tok/s in five days | **913.1** | 2026-10-21 | 569 likes · 2 comments · 0 views · buzz 0 |
+| [llama.cpp (PrismML fork)](https://github.com/PrismML-Eng/llama.cpp) | [**Bonsai 2 9B**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf) | vlm | Apple Silicon (mlx.fast track of the Yukon challenge) | **913.1** | 2026-10-21 | 569 likes · 2 comments · 0 views · buzz 0 |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | [**Gemma 4 26B A4B**](https://huggingface.co/google/gemma-4-26B-A4B-it) | moe | RTX 4090 24GB | **500** | 2026-07-28 | 10 likes · 12 comments · 18638 views · buzz 0 |
+| [MegaCapybara](https://github.com/perkel666/MegaCapybara) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | RTX 5090 32GB | **500** | 2026-10-04 | 0 likes · 1 comments · 163 views · buzz 0 |
+| [SonicBoom](https://github.com/hardenedlinux/SonicBoom) | [**Qwen2.5-0.5B**](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | llm | RTX 3050 8GB | **345.9** | 2026-10-23 | 3 likes · 0 comments · 101 views · buzz 0 |
+| [llama.cpp (strix-llama.cpp fork)](https://github.com/asf0/strix-llama.cpp) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | Radeon 8060S / Strix Halo 128GB | **312** | 2026-10-15 | 3 likes · 5 comments · 0 views · buzz 0 |
+| [Kapitsa](https://github.com/nace-ai/kapitsa) | [**Qwen3.6-35B-A3B**](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | moe | M5 Max Mac (128GB unified memory) | **281** | 2026-10-23 | 17 likes · 5 comments · 1142 views · buzz 0 |
+| [Magnitude](https://github.com/magnitudedev/magnitude) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | NVIDIA GPU (card not named in post) | **273** | 2026-10-05 | 27 likes · 0 comments · 3296 views · buzz 0 |
+| [Strata](https://github.com/Niko1221/Strata) | [**Qwen3.8-Flash-Next 125B**](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | moe | single RTX 5090 | **250** | 2026-10-20 | 2 likes · 2 comments · 447 views · buzz 0 |
+| [Inco Splash](https://github.com/incoai/splash) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | Mac Studio M5 Ultra 96GB | **216** | 2026-11-16 | 1 likes · 0 comments · 0 views · buzz 0 |
+| [ExLlamaV3](https://github.com/turboderp-org/exllamav3) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | RTX 4090 24GB | **181** | 2026-09-17 | 81 likes · 13 comments · 6720 views · buzz 0 |
+| [qwen-warp](https://github.com/tuan3w/qwen-warp) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | RTX 3090 24GB | **181** | 2026-11-16 | 23 likes · 3 comments · 1554 views · buzz 0 |
+| [LemonSeed Engine](https://github.com/Geramy/LSE) | [**Qwen3.8-27B (iPad Pro + eGPU R9700)**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | iPad Pro + Thunderbolt-connected Sapphire R9700 eGPU | **159** | 2026-10-19 | 3 likes · 2 comments · 933 views · buzz 0 |
+| [oMLX](https://github.com/jundot/omlx) | [**Qwen3.8-Flash-Next 125B**](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | moe | M5 Ultra 80-core 256GB (Apple Silicon) | **157.7** | 2026-10-09 | 138 likes · 16 comments · 18913 views · buzz 0 |
+| [OpenJet](https://github.com/L-Forster/open-jet) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | single RTX 3090 24GB | **140** | 2026-10-23 | 1 likes · 257 comments · 284 views · buzz 0 |
+| [MTPLX](https://github.com/youssofal/MTPLX) | [**Qwen3.8-Flash-Next 125B (MTPLX rd1.1)**](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | moe | M5 Max MacBook Pro 128GB unified memory (Apple Silicon) | **126.5** | 2026-10-23 | 0 likes · 1 comments · 1640 views · buzz 0 |
+| [basalt](https://github.com/jesdga95/basalt) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | RTX 5090 Laptop 24GB | **121** | 2026-11-17 | 1 likes · 0 comments · 43 views · buzz 0 |
+| [llama.cpp (LlamAmpere fork)](https://github.com/JakeATX/llamAmpere) | [**Qwen3.8-Flash-Next 125B**](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | moe | RTX 3090 24GB + 64GB system RAM | **121** | 2026-11-08 | 408 likes · 0 comments · 0 views · buzz 0 |
+| [LM Studio](https://lmstudio.ai) | [**Qwen3.8-27B (Apple Silicon)**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | M5 Max MacBook Pro (Apple Silicon) | **120** | 2026-09-22 | 5 likes · 0 comments · 0 views · buzz 0 |
+| [Ollama](https://github.com/ollama/ollama) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | single RTX 4090 24GB | **102** | 2026-10-27 | 0 likes · 0 comments · 0 views · buzz 0 |
+| [uzu](https://github.com/trymirai/uzu) | [**Qwen3.5 9B**](https://huggingface.co/Qwen/Qwen3.5-9B) | llm | base M5 MacBook Pro (Apple Silicon) | **92.1** | 2026-10-27 | 0 likes · 1 comments · 0 views · buzz 0 |
+| [omlx-exl3](https://github.com/daig/omlx-exl3) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | M5 Ultra 256GB | **78** | 2026-10-08 | 18 likes · 0 comments · 0 views · buzz 0 |
+| [ExLlamaV3 (ROCm fork)](https://github.com/CarouselAether/rocm_exl3) | [**MiniCPM-V 4.7**](https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B) | vlm | DGX Spark (GB10, 128GB unified memory) | **69.8** | 2026-10-14 | 157 likes · 25 comments · 9014 views · buzz 0 |
+| [llama.cpp (LaurentZuijdwijk fork)](https://github.com/HaddarD/llama.cpp) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | Radeon 8060S / Strix Halo 128GB | **65** | 2026-08-25 | 4 likes · 1 comments · 352 views · buzz 0 |
+| [FreeToken](https://github.com/FlashML-org/FreeToken) | [**Qwen3.6-35B-A3B**](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | moe | RTX PRO 2000 Blackwell 16GB | **61.4** | 2026-10-10 | 1069 likes · 1 comments · 628 views · buzz 0 |
+| [PyTorch](https://github.com/pytorch/pytorch) | [**Qwen3.6-35B-A3B (PyTorch 2.15 MPS, M3 Ultra)**](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | moe | M3 Ultra (Apple Silicon), torch.compile | **61.3** | 2026-10-26 | 0 likes · 0 comments · 0 views · buzz 0 |
+| [llama.cpp (hikicoder fork)](https://github.com/hikicoder/llama.cpp) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | Radeon RX 9060 XT 16GB + 24GB DDR5 (16GB used) | **60** | 2026-10-19 | 11 likes · 2 comments · 871 views · buzz 0 |
+| [TandemLLM](https://github.com/0xBakeer/TandemLLM) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | single NVIDIA DGX Spark (GB10) | **49.89** | 2026-10-21 | 39 likes · 1 comments · 0 views · buzz 0 |
+| [llama.cpp (custom KV-streaming fork)](https://github.com/ggml-org/llama.cpp) | [**Qwen3.8-27B (RX 9060 XT KV-streaming llama.cpp fork)**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | Radeon RX 9060 XT 16GB + 24GB DDR5 system RAM | **42.7** | 2026-10-19 | 11 likes · 2 comments · 871 views · buzz 0 |
+| [WebLLM](https://github.com/mlc-ai/web-llm) | [**Llama 3.1 8B (WebLLM)**](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) | llm | Apple M3 Max, in-browser (WebGPU) | **41.1** | 2026-09-29 | 5 likes · 1 comments · 288 views · buzz 0 |
+| [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) | [**Qwen3.8-27B**](https://huggingface.co/Qwen/Qwen3.8-27B) | llm | M5 Max 36GB (Apple Silicon, unified memory) | **37.9** | 2026-10-30 | 0 likes · 0 comments · 0 views · buzz 0 |
+| [Surogate](https://github.com/invergent-ai/surogate) | [**Qwen3.8-Flash-Next 125B**](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | moe | RTX 5090 | **35.2** | 2026-11-01 | 180 likes · 2 comments · 0 views · buzz 0 |
+| [turbo-fieldfare](https://github.com/drumih/turbo-fieldfare) | [**Gemma 4 26B**](https://huggingface.co/google/gemma-4-26B-A4B-it) | moe | MacBook Air M2 8GB (Apple Silicon, unified memory) | **35** | 2026-11-10 | 127 likes · 7 comments · 0 views · buzz 0 |
+| [Janas](https://github.com/prabanta-dev/janas) | [**Qwen3-30B-A3B**](https://huggingface.co/Qwen/Qwen3-30B-A3B) | moe | Intel Core Ultra 9 185H (Arc iGPU) laptop, 32GB DDR5, NVMe SSD | **32** | 2026-10-12 | 0 likes · 1 comments · 409 views · buzz 0 |
+| [OpenVINO](https://github.com/openvinotoolkit/openvino) | [**Qwen3.6-35B-A3B**](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | moe | LattePanda Sigma 2 single-board computer (Intel Core Ultra X7 358H, Arc B390 graphics, up to 64GB LPDDR5X-8533) | **30** | 2026-10-24 | 2 likes · 0 comments · 103 views · buzz 0 |
+| [Project Maya](https://github.com/mw00/project-maya) | [**GLM-5.3-Flash**](https://huggingface.co/zai-org/GLM-5.3-Flash) | moe | RTX 5090 32GB | **30** | 2026-10-12 | 35 likes · 33 comments · 270 views · buzz 0 |
+| [Slotstream](https://github.com/carloslfu/slotstream) | [**Qwen3.8-Flash-Next 125B**](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | moe | 48 GB M5 Pro (Apple Silicon), 33 GB memory budget | **23.7** | 2026-10-28 | 16 likes · 4 comments · 2086 views · buzz 0 |
+| [glm-flash-lite](https://github.com/sybil-solutions/glm-flash-lite) | [**GLM-5.3-Flash**](https://huggingface.co/zai-org/GLM-5.3-Flash) | moe | RTX 3090 24GB | **20** | 2026-10-10 | 34 likes · 3 comments · 415 views · buzz 0 |
+| [edge0](https://github.com/Edge0-AI/Edge0) | [**Edge0-145B**](https://huggingface.co/Edge0/Edge0-145B-q3k) | moe | RTX 5060 Ti 16GB | **12.9** | 2026-11-16 | 5 likes · 4 comments · 340 views · buzz 0 |
+| [LiteRT](https://github.com/google-ai-edge/LiteRT) | [**Gemma 4 E2B**](https://huggingface.co/google/gemma-4-E2B) | llm | Raspberry Pi 5 (CPU) | **9** | 2026-09-05 | 549 likes · 2 comments · 549 views · buzz 0 |
+| [smolmaxxing](https://github.com/hyperionaidev/smolmaxxing) | [**Ling-mini-2.0**](https://huggingface.co/inclusionAI/Ling-mini-2.0) | llm | Xiaomi TV box (CPU, ~1 GB usable RAM) | **5.1** | 2026-11-17 | 133 likes · 1 comments · 0 views · buzz 0 |
+
+---
+
 ## 🧭 Which inference engine runs what
 
 Best measured t/s per model on each engine (🟦 CUDA · 🟩 Metal · 🟨 CPU · 🟪 ROCm). Only engines with at least one measurement are shown.
