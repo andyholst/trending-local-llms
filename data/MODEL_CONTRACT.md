@@ -84,7 +84,7 @@ Each entry in `models` has exactly this shape:
 | `storage_offload` | no | **Storage-offload requirement** as stated by the post (e.g. `640GB NVMe, experts on SSD`) — MoE engines (Strata) run big models by streaming experts from storage. |
 | `engine_min_version` | no | **Engine minimum version / required flags** as stated by the post (e.g. `llama.cpp b6xxx, --n-gpu-layers 99`); many figures only reproduce on a specific build. |
 | `backends` | yes | Backends it runs on (CUDA, Metal, CPU, ROCm = AMD GPUs). Must include every backend its measurements render in — ingest adds it (`sync_backends`); AMD hardware (Radeon / RX / Strix Halo / ROCm) is ROCm whatever the engine. |
-| `supported_engines` | yes | **List of engines the model is supported by.** Each must have a measurement in `engines`. |
+| `supported_engines` | yes | **List of engines the model is supported by.** Each must have a measurement in `engines`; entries are non-empty and unique. |
 | `engines` | no | **Per-engine t/s measurements** — the core data. One entry per (engine, date). A measurement may ALSO carry the footprint of that run — `weight_gb`, `context_tokens`, `system_ram_min`, `storage_offload` (all optional, same meanings as above) — because one model's quants fit different cards and the README's card-fit tables are built from the measurement that produced each figure (issue #337). State them only when the post gives them for THAT run. **Not required by the schema**: in the shipped `#689` split store these live in `data/measurements.json`, not inline on the model row. |
 | `why` | yes | Why people love it. |
 | `engagement` | yes | X engagement: likes, comments, views, last_7d_likes. |
@@ -118,7 +118,7 @@ This is the heart of the contract. Each measurement:
 ```
 
 - `engine` — must exist in the top-level `engines` registry (which has its repo `url`).
-- `tps` — tokens/sec, always **per engine**. A bare number with no engine is invalid.
+- `tps` — tokens/sec, always **per engine**. A bare number with no engine is invalid. The schema and validator accept only a clean number, optional range, and optional `~` or `(est)` marker; prose, multipliers and thousands separators are invalid.
 - `hardware` — the hardware it was measured on.
 - `quant` — quantization.
 - `date` — measurement date (YYYY-MM-DD).
