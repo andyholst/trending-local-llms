@@ -16,6 +16,8 @@ validator enforces this.
 {
   "generated_utc": "2026-09-28T12:00:00Z",
   "note": "...",
+  "type_trends": [ { ...derived six-month family leader... } ],
+  "engine_trends": [ { ...derived six-month engine leader... } ],
   "engines": { "<engine-name>": { "backend": "...", "note": "...", "url": "https://github.com/..." } },
   "models": [ { ...model... }, { ...model... } ]
 }
@@ -26,6 +28,17 @@ validator enforces this.
   `backend` is one of CUDA, ROCm, Metal, CPU or several joined with ` / ` in
   the canonical order CUDA, ROCm, CPU, Metal (e.g. `CUDA / ROCm / CPU / Metal`).
 - `models` — the list of models. **No duplicates.**
+- `type_trends` and `engine_trends` — optional derived six-month leaderboards.
+  They are additive projections of shipped measurements, never replacements for them.
+
+## Derived six-month trend fields
+`type_trends` contains one highest-t/s measurement per model-type family in the
+six calendar months ending at the newest stored measurement date. `engine_trends`
+contains one highest-t/s measurement per inference engine in that same window.
+Rows are ranked by `tps_core` descending; likes, comments, views and `buzz_7d`
+are engagement context and deterministic tie-breakers. Unknown `type` labels
+remain separate families rather than being bucketed together. The fields are
+written by `make trend-aggregates` and rendered by `scripts/update_trending.py`.
 
 ## Model object contract
 

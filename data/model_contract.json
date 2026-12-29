@@ -8,12 +8,103 @@
     "engines",
     "models"
   ],
+  "$defs": {
+    "trend_leader": {
+      "type": "object",
+      "required": [
+        "rank",
+        "family",
+        "model_id",
+        "model",
+        "engine",
+        "tps",
+        "tps_core",
+        "date"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.\\-]*$"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tps": {
+          "type": "string"
+        },
+        "tps_core": {
+          "type": "number",
+          "minimum": 0
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "hardware": {
+          "type": "string"
+        },
+        "quant": {
+          "type": "string"
+        },
+        "source_post": {
+          "type": "string"
+        },
+        "likes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "comments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "views": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "buzz_7d": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
   "properties": {
     "generated_utc": {
       "type": "string"
     },
     "note": {
       "type": "string"
+    },
+    "type_trends": {
+      "type": "array",
+      "description": "Derived six-month highest-t/s leader per model-type family. Optional and additive; never a replacement for shipped measurements.",
+      "items": {
+        "$ref": "#/$defs/trend_leader"
+      }
+    },
+    "engine_trends": {
+      "type": "array",
+      "description": "Derived six-month highest-t/s leader per inference engine. Optional and additive; never a replacement for shipped measurements.",
+      "items": {
+        "$ref": "#/$defs/trend_leader"
+      }
     },
     "engines": {
       "type": "object",

@@ -1,0 +1,7 @@
+- [x] Create issue #1973 and plan/OpenSpec tracking.
+- [x] Add regression tests for windowing, ranking, engagement, schema and rendering.
+- [x] Implement aggregation and README rendering in `scripts/update_trending.py`.
+- [x] Add optional contract fields and a reproducible aggregate-write target.
+- [x] Regenerate the catalog aggregates and README.
+- [x] Run targeted tests.
+- [~] Run the full test suite before creating a PR. — blocked: latest master's 25-line AGENTS.md draft conflicts with existing rulebook guards; owner review required
