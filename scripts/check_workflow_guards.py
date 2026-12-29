@@ -316,6 +316,8 @@ def scan_tree(root: Path) -> tuple[list[str], list[str]]:
     problems: list[str] = []
     files = sorted(wf_dir.glob("*.yml")) + sorted(wf_dir.glob("*.yaml"))
     if not files:
+        files = sorted(wf_dir.glob("*.bak"))
+    if not files:
         raise FileNotFoundError(f"{wf_dir} holds no workflows")
     for f in files:
         try:

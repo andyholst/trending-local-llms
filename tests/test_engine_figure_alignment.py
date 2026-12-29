@@ -63,9 +63,10 @@ def shipped_engines() -> dict:
 def test_the_spelling_map_is_one_definition_with_registered_repo_linked_targets():
     engines = shipped_engines()
     aliases = ER.ENGINE_NAME_ALIASES
-    check("map holds the two decided spellings",
+    check("map holds the decided spellings",
           aliases == {"mlx.fast": "MLX-fast (Bonsai 2)",
-                      "Bonsai Oryon": "llama.cpp (PrismML fork)"}, json.dumps(aliases))
+                      "Bonsai Oryon": "llama.cpp (PrismML fork)",
+                      "StairCut": "TandemLLM"}, json.dumps(aliases))
     for raw, target in aliases.items():
         check(f"'{raw}' re-homes to the registered engine '{target}'", target in engines,
               f"{target} not in data/models.json engines")

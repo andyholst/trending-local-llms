@@ -14,6 +14,7 @@ Run:  python3 tests/test_test_runner.py   or   make test
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -99,11 +100,40 @@ def test_the_update_gate_skips_loudly_without_faketime() -> None:
     check("faketime-missing: no FileNotFoundError traceback", "Traceback" not in out, out[-400:])
 
 
+def test_disabled_workflow_links_are_temporary() -> None:
+    """Disabled .bak workflows are exposed only during the run and removed on exit."""
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        (d / "scripts").mkdir()
+        (d / "tests").mkdir()
+        (d / ".github" / "workflows").mkdir(parents=True)
+        shutil.copy(RUNNER, d / "scripts" / "run_tests.sh")
+        shutil.copy(ROOT / "scripts" / "coverage_gap.py", d / "scripts" / "coverage_gap.py")
+        _write(d / ".github" / "workflows", "disabled.bak", "on: workflow_dispatch\n")
+        _write(d / "tests", "test_disabled_links.py", f"""
+from pathlib import Path
+wf = Path(r'{d / '.github' / 'workflows'}')
+link = wf / 'disabled.yml'
+assert link.is_symlink(), 'temporary disabled-workflow link missing'
+assert link.read_text() == (wf / 'disabled.bak').read_text()
+print('disabled link present')
+""")
+        r = subprocess.run(
+            ["bash", str(d / "scripts" / "run_tests.sh")],
+            capture_output=True, text=True, timeout=120,
+        )
+    check("disabled-link: runner exits 0", r.returncode == 0, r.stdout + r.stderr)
+    check("disabled-link: temporary link is removed on exit",
+          not (d / ".github" / "workflows" / "disabled.yml").exists()
+          and not (d / ".github" / "workflows" / "disabled.yml").is_symlink())
+
+
 def main() -> int:
     print("test runner contract (#890) — real scripts/run_tests.sh against fixture dirs")
     test_the_runner_reports_every_red_in_one_pass()
     test_an_all_green_dir_exits_0()
     test_the_update_gate_skips_loudly_without_faketime()
+    test_disabled_workflow_links_are_temporary()
     print(f"\nPASSED {_PASS} | FAILED {_FAIL}")
     return 1 if _FAIL else 0
 

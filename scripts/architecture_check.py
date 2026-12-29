@@ -459,6 +459,10 @@ def job_call_findings(root: Path, doc: Path) -> list[str]:
     for w, jobs in described_job_rows(doc).items():
         wf = root / ".github" / "workflows" / w
         if not wf.is_file():
+            bak = wf.with_suffix(".bak")
+            if bak.is_file():
+                wf = bak
+        if not wf.is_file():
             continue
         wf_text = wf.read_text(encoding="utf-8")
         for job, desc in sorted(jobs.items()):
@@ -628,9 +632,14 @@ def findings(root: Path) -> list[str]:
             for t in sorted(doc_targets - make_targets)]
 
     workflows = sorted(p.name for p in (root / ".github" / "workflows").glob("*.yml"))
-    out += [f"workflow `{w}` is not described in {DOC_NAME}" for w in workflows if w not in text]
+    if not workflows:
+        workflows = sorted(p.name for p in (root / ".github" / "workflows").glob("*.bak"))
+    workflow_stems = {Path(w).stem for w in workflows}
+    doc_refs = {Path(r).stem for r in _WF_REF.findall(text)}
+    out += [f"workflow `{w}` is not described in {DOC_NAME}"
+            for w in workflows if Path(w).stem not in doc_refs]
     out += [f"{DOC_NAME} references `.github/workflows/{r}`, which does not exist"
-            for r in sorted(set(_WF_REF.findall(text))) if r not in workflows]
+            for r in sorted(set(_WF_REF.findall(text))) if Path(r).stem not in workflow_stems]
 
     # The rulebook's OWN pipeline list, both directions — the one place a
     # contributor asks "which pipelines does this repo run?" and the one that was
@@ -640,11 +649,12 @@ def findings(root: Path) -> list[str]:
                    f"statement of which pipelines exist (rule 6h)")
     elif rulebook_readable:
         named = rulebook_pipelines(agents)
+        named_stems = {Path(n).stem for n in named}
         out += [f"workflow `{w}` is not named in {AGENTS_DOC} §6b — every pipeline in the "
                 f"tree belongs in the rulebook's list (its shape is described in "
-                f"{DOC_NAME} §4)" for w in workflows if w not in named]
+                f"{DOC_NAME} §4)" for w in workflows if Path(w).stem not in named_stems]
         out += [f"{AGENTS_DOC} §6b names `{n}`, which is not a workflow in "
-                f"`.github/workflows/`" for n in sorted(named - set(workflows))]
+                f"`.github/workflows/`" for n in sorted(named) if Path(n).stem not in workflow_stems]
 
     scripts = sorted(p.name for p in (root / "scripts").glob("*") if p.is_file())
     out += [f"script `scripts/{s}` is not described in {DOC_NAME}" for s in scripts if s not in text]
@@ -681,18 +691,19 @@ def findings(root: Path) -> list[str]:
     # keys — a renamed job, or one the table invented, is invisible to a
     # presence-only check (issue #182: §4 listed a `sweep` job for `queued-alarm`,
     # which defines `guard` and `alarm`).
-    claimed = described_jobs(doc)
+    claimed = {Path(w).stem: jobs for w, jobs in described_jobs(doc).items()}
     for w in workflows:
-        if w not in claimed:
+        stem = Path(w).stem
+        if stem not in claimed:
             out.append(f"workflow `{w}` has no §4 section of its own in {DOC_NAME} "
                        f"(its job list cannot be checked)")
             continue
         real = {name for name, _ in workflow_jobs((root / ".github" / "workflows" / w)
                                                   .read_text(encoding="utf-8"))}
         out += [f"{DOC_NAME} §4 names job `{j}` in `{w}`, which that workflow does not define"
-                for j in sorted(claimed[w] - real)]
+                for j in sorted(claimed[stem] - real)]
         out += [f"workflow `{w}`'s job `{j}` is not named in its {DOC_NAME} §4 section"
-                for j in sorted(real - claimed[w])]
+                for j in sorted(real - claimed[stem])]
 
     # The same table's BEHAVIOUR claims (issue #1033, rule 6t): a §4 row that says a job
     # runs a real model/agent call must name a target that job's own steps run.

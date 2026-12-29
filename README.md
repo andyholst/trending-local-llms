@@ -903,6 +903,17 @@ Best measured t/s per model on each engine (🟦 CUDA · 🟩 Metal · 🟨 CPU 
 
 ---
 
+## Local CI on the host (chained + parallel)
+
+The GitHub Actions pipelines are disabled for this fork (issue #1939) — everything runs **on the host machine**, chained and in parallel, through the Makefile. The stages are read from the registry `dagger/local-stages.json` (a versioned, default-timeout, 5-stage manifest) and executed by `make local-run` — never by hand-run commands:
+
+- `make local-check` — validate the registry (unknown stage/scope/phase shape, malformed JSON → exit 2).
+- `make local-run` — execute the graph: `lint`, `openspec-check` and `image-cache` in phase 0 (parallel), then `validate` and `test` in phase 1 (parallel, after `image-cache`); a stage that fails fails the run (`--no-fast-fail` continues the phase). `FLAGS="--dry-run"` prints the plan only — no command runs. `FLAGS="--only validate"` runs one stage. `make local-run FLAGS="--pr <n>"` additionally posts the report as a PR comment on PR #n — only with the flag, never from a test. The report carries every stage's full run output (stdout+stderr) as a fenced `log` block, so another agent can read exactly how the CI steps went — verdicts and details alike.
+
+Every invocation writes `local-report.md` (gitignored scratch; never committed). The report is the review artefact: it is posted as a PR comment (with `--pr <n>`) so another agent can read the steps and pick the work up. No image is published to GHCR; no GitHub workflow is run — everything is local, chained and parallel through make. The registry's `out` scope exists but nothing in this repo publishes anything — no image is pushed anywhere; images are created and cached locally through Dagger/make and reused by every stage. The generated docs note: the workflows are `.bak` for now, so `make architecture-refresh` and the pipeline inventory are not regenerable in this state — the ARCHITECTURE.md script rows are hand-maintained and reviewed instead.
+
+---
+
 ## How to contribute
 
 - Update `data/models.json` (add/refresh a model row with real X-sourced engagement and per-engine t/s), then run `python3 scripts/update_trending.py` to regenerate the README.

@@ -88,7 +88,10 @@ def cron_pipelines(root: Path) -> list[str]:
     failure it exists to catch, and its own last runs are the evidence.
     """
     out: list[str] = []
-    for path in sorted((root / WORKFLOWS).glob("*.yml")):
+    paths = sorted((root / WORKFLOWS).glob("*.yml"))
+    if not paths:
+        paths = sorted((root / WORKFLOWS).glob("*.bak"))
+    for path in paths:
         text = path.read_text(encoding="utf-8", errors="replace")
         if _CRON.search(text):
             out.append(path.name)
@@ -105,7 +108,10 @@ def watched_pipelines(root: Path) -> list[str]:
     person's own act (the #1029 partition).
     """
     out = set(cron_pipelines(root))
-    for path in sorted((root / WORKFLOWS).glob("*.yml")):
+    paths = sorted((root / WORKFLOWS).glob("*.yml"))
+    if not paths:
+        paths = sorted((root / WORKFLOWS).glob("*.bak"))
+    for path in paths:
         text = path.read_text(encoding="utf-8", errors="replace")
         if _DISPATCH.search(text) and workflow_triggers(text) == {"workflow_dispatch"}:
             out.add(path.name)

@@ -106,7 +106,10 @@ def _image_is_pinned(image: str) -> bool:
 def workflow_violations(root: Path) -> list[str]:
     """Mutable third-party workflow `uses:` refs not on the allow-ref list."""
     bad: list[str] = []
-    for wf in sorted((root / ".github" / "workflows").glob("*.yml")):
+    wfs = sorted((root / ".github" / "workflows").glob("*.yml"))
+    if not wfs:
+        wfs = sorted((root / ".github" / "workflows").glob("*.bak"))
+    for wf in wfs:
         text = wf.read_text()
         for line_no, line in enumerate(text.splitlines(), 1):
             if _OWN_REUSABLE.search(line) or _DOCKER_REF.search(line):
