@@ -409,7 +409,7 @@ PYTHON_RUN := $(if $(IN_CONTAINER),,docker run --rm -i --user $$(id -u):$$(id -g
 #   `git-identity` `hermes-pin-channel-record` `hermes-pin-freshness` `image-ensure`
 #   `image-ensure-base` `image-ensure-test` `image-manifest-check` `image-tags`
 #   `issue-message-check` `issue-outcome` `issue-pick` `issue-queue` `issue-skip-note`
-#   `issue-state` `issue-thread` `issue-verdict` `keeper-pr` `lint` `lint-fix`
+#   `issue-state` `issue-thread` `issue-verdict` `keeper-pr` `lint` `lint-fix` `local-check`
 #   `local-endpoint-probe` `local-endpoint-probe-check` `master-alarm` `model-type-report`
 #   `openspec-archive-check` `openspec-image` `openspec-manifest-check` `owed-rows-check`
 #   `pipeline-failure-attribute` `pipeline-failure-guard-check` `pipeline-failure-issue`
@@ -944,7 +944,7 @@ _check-no-bare-host-python:
 check-no-bare-host-python: ## Fail when a non-exception public make target reaches a bare host python3/pip/uv or a bare pip-tools console script through a recipe, a called macro, a $(shell) exec or either make-hop spelling (issue #712 Slice 5, #1496; #1593; #1596)
 	@$(MAKE) --no-print-directory _check-no-bare-host-python
 
-.PHONY: lint lint-fix
+.PHONY: lint lint-fix local-check
 lint: ## Fail when a tracked text file does not end with a newline, a tracked Python module raises a SyntaxWarning, a bot leg lost its project skill or its model chain, or a non-exception public target reaches a bare host python3/pip/uv or a bare pip-tools console script
 	python3 scripts/lint_linefeeds.py
 	python3 scripts/lint_syntax.py
@@ -962,6 +962,9 @@ lint: ## Fail when a tracked text file does not end with a newline, a tracked Py
 
 lint-fix: ## Append the missing final newline to every tracked text file that lacks one
 	python3 scripts/lint_linefeeds.py --fix
+
+local-check: ## Validate the local stage registry (dagger/local-stages.json) — exit 2 on any missing make target, dangling needs edge, duplicate name, cycle or malformed stage (issue #1960)
+	python3 scripts/local_stages.py --check
 
 ## ---------------------------------------------------------------------------
 ## Internal recipes (host commands) — wrapped by the docker public targets

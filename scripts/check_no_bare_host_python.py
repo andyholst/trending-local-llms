@@ -181,6 +181,7 @@ EXCEPTIONS: dict[str, str] = {
     # --- cheapest pre-image-ensure guards: run BEFORE any image exists, by design ---
     "lint": "first gate in validate; must run before image-ensure",
     "lint-fix": "repair half of lint; host-side",
+    "local-check": "validates the host stage registry; must run before any image exists",
     "check-commit-authorship": "git-only authorship guard",
     "commit-authorship-report": "git-only authorship report",
     "pr-message-check": "pr-closure.yml runs it before any image-ensure",
