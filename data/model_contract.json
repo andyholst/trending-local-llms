@@ -176,10 +176,12 @@
           },
           "supported_engines": {
             "type": "array",
-            "description": "Engines the model is supported by; each must have a measurement in 'engines'.",
+            "description": "Engines the model is supported by; each must have a measurement in 'engines'. Entries are non-empty and unique.",
             "minItems": 1,
+            "uniqueItems": true,
             "items": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1
             }
           },
           "engines": {
@@ -196,11 +198,13 @@
               ],
               "properties": {
                 "engine": {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1
                 },
                 "tps": {
                   "type": "string",
-                  "description": "Tokens/sec, always per engine."
+                  "pattern": "^~?\\s?\\d+(?:\\.\\d+)?(?:-\\d+(?:\\.\\d+)?)?(?:\\s*\\(est\\))?$",
+                  "description": "Tokens/sec, always per engine. A clean number, optional range, and optional ~ or (est) marker; no embedded prose."
                 },
                 "hardware": {
                   "type": "string"

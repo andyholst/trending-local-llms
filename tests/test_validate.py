@@ -304,6 +304,78 @@ def test_search_contract_declares_supported_engines():
           len(fails) == 0, fails[:2])
 
 
+def test_model_contract_tps_pattern():
+    """The store contract must enforce the same clean t/s grammar as the validator."""
+    schema = json.loads((ROOT / "data" / "model_contract.json").read_text())
+    props = schema["properties"]["models"]["items"]["properties"]["engines"]["items"]["properties"]
+    pattern = props["tps"].get("pattern", "")
+    check("model-contract: tps pattern matches the validator grammar",
+          pattern == V._TPS_CLEAN.pattern, f"schema={pattern!r} validator={V._TPS_CLEAN.pattern!r}")
+    for value in ("39.3", "~50", "67-71", "35.5-43.7", "22 (est)", "~ 50"):
+        store = good_store()
+        store["models"][0]["engines"][0]["tps"] = value
+        fails = _run_schema(store, schema)
+        check(f"model-contract: valid tps {value!r} passes", not fails, fails[:2])
+    for value in ("2.55x", "1,415", ""):
+        store = good_store()
+        store["models"][0]["engines"][0]["tps"] = value
+        fails = _run_schema(store, schema)
+        check(f"model-contract: invalid tps {value!r} fails", bool(fails), fails[:2])
+
+
+def test_supported_engine_contract_constraints():
+    """Both real contracts reject empty/duplicate supported engines; the optional search key stays optional."""
+    model_schema = json.loads((ROOT / "data" / "model_contract.json").read_text())
+    search_schema = json.loads((ROOT / "data" / "search_contract.json").read_text())
+    model_props = model_schema["properties"]["models"]["items"]["properties"]
+    search_props = search_schema["properties"]["models"]["items"]["properties"]
+    for label, props in (("model", model_props), ("search", search_props)):
+        se = props["supported_engines"]
+        check(f"{label}-contract: supported_engines are unique",
+              se.get("uniqueItems") is True, str(se))
+        check(f"{label}-contract: supported engine names are non-empty",
+              se["items"].get("minLength") == 1, str(se))
+        check(f"{label}-contract: measurement engine names are non-empty",
+              props["engines"]["items"]["properties"]["engine"].get("minLength") == 1)
+    check("search-contract: empty raw supported_engines list remains allowed",
+          "minItems" not in search_props["supported_engines"])
+    check("search-contract: supported_engines remains optional",
+          "supported_engines" not in search_schema["properties"]["models"]["items"].get("required", []))
+
+    for value in (["llama.cpp", "llama.cpp"], [""], []):
+        store = good_store()
+        store["models"][0]["supported_engines"] = value
+        fails = _run_schema(store, model_schema)
+        check(f"model-contract: invalid supported_engines {value!r} fails", bool(fails), fails[:2])
+
+    raw = {
+        "backend": "nvidia", "generated_utc": "2026-11-11T23:51:01Z",
+        "models": [{
+            "id": "m1", "name": "Model One", "full_name": "Model-One", "type": "LLM",
+            "license": "Apache 2.0", "params": "13B", "hf": "a/m1",
+            "vram_tier": "12GB", "vram_min": "8GB", "backends": ["CUDA"],
+            "engines": [{"engine": "llama.cpp", "tps": "80", "hardware": "RTX 4070",
+                         "date": "2026-09-27", "source_post": "https://lightbrd.com/x"}],
+            "last_seen": "2026-09-27",
+        }],
+    }
+    cases = (
+        ("absent", None, True),
+        ("valid", ["llama.cpp"], True),
+        ("empty list", [], True),
+        ("empty name", [""], False),
+        ("duplicate", ["llama.cpp", "llama.cpp"], False),
+    )
+    for label, value, expected_pass in cases:
+        row = dict(raw["models"][0])
+        if value is not None:
+            row["supported_engines"] = value
+        raw["models"] = [row]
+        fails = _run_search_contract({"nvidia-case.json": raw}, json.dumps(search_schema))
+        check(f"search-contract: {label} supported_engines {'passes' if expected_pass else 'fails'}",
+              (not fails) if expected_pass else bool(fails), fails[:2])
+
+
 def test_no_removal():
     with tempfile.TemporaryDirectory() as td:
         snap_dir = Path(td)
@@ -721,6 +793,8 @@ def main() -> int:
     test_schema_pass_fail()
     test_search_contract_pass_fail()
     test_search_contract_declares_supported_engines()
+    test_model_contract_tps_pattern()
+    test_supported_engine_contract_constraints()
     test_no_removal()
     test_no_value_loss()
     test_every_check_is_wired_to_a_stage_and_a_makefile_target()
