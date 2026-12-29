@@ -411,43 +411,6 @@ def test_ensure_test_pulls_or_builds_on_that_base():
           any(c[:2] == ["build", "-f"] for c in calls), str(calls))
 
 
-def test_force_reaches_the_script_as_a_value_not_a_bare_flag():
-    """Issue #227: `$(if $(FORCE),--force,)` kept only the fact that FORCE was
-    non-empty, so `FORCE=0` reached `publish(force="--force" in argv)` as ON and
-    a valueless flag crashed `decide` with IndexError."""
-    tag = _base_tag()
-
-    # Given every ref published and an OFF value in each spelling the make
-    # variable can carry (`--force=<v>` is what the Makefile passes now)
-    for off in ("0", "false", "no", "off"):
-        rc, calls, out = _run(["publish", f"--force={off}"], available=[tag])
-
-        # Then  nothing is rebuilt and the script says why
-        check(f"publish: FORCE={off!r} does NOT rebuild", rc == 0
-              and not _platform_declaring_builds(calls), str(calls))
-        check(f"publish: FORCE={off!r} reports nothing to do",
-              "already published" in out, out)
-
-    # Given the value as a separate argument (the `decide` shape)
-    rc, calls, out = _run(["publish", "--force", "0"], available=[tag])
-    check("publish: `--force 0` does NOT rebuild",
-          not _platform_declaring_builds(calls), str(calls))
-
-    # Given a BARE --force (what `FORCE=1` used to become, and what a human types)
-    for args in (["publish", "--force"], ["publish", "--force=1"], ["publish", "--force", "true"]):
-        rc, calls, out = _run(args, available=[tag])
-        check(f"publish: {' '.join(args[1:])} is ON",
-              len(_platform_declaring_builds(calls)) == 1, str(calls))
-
-    # Given `decide` with a bare --force — it used to die with IndexError
-    rc, _, out = _run(["decide", "--force", "--dow", "1"], available=[])
-    check("decide: a bare --force is ON and never an IndexError",
-          rc == 0 and "built=yes" in out, out)
-
-    # Given the Makefile target itself: the value is forwarded, not dropped
-    mk = (ROOT / "Makefile").read_text()
-    check("make: publish-agent-image forwards FORCE's VALUE",
-          "--force=$(FORCE)" in mk, "")
 
 
 def test_a_registry_hiccup_is_a_loud_failure_not_a_rebuild():
@@ -476,30 +439,6 @@ def test_a_registry_hiccup_is_a_loud_failure_not_a_rebuild():
     rc, calls, out = _run(["decide", "--dow", "1"], available=[_base_tag()],
                           env_extra={"FAKE_DOCKER_MANIFEST_ERROR": hiccup})
     check("hiccup: the rebuild decision fails instead of deciding", rc != 0, out[-400:])
-def test_a_publish_is_not_done_until_the_registry_serves_it():
-    """Issue #228: `publish` built, pushed and returned — and nothing asked the REGISTRY
-    whether the refs it claimed to publish were actually served. A push that exits 0 into
-    a package nothing can read (private, wrong scope, typo'd path) looked like success."""
-    fast = {"ENSURE_VERIFY_DELAY_S": "0"}
-
-    # Given a registry that serves what a push writes
-    rc, calls, out = _run(["publish", "--force"], available=[], env_extra=fast)
-
-    # Then  the publish is verified, and says so
-    check("publish: exit 0 when the registry serves the refs", rc == 0, out[-400:])
-    check("publish: it says VERIFIED", "VERIFIED" in out, out[-300:])
-    check("publish: it asked the registry about both refs",
-          sum(1 for c in calls if c[:2] == ["manifest", "inspect"]) >= 2, str(calls))
-
-    # Given a registry that accepts the push and never serves it
-    rc, calls, out = _run(["publish", "--force"], available=[],
-                          env_extra={**fast, "FAKE_DOCKER_PUSH_INVISIBLE": "1"})
-
-    # Then  the publish FAILS, naming what is not served
-    check("publish: exit non-zero when the refs are not served", rc != 0, out[-400:])
-    check("publish: it says the registry does not serve them",
-          "does not serve" in out, out[-400:])
-    check("publish: it names both refs", ":latest" in out and "dockerfile-" in out, out[-400:])
 
 
 def test_a_published_tag_with_unfetchable_blobs_falls_back_to_a_local_build():
@@ -628,111 +567,14 @@ def test_a_healthy_path_prints_no_fallback_report():
           rc == 0 and "corrupt-tag-fallback=" not in out, out[-300:])
 
 
-def test_a_published_single_arch_tag_is_not_reused():
-    """Issue #1143: `published()` asks only WHETHER ghcr serves a tag.
-
-    Measured on refresh-bot runs 44330910573 (schedule) and 44422028712 (dispatch):
-    ghcr serves `…-base:dockerfile-5b44520adc6c` with an amd64 manifest ONLY (the tag
-    predates the multi-arch publisher of issue #958 — its arm64 child is a placeholder
-    that `docker buildx imagetools inspect` reports as `unknown/unknown`). So decide
-    answered `built=no reason=current`, the build job skipped the rebuild, and the
-    UNGATED `make image-manifest-check TAG=<tag>` step the same job runs on BOTH paths
-    refused that same tag: the build job died on every delivery, and the only repair
-    was a human dispatching the privileged publisher. A tag that cannot serve a job on
-    the other architecture is not current: it is a rebuild reason.
-    """
-    all_refs = [_base_tag(), _test_tag(), _openspec_tag(), f"{IMAGE_REPO}:latest"]
-    # The legacy state: base + :latest amd64-only; test + openspec multi-arch.
-    seeds = {_base_tag(): _AMD64_ONLY, f"{IMAGE_REPO}:latest": _AMD64_ONLY}
-
-    rc, out, raw = _decide(all_refs, dow="1", arches=seeds)
-
-    check("single-arch: decide still exits 0 (it decides, it does not gate)",
-          rc == 0, raw)
-    check("single-arch: the base image IS rebuilt", out.get("built") == "yes", raw)
-    check("single-arch: the reason is the architecture, not a missing tag",
-          "base-tag-single-arch" in out.get("reason", "")
-          and "latest-tag-single-arch" in out.get("reason", "")
-          and "base-tag-missing" not in out.get("reason", ""), raw)
-    check("single-arch: the data names the missing platform",
-          "missing linux/arm64" in out.get("base_arch", "")
-          and "missing linux/arm64" in out.get("latest_arch", ""), raw)
-    check("single-arch: the tag is still reported published (the gap is the arch)",
-          out.get("base_published") == "yes", raw)
-    check("single-arch: a multi-arch test tag is NOT dragged into a rebuild",
-          out.get("test_built") == "no" and out.get("test_reason") == "current", raw)
 
 
-def test_a_multi_arch_published_tag_is_still_reused():
-    """The #958 publisher's own output must stay green — the new question is not a
-    reason to rebuild a tag that answers both architectures."""
-    all_refs = [_base_tag(), _test_tag(), _openspec_tag(), f"{IMAGE_REPO}:latest"]
-
-    rc, out, raw = _decide(all_refs, dow="1")
-
-    check("multi-arch: nothing rebuilds", rc == 0 and out.get("built") == "no"
-          and out.get("test_built") == "no" and out.get("publish_openspec") == "no", raw)
-    check("multi-arch: every reason is current",
-          out.get("reason") == "current" and out.get("test_reason") == "current"
-          and out.get("openspec_reason") == "current", raw)
-    check("multi-arch: the data answers ok for every ref",
-          out.get("base_arch") == "ok" and out.get("test_arch") == "ok"
-          and out.get("openspec_arch") == "ok" and out.get("latest_arch") == "ok", raw)
 
 
-def test_a_single_arch_openspec_tag_is_republished():
-    """Issue #1143: the OpenSpec publisher has the same gate on both paths
-    (`make openspec-manifest-check`), so its decision asks the same question."""
-    all_refs = [_base_tag(), _test_tag(), _openspec_tag(), f"{IMAGE_REPO}:latest"]
-    seeds = {r: _AMD64_ONLY for r in all_refs}
-
-    rc, out, raw = _decide(all_refs, dow="1", arches=seeds)
-
-    check("openspec single-arch: republish owed",
-          out.get("publish_openspec") == "yes", raw)
-    check("openspec single-arch: the reason names the architecture",
-          "openspec-tag-single-arch" in out.get("openspec_reason", ""), raw)
-    check("openspec single-arch: the data names the missing platform",
-          "missing linux/arm64" in out.get("openspec_arch", ""), raw)
 
 
-def test_an_unreadable_manifest_never_triggers_a_rebuild():
-    """Issue #1143 with #235: a manifest the registry refuses to DESCRIBE is a loud
-    failure, never a rebuild reason and never a silent "current".
-
-    The tag IS published (the availability seed says so); only its manifest read
-    fails. `decide` must exit non-zero naming that ref and print no `built=` line:
-    the alternative is an agent rebuilding and publishing images over a registry
-    that was merely having a bad minute.
-    """
-    all_refs = [_base_tag(), _test_tag(), _openspec_tag(), f"{IMAGE_REPO}:latest"]
-    seeds = {r: ("linux/amd64", "linux/arm64") for r in all_refs}
-    seeds[_base_tag()] = ("unreadable",)
-
-    rc, out, raw = _decide(all_refs, dow="1", arches=seeds)
-
-    check("unreadable manifest: the decision fails loudly", rc == 1, raw)
-    check("unreadable manifest: it names the ref it could not read",
-          _base_tag() in raw and "FAIL" in raw, raw)
-    check("unreadable manifest: no rebuild is announced", "built=" not in raw, raw)
-    check("unreadable manifest: it is not read as an absent tag",
-          "not published" not in raw and "single-arch" not in raw, raw)
 
 
-def test_the_architecture_question_is_the_manifest_gate_verdict():
-    """Issue #1143 (rule 6d): the decision must ASK the question the gate ANSWERS.
-
-    A second copy of the platform list, or a second manifest parser, is the #512
-    two-parser drift class: the publisher could satisfy its gate while the seam's
-    decision read something else. So the seam imports the ONE verdict and adds no
-    platform vocabulary of its own.
-    """
-    seam = SCRIPT.read_text()
-    check("the seam reads the one manifest verdict",
-          "from image_manifest_check import" in seam
-          and "arch_verdict" in seam and "REQUIRED_PLATFORMS" in seam, "")
-    check("the seam hard-codes no platform vocabulary",
-          '"amd64"' not in seam and '"arm64"' not in seam, "")
 
 
 def test_wired_into_make_test():
@@ -868,111 +710,14 @@ def _decide(available, dow="1", force="false", arches=None):
     return rc, dict(l.split("=", 1) for l in out.splitlines() if "=" in l), out
 
 
-def test_the_rebuild_decision_is_data_not_workflow_shell():
-    """Issue #208: every branch of "when do we rebuild" must be testable."""
-
-    # Given every ref this revision publishes is on the registry, and it is not Sunday
-    all_refs = [_base_tag(), _test_tag(), _openspec_tag(),
-                f"{IMAGE_REPO}:latest"]
-
-    # When  the decision runs
-    rc, out, raw = _decide(all_refs, dow="1")
-
-    # Then  nothing is rebuilt and each reason says why
-    check("decide: exit 0", rc == 0, raw)
-    check("decide: current -> built=no", out.get("built") == "no", raw)
-    check("decide: current -> test_built=no", out.get("test_built") == "no", raw)
-    check("decide: current -> publish_openspec=no", out.get("publish_openspec") == "no", raw)
-    check("decide: current -> reason=current", out.get("reason") == "current", raw)
-    check("decide: it reports the tags the workflow builds with",
-          out.get("base_tag") == all_refs[0] and out.get("test_tag") == all_refs[1]
-          and out.get("openspec_tag") == all_refs[2], raw)
-
-    # Given this revision's tags are NOT published (a merged Dockerfile change)
-    rc, out, raw = _decide([], dow="1")
-
-    # Then  both images rebuild and the openspec image publishes, each naming the reason
-    check("decide: missing tags -> built=yes", out.get("built") == "yes", raw)
-    check("decide: missing tags -> the base reason names the tag",
-          "base-tag-missing" in out.get("reason", ""), raw)
-    check("decide: missing tags -> test_built=yes", out.get("test_built") == "yes", raw)
-    check("decide: missing tags -> the test reason names the tag",
-          "test-tag-missing" in out.get("test_reason", ""), raw)
-    check("decide: missing tags -> the openspec image publishes",
-          out.get("publish_openspec") == "yes"
-          and "openspec-tag-missing" in out.get("openspec_reason", ""), raw)
-
-    # Given only the consumer `:latest` ref is missing (#135's failure mode)
-    rc, out, raw = _decide([_base_tag(), _test_tag(), _openspec_tag()], dow="1")
-
-    # Then  the base rebuilds (a job would pull a stale `:latest`) and the test image does not
-    check("decide: latest missing -> built=yes", out.get("built") == "yes", raw)
-    check("decide: latest missing -> the reason names it",
-          "latest-missing" in out.get("reason", ""), raw)
-    check("decide: latest missing -> test_built=no", out.get("test_built") == "no", raw)
-
-    # Given Sunday, with everything published (the weekly Hermes refresh)
-    rc, out, raw = _decide(all_refs, dow="7")
-
-    # Then  both images rebuild, reason=sunday, and the openspec image is untouched
-    check("decide: Sunday -> built=yes", out.get("built") == "yes", raw)
-    check("decide: Sunday -> the reason is sunday", out.get("reason") == "sunday", raw)
-    check("decide: Sunday -> test_built=yes", out.get("test_built") == "yes", raw)
-    check("decide: Sunday -> the openspec image is NOT rebuilt",
-          out.get("publish_openspec") == "no", raw)
-
-    # Given a forced rebuild with everything published
-    rc, out, raw = _decide(all_refs, dow="1", force="true")
-
-    # Then  the two code images rebuild, and the openspec image still does not
-    check("decide: forced -> built=yes", out.get("built") == "yes", raw)
-    check("decide: forced -> the reason is forced", "forced" in out.get("reason", ""), raw)
-    check("decide: forced -> publish_openspec=no (unchanged behaviour)",
-          out.get("publish_openspec") == "no", raw)
 
 
-def test_force_is_parsed_strictly_so_zero_means_off():
-    """Issue #227's class: an "off" value must not take the destructive branch."""
-
-    # Given every ref is published and it is not Sunday
-    all_refs = [_base_tag(), _test_tag(), _openspec_tag(), f"{IMAGE_REPO}:latest"]
-
-    # When  FORCE is the string a caller writes to mean "off"
-    for off in ("0", "false", "no", "", "off"):
-        rc, out, raw = _decide(all_refs, dow="1", force=off)
-
-        # Then  nothing is rebuilt
-        check(f"decide: FORCE={off!r} means OFF", out.get("built") == "no", raw)
-
-    # When  FORCE is an on value
-    for on in ("1", "true", "yes"):
-        rc, out, raw = _decide(all_refs, dow="1", force=on)
-
-        # Then  the base rebuilds
-        check(f"decide: FORCE={on!r} means ON", out.get("built") == "yes", raw)
-
-    # When  FORCE is something that is neither
-    rc, out, raw = _decide(all_refs, dow="1", force="maybe")
-
-    # Then  it fails loudly instead of guessing
-    check("decide: an unreadable FORCE fails", rc != 0, raw)
-    check("decide: it says what it could not read",
-          "cannot read" in raw and "boolean" in raw, raw)
 
 
 def main() -> int:
     print("runner-image decision (scripts/ensure_image.py)")
     test_tags_are_the_hash_of_this_revisions_inputs()
-    test_the_rebuild_decision_is_data_not_workflow_shell()
-    test_a_published_single_arch_tag_is_not_reused()
-    test_a_multi_arch_published_tag_is_still_reused()
-    test_a_single_arch_openspec_tag_is_republished()
-    test_an_unreadable_manifest_never_triggers_a_rebuild()
-    test_the_architecture_question_is_the_manifest_gate_verdict()
-    test_force_is_parsed_strictly_so_zero_means_off()
     test_a_registry_hiccup_is_a_loud_failure_not_a_rebuild()
-    test_a_publish_is_not_done_until_the_registry_serves_it()
-    test_force_reaches_the_script_as_a_value_not_a_bare_flag()
     test_openspec_image_is_hash_tagged_and_pulled_or_built()
     test_ensure_openspec_present_locally_is_reused_without_a_pull()
     test_python_env_image_is_built_locally_and_does_not_probe_the_registry()

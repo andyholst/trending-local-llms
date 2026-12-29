@@ -12,6 +12,10 @@ PR #1967 already declares the no-GHCR/no-GitHub rule, but the owner's latest dir
 - Add `tests/test_local_audit_rulebook.py` and its `AGENTS.md` §8 guard row plus the rule-3c declaration.
 - Make the #1578 rulebook guard content-anchored so additive `AGENTS.md` edits do not break its absolute-line and §8-length pins.
 - Move the existing local-CI README section into `render_readme` so README regeneration is drift-clean.
+- Remove the publishing-image test module and its publishing assertions, retaining workflow inspection coverage in `tests/test_workflows.py`.
+- Make disabled `.bak` workflows readable by inspection, architecture, and guard checks without activating pipelines; regenerate `ARCHITECTURE.md` and lock temporary runner links with `tests/test_test_runner.py`.
+- Give `tests/test_local_report.py` a direct `main()` runner so the unit-test wiring guard is green.
+- Resolve the raw `StairCut` spelling to the registered `TandemLLM` runtime in `ENGINE_NAME_ALIASES`, removing the stale REPEAT failure without depending on network metadata.
 - Track the change in `openspec/changes/local-audit-1963/`, regenerate `OPENSPEC.md`, and record the per-issue analysis in `findings/1963.md`.
 
 ## Impact

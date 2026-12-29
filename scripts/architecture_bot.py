@@ -539,6 +539,11 @@ def render(root: Path) -> str:
     lanes = makefile_lanes(_read(root / "Makefile"))  # issue #935: who preloads what
     wfs = sorted(p for p in (root / WF_DIR).glob("*.yml"))
     if not wfs:
+        # Pipelines disabled by the owner are kept as .bak files. Describe their
+        # unchanged content under the original .yml names so the generated inventory
+        # stays stable while no pipeline is active.
+        wfs = sorted(p for p in (root / WF_DIR).glob("*.bak"))
+    if not wfs:
         raise ArchitectureBotError(f"no workflows under {WF_DIR}/ — nothing to describe")
 
     lines: list[str] = [
@@ -559,7 +564,7 @@ def render(root: Path) -> str:
         text = _read(path)
         nm = _WF_NAME.search(text)
         label = nm.group(1).strip() if nm else path.name
-        lines.append(f"#### `.github/workflows/{path.name}` — {label}")
+        lines.append(f"#### `.github/workflows/{path.stem}.yml` — {label}")
         lines.append("")
         lines.append(f"- **when:** {workflow_triggers(text)}")
         jobs = workflow_jobs(text)

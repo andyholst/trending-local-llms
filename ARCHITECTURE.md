@@ -982,7 +982,7 @@ Do not edit between the markers by hand: change the code it describes, then run 
 <!-- architecture-bot:begin -->
 _Generated from the tree itself by `scripts/architecture_bot.py` (`make architecture-refresh`); `.github/workflows/architecture-bot.yml` regenerates it on owner dispatch and opens a PR only when it changed. Do not edit this block by hand — change the code it describes and run the target._
 
-### Bots in the tree (12 pipelines, 283 make targets, 118 files in `scripts/`)
+### Bots in the tree (12 pipelines, 285 make targets, 120 files in `scripts/`)
 
 Every pipeline, what starts it, the jobs it runs and the `make` targets those jobs call (with the Makefile's own description of each target).
 
@@ -1103,6 +1103,7 @@ How a model gets from an X post to a `README.md` row. Every step below is a real
 - 🟨 CPU — no GPU
 - 🟩 Metal — Apple Silicon (unified memory)
 - ⚙️ Inference engine / server guide
+- Local CI on the host (chained + parallel)
 - How to contribute
 - License
 
@@ -1178,6 +1179,8 @@ One line each, taken from the script's own docstring.
 - `scripts/lint_linefeeds.py` — Every tracked text file ends with a newline (issue #186).
 - `scripts/lint_syntax.py` — No tracked Python module raises a `SyntaxWarning` (issue #190).
 - `scripts/local_endpoint_probe.py` — Record a capped live probe of the fleet chain's LOCAL tier endpoint (issue #1352).
+- `scripts/local_run.py` — Local chained+parallel runner — make local-run (issue #1961).
+- `scripts/local_stages.py` — The local stage registry — parse, validate and report it (issue #1960).
 - `scripts/master_alarm.py` — The red-master alarm (issue #527): a deterministic gate on a `push` to master has no repairer.
 - `scripts/merge_tree_index.py` — Classify a merge-tree conflict in qa-validate's OpenSpec index check (issue #1822).
 - `scripts/model_caps_check.py` — Live model-catalog guard for the Hermes search/fix model.

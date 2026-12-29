@@ -113,8 +113,16 @@ def test_report_carries_the_pure_log():
         assert "```log" in text
 
 
-def _main():
-    tests = [v for k, v in globals().items() if isinstance(v, type) is False and callable(v) and k.startswith("test_")]
+def main():
+    tests = [
+        test_dry_run_writes_a_report_file,
+        test_pr_with_dry_run_is_refused,
+        test_fixture_run_writes_a_report_and_returns_1,
+        test_report_file_default_name_is_local_report_md,
+        test_pr_path_exists_and_is_behind_the_flag,
+        test_report_file_is_gitignored,
+        test_report_carries_the_pure_log,
+    ]
     failed = 0
     for fn in tests:
         name = fn.__name__
@@ -129,4 +137,4 @@ def _main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(_main())
+    raise SystemExit(main())

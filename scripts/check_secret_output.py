@@ -81,7 +81,10 @@ def secret_names(root: Path = REPO_ROOT) -> tuple[str, ...]:
     names = set(SECRET_FLOOR)
     workflows = root / ".github" / "workflows"
     if workflows.is_dir():
-        for wf in sorted(workflows.glob("*.yml")):
+        wfs = sorted(workflows.glob("*.yml"))
+        if not wfs:
+            wfs = sorted(workflows.glob("*.bak"))
+        for wf in wfs:
             try:
                 text = wf.read_text()
             except OSError:

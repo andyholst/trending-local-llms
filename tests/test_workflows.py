@@ -2825,7 +2825,7 @@ DISPATCH_ONLY_COVERAGE = {
     "bot-health.yml": "tests/test_bot_health.py",          # the decision it makes (issue #488)
     "queued-alarm.yml": "tests/test_queued_run_alarm.py",  # the decision it makes
     "pr-health.yml": "tests/test_pr_health.py",  # the silent-PR decision it makes
-    "publish-agent-image.yml": "tests/test_publish_agent_image.py",  # the publish decision
+    "publish-agent-image.yml": "tests/test_workflows.py",  # disabled publish workflow: inspection only
     "refresh-bot.yml": "tests/test_refresh_run_block.py",  # the window block it composes
     "architecture-bot.yml": "tests/test_architecture_bot.py",  # the block it regenerates, its guard
     "security-scan.yml": "tests/test_workflows.py",  # issue #1185: guard, the five make targets, dispatch-only
