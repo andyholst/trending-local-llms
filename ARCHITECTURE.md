@@ -425,6 +425,13 @@ breaks any of it, and its `PROMPT_BUDGET` is 900 characters so the rulebook cann
 | `worktree-new` (`BRANCH=<kebab> [BASE=master] [IN_PLACE=1] [DIR=<path>]`) | Start a NEW branch at the fetched tip, in a **worktree** at `../<repo>-wt/<kebab>` (default) or in place (`IN_PLACE=1`, the CI shape — a fresh runner checkout IS the working copy). Refuses an existing branch rather than re-cutting it, refuses a worktree inside the repository (the pipelines stage with `git add -A`), refuses the base branch as a target, and proves the caller's HEAD, branch and local base branch are untouched (`scripts/worktree_base.py new`) |
 | `worktree-resume` (`BRANCH=<kebab> [BASE=master] [IN_PLACE=1] [DIR=<path>]`) | Resume an existing branch (a re-run): **fetch it first**, then attach. A bare `git checkout <branch>` cannot work in a clone that fetched one ref (`pathspec … did not match any file(s) known to git` — the measured #271 failure). Reuses the worktree that already holds the branch, reports `behind_base=`, and refuses to reset a branch carrying commits that are not on the remote (never `-B` on the worktree path) (`scripts/worktree_base.py resume`) |
 
+### Local host stages (issues #1960–#1962)
+
+| Target | What it does |
+|---|---|
+| `local-check` | Validate `dagger/local-stages.json` through `scripts/local_stages.py --check`; refuses missing targets, dangling needs, duplicates, cycles and malformed stages |
+| `local-run` (`FLAGS=`) | Execute the registered host stages through `scripts/local_run.py`, with chained needs and parallel phases; forwards `--dry-run`, `--only`, `--no-fast-fail`, `--output` and `--pr` |
+
 ### Secrets / credentials
 
 | Target | What it does |

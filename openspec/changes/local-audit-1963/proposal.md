@@ -1,0 +1,18 @@
+# Proposal: local-audit-1963
+
+Issue: #1963
+
+## Why
+PR #1967 already declares the no-GHCR/no-GitHub rule, but the owner's latest directive also bans GitLab runners, executable agent rulebooks, and duplicate PRs. Those behaviors need an explicit rulebook home and a regression guard rather than remaining in chat.
+
+## What Changes
+- Expand `AGENTS.md` §2 rule 1b to prohibit every GHCR artifact/registry write and every GitHub or GitLab runner/workflow execution, including `.bak` files and executable use of `AGENTS.md` or agent SOUL/skill files.
+- Add an `AGENTS.md` §7b delivery bullet requiring a freshly fetched `origin/master`, a worktree, and reuse of an existing PR instead of a duplicate PR.
+- Add `tests/test_local_audit_rulebook.py` and its `AGENTS.md` §8 guard row plus the rule-3c declaration.
+- Track the change in `openspec/changes/local-audit-1963/`, regenerate `OPENSPEC.md`, and record the per-issue analysis in `findings/1963.md`.
+
+## Impact
+PR #1967 is updated in place. No workflow or `.bak` file is edited, no image is built or published, and no data contract, model JSON, raw feed, or generated model README table is changed.
+
+## Not covered
+Schema-contract evolution, supported-engine maintenance, one-month feed collection, and model README regeneration remain separate work.
