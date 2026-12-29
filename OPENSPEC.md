@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **2** · archived: **671**
+Active changes: **3** · archived: **671**
 
 ## Active changes
 
@@ -17,6 +17,7 @@ Active changes: **2** · archived: **671**
 |---|---|---|---|---|---|---|
 | `heartbeat-1282` | active | — | — | [fleet-watch](openspec/changes/heartbeat-1282/specs/fleet-watch/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/heartbeat-1282/proposal.md) |
 | `local-stages` | active | #1960 | — | [local-stages](openspec/changes/local-stages/specs/local-stages/spec.md) | 5/5 | [proposal.md](openspec/changes/local-stages/proposal.md) |
+| `local-run` | active | #1961 | — | [local-run](openspec/changes/local-run/specs/local-run/spec.md) | 4/4 | [proposal.md](openspec/changes/local-run/proposal.md) |
 
 ## Archived changes
 
