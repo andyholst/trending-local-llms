@@ -499,7 +499,7 @@ model-type-report: ## Derive a read-only model-type trending rollup from models.
 	@python3 scripts/model_type_rollup.py $(ARGS)
 
 .PHONY: trend-aggregates
-trend-aggregates: ## Write only the additive six-month type_trends/engine_trends fields into data/models.json (issue #1973)
+trend-aggregates: ## Write only the additive six-month type_trends/engine_trends/engagement_trends fields into data/models.json (issues #1973 and #1976)
 	@python3 scripts/update_trending.py --write-aggregates
 
 openspec-index: python-env-image ## Regenerate the root OPENSPEC.md index from openspec/changes/**

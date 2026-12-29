@@ -575,6 +575,19 @@ The window is **2026-05-17 through 2026-11-17**, the six calendar months ending 
 | [LiteRT](https://github.com/google-ai-edge/LiteRT) | [**Gemma 4 E2B**](https://huggingface.co/google/gemma-4-E2B) | llm | Raspberry Pi 5 (CPU) | **9** | 2026-09-05 | 549 likes · 2 comments · 549 views · buzz 0 |
 | [smolmaxxing](https://github.com/hyperionaidev/smolmaxxing) | [**Ling-mini-2.0**](https://huggingface.co/inclusionAI/Ling-mini-2.0) | llm | Xiaomi TV box (CPU, ~1 GB usable RAM) | **5.1** | 2026-11-17 | 133 likes · 1 comments · 0 views · buzz 0 |
 
+### Community-engagement leaders
+
+Ranked by seven-day buzz, then likes, comments, views and measured t/s.
+
+| Family | Model | Best engine | Likes | Comments | Buzz 7d | Best t/s | Date |
+|---|---|---|---:|---:|---:|---:|---|
+| moe | [**Qwen3-30B-A3B**](https://huggingface.co/Qwen/Qwen3-30B-A3B) | [MLX](https://github.com/ml-explore/mlx) | 52787 | 30 | 0 | **106** | 2026-10-10 |
+| llm | [**Qwen3 8B**](https://huggingface.co/Qwen/Qwen3-8B) | [MLX](https://github.com/ml-explore/mlx) | 52787 | 30 | 0 | **61** | 2026-10-10 |
+| ternary | [**Bonsai 2 27B**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf) | [MLX](https://github.com/ml-explore/mlx) | 52787 | 30 | 0 | **26** | 2026-10-10 |
+| vlm | [**Bonsai 2 9B**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf) | [MLX-fast (Bonsai 2)](https://github.com/Layr-Labs/mlxfast-bonsai2-27b-engine) | 8998 | 41 | 0 | **959.6** | 2026-10-23 |
+| adapter | [**Qwen3.8-27B Swift 1.5**](https://huggingface.co/Qwen/Qwen3.8-27B) | [llama.cpp](https://github.com/ggml-org/llama.cpp) | 1101 | 2 | 0 | **45** | 2026-10-07 |
+| format-only | [**Bonsai 2 27B (mlx.fast)**](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf) | [MLX-fast (Bonsai 2)](https://github.com/Layr-Labs/mlxfast-bonsai2-27b-engine) | 360 | 25 | 0 | **237.4** | 2026-09-26 |
+
 ---
 
 ## 🧭 Which inference engine runs what

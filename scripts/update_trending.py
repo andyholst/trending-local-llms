@@ -1167,11 +1167,12 @@ def six_month_cutoff(newest: str) -> str:
 
 
 def build_trend_aggregates(store: dict, today: datetime) -> dict:
-    """Additive six-month leaders by model family and inference engine (issue #1973).
+    """Additive six-month t/s and engagement leaders (issues #1973 and #1976).
 
     The window ends at the newest stored measurement date that is not after
-    `today`. Ranking is primarily by measured t/s; engagement only breaks ties.
-    Unknown type labels remain separate families instead of being bucketed together.
+    `today`. The t/s leaderboards rank primarily by measured t/s; engagement only
+    breaks ties. `engagement_trends` ranks each family by buzz, likes, comments,
+    views and t/s. Unknown type labels remain separate families.
     """
     today_date = today.date().isoformat()
     dated = [
@@ -1181,7 +1182,7 @@ def build_trend_aggregates(store: dict, today: datetime) -> dict:
         if str(e.get("date", ""))[:10] and str(e.get("date", ""))[:10] <= today_date
     ]
     if not dated:
-        return {"type_trends": [], "engine_trends": [], "window_start": "", "window_end": ""}
+        return {"type_trends": [], "engine_trends": [], "engagement_trends": [], "window_start": "", "window_end": ""}
 
     window_end = max(str(e.get("date", ""))[:10] for _, e in dated)
     window_start = six_month_cutoff(window_end)
@@ -1233,9 +1234,31 @@ def build_trend_aggregates(store: dict, today: datetime) -> dict:
         rows = sorted(rows, key=lambda r: (-r["tps_core"], str(r[key]).lower(), r["model_id"]))
         return [{"rank": i, **r} for i, r in enumerate(rows, 1)]
 
+    def engagement_key(row: dict) -> tuple:
+        return (
+            row["buzz_7d"], row["likes"], row["comments"], row["views"],
+            row["tps_core"], row["date"], row["model"].lower(), row["model_id"],
+        )
+
+    def best_engagement_by_family() -> list[dict]:
+        best = {}
+        for row in candidates:
+            group = row["family"]
+            if group not in best or engagement_key(row) > engagement_key(best[group]):
+                best[group] = row
+        return list(best.values())
+
+    def engagement_ranked(rows: list[dict]) -> list[dict]:
+        rows = sorted(rows, key=lambda r: (
+            -r["buzz_7d"], -r["likes"], -r["comments"], -r["views"],
+            -r["tps_core"], str(r["family"]).lower(), r["model_id"],
+        ))
+        return [{"rank": i, **r} for i, r in enumerate(rows, 1)]
+
     return {
         "type_trends": ranked(best_by("family"), "family"),
         "engine_trends": ranked(best_by("engine"), "engine"),
+        "engagement_trends": engagement_ranked(best_engagement_by_family()),
         "window_start": window_start,
         "window_end": window_end,
     }
@@ -2228,6 +2251,21 @@ def render_readme(store: dict, today: datetime) -> str:
             lines.append(f"| {cells} | {hardware} | **{_fmt_num(r['tps_core'])}** | {r['date']} | {leader_engagement(r)} |")
         return "\n".join(lines)
 
+    def engagement_table(rows: list[dict]) -> str:
+        if not rows:
+            return "_No engagement leaders in this window._"
+        lines = [
+            "| Family | Model | Best engine | Likes | Comments | Buzz 7d | Best t/s | Date |",
+            "|---|---|---|---:|---:|---:|---:|---|",
+        ]
+        for r in rows:
+            lines.append(
+                f"| {_cell(r['family'])} | {leader_model(r)} | {elink(r['engine'])} "
+                f"| {_fmt_num(r.get('likes', 0))} | {_fmt_num(r.get('comments', 0))} "
+                f"| {_fmt_num(r.get('buzz_7d', 0))} | **{_fmt_num(r['tps_core'])}** | {r['date']} |"
+            )
+        return "\n".join(lines)
+
     trend_leaders = "\n".join([
         "## 📈 6-month t/s leaders by model family and engine",
         "",
@@ -2244,6 +2282,12 @@ def render_readme(store: dict, today: datetime) -> str:
         "### Inference-engine leaders",
         "",
         leader_table(aggregates["engine_trends"], True),
+        "",
+        "### Community-engagement leaders",
+        "",
+        "Ranked by seven-day buzz, then likes, comments, views and measured t/s.",
+        "",
+        engagement_table(aggregates["engagement_trends"]),
     ])
 
     now_s = now_utc().strftime("%Y-%m-%d %H:%M UTC")
@@ -4297,8 +4341,8 @@ def main() -> int:
                          "raw ingest, no store write, no snapshot (issue #195: a template change "
                          "must not need a data diff)")
     ap.add_argument("--write-aggregates", action="store_true",
-                    help="write only the additive six-month type_trends/engine_trends fields "
-                         "into data/models.json as of its generated_utc (issue #1973)")
+                    help="write only the additive six-month type_trends/engine_trends/engagement_trends "
+                         "fields into data/models.json as of its generated_utc (issues #1973 and #1976)")
     ap.add_argument("--fetch", action="store_true",
                     help="fetch lightbrd.com search results directly (default: re-sort/re-render "
                          "from the store only; the Hermes CLI does the live fetch via web_extract)")
@@ -4359,10 +4403,12 @@ def main() -> int:
         aggregates = build_trend_aggregates(store, as_of)
         store["type_trends"] = aggregates["type_trends"]
         store["engine_trends"] = aggregates["engine_trends"]
+        store["engagement_trends"] = aggregates["engagement_trends"]
         catalog, _, _ = split_store(store)
         DATA.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
-        print(f"[ok] wrote {DATA.name} with {len(aggregates['type_trends'])} family leaders and "
-              f"{len(aggregates['engine_trends'])} engine leaders "
+        print(f"[ok] wrote {DATA.name} with {len(aggregates['type_trends'])} family t/s leaders, "
+              f"{len(aggregates['engine_trends'])} engine leaders and "
+              f"{len(aggregates['engagement_trends'])} engagement leaders "
               f"({aggregates['window_start']} through {aggregates['window_end']})")
         return 0
 
@@ -4441,6 +4487,7 @@ def main() -> int:
     aggregates = build_trend_aggregates(store, today)
     store["type_trends"] = aggregates["type_trends"]
     store["engine_trends"] = aggregates["engine_trends"]
+    store["engagement_trends"] = aggregates["engagement_trends"]
     readme = render_readme(store, today)
 
     if args.dry_run:

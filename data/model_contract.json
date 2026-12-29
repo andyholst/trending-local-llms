@@ -106,6 +106,13 @@
         "$ref": "#/$defs/trend_leader"
       }
     },
+    "engagement_trends": {
+      "type": "array",
+      "description": "Derived six-month highest-engagement leader per model-type family. Optional and additive; ranked by buzz_7d, likes, comments, views and tps_core.",
+      "items": {
+        "$ref": "#/$defs/trend_leader"
+      }
+    },
     "engines": {
       "type": "object",
       "description": "Engine registry. Key = engine name; every engine referenced by a model must exist here.",

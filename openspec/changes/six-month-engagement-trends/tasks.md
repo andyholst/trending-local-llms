@@ -1,0 +1,6 @@
+- [x] Create issue #1976 and plan/OpenSpec tracking.
+- [x] Implement additive engagement aggregation and README rendering.
+- [x] Add regression tests for windowing, ranking, schema and rendering.
+- [x] Regenerate the catalog aggregates and README.
+- [x] Run targeted tests.
+- [~] Run the full test suite before creating a PR. — blocked: pre-existing AGENTS.md rulebook failures require owner review

@@ -18,6 +18,7 @@ validator enforces this.
   "note": "...",
   "type_trends": [ { ...derived six-month family leader... } ],
   "engine_trends": [ { ...derived six-month engine leader... } ],
+  "engagement_trends": [ { ...derived six-month engagement leader... } ],
   "engines": { "<engine-name>": { "backend": "...", "note": "...", "url": "https://github.com/..." } },
   "models": [ { ...model... }, { ...model... } ]
 }
@@ -28,17 +29,20 @@ validator enforces this.
   `backend` is one of CUDA, ROCm, Metal, CPU or several joined with ` / ` in
   the canonical order CUDA, ROCm, CPU, Metal (e.g. `CUDA / ROCm / CPU / Metal`).
 - `models` — the list of models. **No duplicates.**
-- `type_trends` and `engine_trends` — optional derived six-month leaderboards.
-  They are additive projections of shipped measurements, never replacements for them.
+- `type_trends`, `engine_trends` and `engagement_trends` — optional derived
+  six-month leaderboards. They are additive projections of shipped measurements,
+  never replacements for them.
 
 ## Derived six-month trend fields
 `type_trends` contains one highest-t/s measurement per model-type family in the
 six calendar months ending at the newest stored measurement date. `engine_trends`
 contains one highest-t/s measurement per inference engine in that same window.
-Rows are ranked by `tps_core` descending; likes, comments, views and `buzz_7d`
-are engagement context and deterministic tie-breakers. Unknown `type` labels
-remain separate families rather than being bucketed together. The fields are
-written by `make trend-aggregates` and rendered by `scripts/update_trending.py`.
+`engagement_trends` contains one highest-engagement measurement per model-type
+family in that same window. The t/s leaderboards rank by `tps_core` descending;
+the engagement leaderboard ranks by `buzz_7d`, then likes, comments, views and
+`tps_core`. Unknown `type` labels remain separate families rather than being
+bucketed together. The fields are written by `make trend-aggregates` and rendered
+by `scripts/update_trending.py`.
 
 ## Model object contract
 
