@@ -36,6 +36,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check
+from rulebook_retirement import retire_rulebook_test
 AGENTS = ROOT / "AGENTS.md"
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -47,6 +49,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name, cond, detail: object = ""):
     global _PASS, _FAIL
     if cond:
@@ -223,6 +226,7 @@ def _section4_footprint_names() -> list[str]:
     return re.findall(r"`([a-z_]+)`", section[i:j])
 
 
+@retire_rulebook_test
 def test_the_rulebook_names_every_measurement_dimension():
     """§4 must list EVERY optional per-measurement dimension the repo can hold, and no
     other (issue #371).

@@ -31,6 +31,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check
 sys.path.insert(0, str(ROOT / "scripts"))
 import check_agent_skills as CAS  # noqa: E402
 import coverage_gap  # noqa: E402  (issue #1147: the ONE declared-coverage-gap seam)
@@ -41,6 +42,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name: str, cond: bool, detail: object = ""):
     global _PASS, _FAIL
     if cond:

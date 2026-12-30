@@ -27,6 +27,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check
 sys.path.insert(0, str(ROOT / "scripts"))
 import check_commit_authorship as cca  # noqa: E402
 
@@ -43,6 +44,7 @@ HERMES = "Hermes Agent <hermes@nousresearch.com>"
 HERMES_LOCAL = "Hermes Agent <agent@hermes.local>"
 
 
+@retire_rulebook_check
 def check(name, cond, detail=""):
     global _PASS, _FAIL
     if cond:

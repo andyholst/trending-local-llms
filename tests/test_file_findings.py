@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from rulebook_retirement import fixture_agents, retire_rulebook_check
 
 from wiring import wired  # noqa: E402  (issues #176/#192)
 
@@ -113,6 +114,7 @@ _ONE_FINDING = """# Findings
 """
 
 
+@retire_rulebook_check
 def check(name, cond, detail=""):
     global _PASS, _FAIL
     if cond:
@@ -526,6 +528,17 @@ _OWED_ROW_FINDING = """# Findings
 """
 
 
+_AGENTS_FIXTURE = """# Fixture rulebook
+
+## 2. Hard rules
+
+## 6b. The pipelines
+
+## 8. Regression guards
+| tests/test_foo.py | owed rulebook row |
+"""
+
+
 def test_an_owed_row_finding_files_the_registered_marker():
     """Issue #659: a finding that owes an AGENTS.md row carries it into the ledger.
 
@@ -534,24 +547,25 @@ def test_an_owed_row_finding_files_the_registered_marker():
     scripts/bot_markers.owed_row_marker (the ONE writer, rule 6j) — the exact
     declaration `make owed-rows-check` reads — beside the dedup signature."""
 
-    # Given the owed-row finding
-    mod = _module()
-    got, err = mod.parse(_OWED_ROW_FINDING)
-    check("owed-row: --check parses the finding", bool(got) and err is None, err or "")
-    check("owed-row: the declaration parses through bot_markers' grammar",
-          got and got[0]["owed_rows"] == [{"section": "8", "needle": "owed rulebook row"}],
-          str(got[0]) if got else "")
+    with fixture_agents(_AGENTS_FIXTURE):
+        # Given  the owed-row finding
+        mod = _module()
+        got, err = mod.parse(_OWED_ROW_FINDING)
+        check("owed-row: --check parses the finding", bool(got) and err is None, err or "")
+        check("owed-row: the declaration parses through bot_markers' grammar",
+              got and got[0]["owed_rows"] == [{"section": "8", "needle": "owed rulebook row"}],
+              str(got[0]) if got else "")
 
-    # When  it is filed through the real script (gh stubbed on PATH)
-    with tempfile.TemporaryDirectory() as td:
-        tdp = Path(td)
-        path = tdp / "findings.md"
-        path.write_text(_OWED_ROW_FINDING, encoding="utf-8")
-        env, log, body = _stub_env(tdp)
-        proc = subprocess.run([sys.executable, str(SCRIPT), "--file", "--path", str(path)],
-                              cwd=ROOT, capture_output=True, text=True, env=env)
-        filed = body.read_text(encoding="utf-8") if body.exists() else ""
-        calls = log.read_text(encoding="utf-8") if log.exists() else ""
+        # When  it is filed through the real script (gh stubbed on PATH)
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            path = tdp / "findings.md"
+            path.write_text(_OWED_ROW_FINDING, encoding="utf-8")
+            env, log, body = _stub_env(tdp)
+            proc = subprocess.run([sys.executable, str(SCRIPT), "--file", "--path", str(path)],
+                                  cwd=ROOT, capture_output=True, text=True, env=env)
+            filed = body.read_text(encoding="utf-8") if body.exists() else ""
+            calls = log.read_text(encoding="utf-8") if log.exists() else ""
 
     # Then  exactly one issue, carrying BOTH markers in the registered shape
     check("owed-row: one issue filed", proc.returncode == 0 and calls.count("issue create") == 1,

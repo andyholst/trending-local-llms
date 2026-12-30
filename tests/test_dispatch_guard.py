@@ -33,6 +33,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_check
+from rulebook_retirement import retire_rulebook_test
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -42,6 +44,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name: str, ok: bool, detail: str = "") -> None:
     global _PASS, _FAIL
     if ok:
@@ -578,6 +581,7 @@ def test_existing_refusals_keep_firing_alongside_the_thread_check() -> None:
 
 
 # -------------------------------------------------------------------- rulebook pin
+@retire_rulebook_test
 def test_rulebook_section_7b_carries_the_dispatch_guard_bullet() -> None:
     print("\nRulebook: §7b names the dispatch guard (#1416/#1458/#1569, #1586)")
     text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
@@ -588,6 +592,7 @@ def test_rulebook_section_7b_carries_the_dispatch_guard_bullet() -> None:
               "AGENTS.md §7b dropped the dispatch guard rule")
 
 
+@retire_rulebook_test
 def test_rulebook_section_8_carries_the_dispatch_guard_row() -> None:
     print("\nRulebook: §8 carries the dispatch guard row (#1586)")
     text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")

@@ -29,7 +29,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-
+from rulebook_retirement import fixture_agents
 from wiring import wired  # noqa: E402  (issues #176/#192)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,7 +48,7 @@ _AGENTS_FIXTURE = """# Fixture rulebook
 ## 6b. The pipelines
 
 ## 8. Regression guards
-| tests/test_refresh_base.py | the refresh base assertion |
+| tests/test_refresh_base.py | the refresh base assertion; make owed-rows-check |
 
 ## 9. Style
 """
@@ -108,6 +108,9 @@ def _stub_ff_env(tmp_path: Path) -> tuple[dict, Path, Path]:
                FAKE_GH_VISIBLE=str(tmp_path / "visible"))
     (tmp_path / "labels").write_text("", encoding="utf-8")
     (tmp_path / "visible").write_text("[]", encoding="utf-8")
+    agents = tmp_path / "AGENTS.md"
+    agents.write_text(_AGENTS_FIXTURE, encoding="utf-8")
+    env["TLL_AGENTS_FILE"] = str(agents)
     return env, log, body
 
 
@@ -165,7 +168,7 @@ def test_a_derived_needle_already_in_the_section_is_refused():
 
     # The measured shape: §8 already names the module, the new symbol is nowhere.
     stale = _AGENTS_FIXTURE.replace(
-        "| tests/test_refresh_base.py | the refresh base assertion |",
+        "| tests/test_refresh_base.py | the refresh base assertion; make owed-rows-check |",
         "| tests/test_watch_monitor.py | the watch-monitor protocol |",
     )
     assert "tests/test_watch_monitor.py" in stale
@@ -292,7 +295,8 @@ def test_the_data_gap_filer_stamps_its_own_body():
         },
         "signature": ["probe-sig"],
     }
-    body, _title = g.issue_body(report, None)
+    with fixture_agents(_AGENTS_FIXTURE):
+        body, _title = g.issue_body(report, None)
     parsed = bot_markers.parse_owed_rows(body)
     assert parsed["rows"] == [{"section": "8", "needle": "owed-rows-check-probe-1367"}], parsed
     assert not parsed["malformed"], parsed
@@ -303,7 +307,8 @@ def test_the_data_gap_filer_stamps_its_own_body():
     stale = dict(report, contract_gaps={
         "model": "the contract prunes context_tokens; the fix owes the "
                  "AGENTS.md §8 guard row beside make owed-rows-check"})
-    body3, _ = g.issue_body(stale, None)
+    with fixture_agents(_AGENTS_FIXTURE):
+        body3, _ = g.issue_body(stale, None)
     assert "owed-row:" not in body3, body3[:600]
 
     plain = dict(report, contract_gaps={})
@@ -311,10 +316,10 @@ def test_the_data_gap_filer_stamps_its_own_body():
     assert "owed-row:" not in body2, body2[:600]
 
 
-def test_a_filed_derived_marker_reads_in_the_real_ledger():
-    """End-to-end (rule 6m): the marker a filer stamps is read by the REAL
-    owed_rows_check against the REAL AGENTS.md — it parses, the row reports
-    OUTSTANDING (the needle is not in §8 yet), and the run reports no problems."""
+def test_a_filed_derived_marker_reads_in_the_ledger():
+    """End-to-end (rule 6m): the marker a filer stamps is read by the ledger
+    against a fixture AGENTS.md — it parses, the row reports OUTSTANDING (the
+    needle is not in §8 yet), and the run reports no problems."""
     marker = bot_markers.owed_row_marker("8", "tests/test_foo_derive.py")
     fixtures = {
         "issues": [{"number": 765, "title": "owed-row markers are never stamped at creation",
@@ -354,9 +359,11 @@ def test_a_filed_derived_marker_reads_in_the_real_ledger():
         stub.chmod(0o755)
         env = dict(os.environ, PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
                    OWED_ROWS_FIXTURES=str(fixture_file))
+        agents_path = tdp / "AGENTS.md"
+        agents_path.write_text(_AGENTS_FIXTURE, encoding="utf-8")
         proc = subprocess.run(
             [sys.executable, str(LEDGER_SCRIPT), "--repo", REPO,
-             "--agents-file", str(ROOT / "AGENTS.md")],
+             "--agents-file", str(agents_path)],
             capture_output=True, text=True, env=env, cwd=tdp)
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "section=8 needle='tests/test_foo_derive.py' OUTSTANDING" in proc.stdout, proc.stdout
@@ -375,7 +382,7 @@ def main() -> int:
         test_file_findings_stamps_nothing_when_the_done_when_names_nothing,
         test_an_explicit_owed_row_section_that_is_not_a_heading_is_refused,
         test_the_data_gap_filer_stamps_its_own_body,
-        test_a_filed_derived_marker_reads_in_the_real_ledger,
+        test_a_filed_derived_marker_reads_in_the_ledger,
         test_wired_into_make_test,
     ]
     failed = 0

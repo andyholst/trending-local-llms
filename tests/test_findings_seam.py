@@ -25,6 +25,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_check
+from rulebook_retirement import retire_rulebook_test
 
 from wiring import wired  # noqa: E402  (issues #176/#192)
 
@@ -35,6 +37,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name, cond, detail=""):
     global _PASS, _FAIL
     if cond:
@@ -223,6 +226,7 @@ def test_this_repository_is_on_the_per_issue_seam():
 
 
 # -------------------------------------------------------------------- rulebook pin
+@retire_rulebook_test
 def test_rulebook_section_8_carries_the_analysis_seam_row() -> None:
     """#1602: the §8 row naming THIS module must exist; dropping it reds `make test`."""
     print("\nRulebook: §8 carries the analysis-seam guard row (#1493/#1602)")

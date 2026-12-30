@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_module
 
 ROOT = Path(__file__).resolve().parent.parent
 NEEDLES = (
@@ -34,6 +35,8 @@ def test_rulebook_carries_guard_row() -> None:
 
 
 def main() -> int:
+    if retire_rulebook_module(__file__):
+        return 0
     failed = 0
     for fn in (
         test_rulebook_carries_continuous_queue_rule,

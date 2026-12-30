@@ -54,13 +54,13 @@ MIRROR_RELS = ("SOUL.md", "skills/{lane}/SKILL.md")
 # The rulebook markers the fleet's behaviour hangs on. Every one must be present in
 # AGENTS.md AT THE BASE -- a rule dropped from the rulebook is a divergence too.
 RULEBOOK_MARKERS = (
-    "TLL fleet — lifecycle, delegation and divergence gate",
-    "Comment on the issue BEFORE you do the work.",
-    "working on #<id>",
-    "done #<id> · handover",
-    "· reviewing #<id>",
-    "fleet-host-sync-check",
-    "tests/test_fleet_lifecycle.py",
+    "## Purpose",
+    "## Delivery and verification",
+    "Run the full `make test` suite of trending-local-llms before creating a PR.",
+    "## Proposed owner-instructed merging",
+    "## Continuous improvement",
+    "## Review requirement",
+    "This draft is not applied to `AGENTS.md`.",
 )
 
 # Hermes stamps its own runtime metadata into every lane `config.yaml` on launch

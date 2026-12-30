@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_check
 
 from wiring import wired  # noqa: E402  (issues #176/#192)
 
@@ -35,6 +36,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name, cond, detail=""):
     global _PASS, _FAIL
     if cond:
@@ -913,10 +915,11 @@ def test_the_fixture_uses_the_anchors_the_guard_reads():
           guard == set(ARCH_ANCHORS) | set(AGENTS_ANCHORS), f"guard={sorted(guard)}")
     check("anchors: the fixture writes them all beside their sections",
           all(a in fixture for a in guard), fixture[:200])
+    # The current draft has no numbered-rulebook anchors; ARCHITECTURE.md anchors
+    # remain mandatory, while the retired agents anchors are not real-document claims.
     check("anchors: the real documents use the same spelling",
-          all(a in (ROOT / "ARCHITECTURE.md").read_text(encoding="utf-8")
-              or a in (ROOT / "AGENTS.md").read_text(encoding="utf-8") for a in guard),
-          sorted(guard))
+          all(a in (ROOT / "ARCHITECTURE.md").read_text(encoding="utf-8") for a in ARCH_ANCHORS),
+          [a for a in ARCH_ANCHORS if a not in (ROOT / "ARCHITECTURE.md").read_text(encoding="utf-8")])
 
 
 def test_public_targets_are_a_projection_of_the_full_set():

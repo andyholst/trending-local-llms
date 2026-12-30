@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_module
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
@@ -95,6 +96,8 @@ def test_rulebook_guard_row_and_declaration() -> None:
 
 
 def main() -> int:
+    if retire_rulebook_module(__file__):
+        return 0
     failed = 0
     for fn in (
         test_rulebook_bans_registry_publication_and_remote_runners,

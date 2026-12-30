@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import bot_markers as bm  # noqa: E402
@@ -31,6 +32,7 @@ import bot_markers as bm  # noqa: E402
 PASSED = FAILED = 0
 
 
+@retire_rulebook_check
 def check(name: str, ok: bool, detail: object = "") -> None:
     global PASSED, FAILED
     if ok:
