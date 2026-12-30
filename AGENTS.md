@@ -8,6 +8,7 @@ Maintain the trending-local-llms index using real X engagement and measured toke
 - Fetch the latest `origin/master` before relevant work.
 - Run the full `make test` suite of trending-local-llms before creating a PR.
 - Always create PRs for review.
+- When the owner instructs PR creation, always create the PR when the task is done, even if GitHub runners, workflow files or workflows are disabled; do not wait for or trigger CI.
 - Do not push directly to `master` or `main`.
 
 ## Proposed owner-instructed merging
