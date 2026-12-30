@@ -2645,7 +2645,18 @@
       "engine": "Strata",
       "tps": "141.3",
       "hardware": "NVIDIA RTX 5070 12GB",
-      "quant": "IQ3_XXS, expert caching, CPU/RAM offload, MTP; 141.3 aggregate decode across nine prompts (118.7 median generation for short chats)",
+      "quant": "IQ3_XXS; 141.3 tok/s aggregate decode across nine prompts (excluded from single-user decode ranking)",
+      "date": "2026-11-08",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2119271363995201817",
+      "context_tokens": "192K",
+      "system_ram_min": "64GB",
+      "engine_min_version": "Strata 0.2.10"
+    },
+    {
+      "engine": "Strata",
+      "tps": "118.7",
+      "hardware": "NVIDIA RTX 5070 12GB",
+      "quant": "IQ3_XXS; 118.7 tok/s decode (median generation for short chats; MTP)",
       "date": "2026-11-08",
       "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2119271363995201817",
       "context_tokens": "192K",
@@ -2732,10 +2743,10 @@
     },
     {
       "engine": "Strata",
-      "tps": "140",
+      "tps": "125",
       "date": "2026-10-28",
       "hardware": "single RTX 5090 32GB",
-      "quant": "IQ3_S",
+      "quant": "IQ3_S; 125 tok/s decode (reported)",
       "weight_gb": "IQ3_S",
       "source_post": "https://lightbrd.com/UnrealRafael/status/2115587389665992903"
     },
@@ -2767,8 +2778,26 @@
       "tps": "161",
       "date": "2026-10-27",
       "hardware": "RTX 5080 16GB + RTX 4060 Ti 16GB, 32GB system RAM (Strata DualGPU)",
-      "quant": "Strata DualGPU with a fine-tuned draft layer; code generation",
+      "quant": "IQ2_XS; 161 tok/s decode with a fine-tuned draft layer",
       "engine_min_version": "Strata DualGPU + fine-tuned draft layer",
+      "source_post": "https://lightbrd.com/dextune/status/2115088131636842866"
+    },
+    {
+      "engine": "Strata",
+      "tps": "143",
+      "date": "2026-10-27",
+      "hardware": "RTX 5080 16GB + RTX 4060 Ti 16GB, 32GB system RAM (Strata DualGPU)",
+      "quant": "IQ2_XS; 143 tok/s decode with pipelined expert decoding",
+      "engine_min_version": "Strata DualGPU",
+      "source_post": "https://lightbrd.com/dextune/status/2115088131636842866"
+    },
+    {
+      "engine": "Strata",
+      "tps": "29",
+      "date": "2026-10-27",
+      "hardware": "RTX 5080 16GB + RTX 4060 Ti 16GB, 32GB system RAM (Strata DualGPU)",
+      "quant": "IQ2_XS; 29 tok/s decode before pipelining",
+      "engine_min_version": "Strata DualGPU",
       "source_post": "https://lightbrd.com/dextune/status/2115088131636842866"
     },
     {
@@ -2905,7 +2934,16 @@
       "engine": "Strata",
       "tps": "167.3",
       "hardware": "single consumer GPU (not named in the excerpt)",
-      "quant": "GSQ-RCO weights, Strata; median decode near 262K context (EXL3/TabbyAPI on the same test: 81.2 tok/s)",
+      "quant": "GSQ-RCO weights; 167.3 tok/s median decode near 262K context (median; EXL3/TabbyAPI 81.2 tok/s)",
+      "date": "2026-10-21",
+      "source_post": "https://lightbrd.com/MarcelHolter/status/2112906753134461067",
+      "context_tokens": "262K"
+    },
+    {
+      "engine": "Strata",
+      "tps": "167.3",
+      "hardware": "RTX 5090 32GB (same card; ten requests per condition)",
+      "quant": "GSQ-RCO; 167.3 tok/s median decode near 262K context (ten requests per condition; EXL3/TabbyAPI 81.2 tok/s)",
       "date": "2026-10-21",
       "source_post": "https://lightbrd.com/MarcelHolter/status/2112906753134461067",
       "context_tokens": "262K"
@@ -2962,7 +3000,7 @@
       "engine": "Strata",
       "tps": "87",
       "hardware": "RTX 3090 24GB + 128GB dual-channel DDR4-2400 system RAM",
-      "quant": "IQ3_S quant split between GPU VRAM and system RAM at 261K context (~66 tok/s); IQ2_XS reaches ~87 tok/s, prompt processing ~1,900 tok/s",
+      "quant": "IQ2_XS; 87 tok/s decode (reported generation speed); IQ3_S ~70/66 tok/s; prompt processing excluded",
       "context_tokens": "261000",
       "system_ram_min": "128GB DDR4-2400",
       "date": "2026-10-17",
@@ -3004,6 +3042,28 @@
       "system_ram_min": "64GB (tested on 128GB dual-channel DDR4-2400)",
       "date": "2026-10-17",
       "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2111308200163885268"
+    },
+    {
+      "engine": "Strata",
+      "tps": "70",
+      "hardware": "RTX 3090 24GB + 128GB DDR4-2400 dual-channel (GPU keeps hot experts, rest in system RAM)",
+      "quant": "IQ3_S, ~66 tok/s still at 261K context",
+      "date": "2026-10-17",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2111251412973699533",
+      "system_ram_min": "128GB (64GB recommended)",
+      "context_tokens": "261K",
+      "weight_gb": "IQ3_S"
+    },
+    {
+      "engine": "Strata",
+      "tps": "66",
+      "hardware": "RTX 3090 24GB (used) + 128GB dual-channel DDR4-2400 system RAM",
+      "quant": "IQ3_S, GPU keeps hot experts and system RAM holds the rest; still ~66 tok/s at 261K context (~70 tok/s at short context); ~1,900 tok/s prompt processing (prefill, never decode); developer recommends 64GB system RAM",
+      "date": "2026-10-17",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2111251412973699533",
+      "context_tokens": "261K",
+      "system_ram_min": "128GB (64GB recommended)",
+      "storage_offload": "experts split between GPU VRAM and system RAM"
     },
     {
       "engine": "MLX",
@@ -3234,6 +3294,35 @@
     {
       "engine": "Strata",
       "tps": "60",
+      "date": "2026-10-05",
+      "hardware": "RX 9070 XT 16GB",
+      "quant": "2-3 bit compressed (Q2_0-class), ROCm/HIP; 60 tok/s decode writing answers (45-60 range)",
+      "source_post": "https://lightbrd.com/BrianRoemmele/status/2107164411362484382",
+      "weight_gb": "37.6GB Q2_0 / 39.2GB IQ2_XS",
+      "system_ram_min": "32GB",
+      "storage_offload": "~80GB SSD"
+    },
+    {
+      "engine": "Strata",
+      "tps": "124",
+      "hardware": "RTX 4090 24GB + 128GB system RAM (commenter report)",
+      "quant": "IQ2_XS, 128GB RAM; 124 tok/s decode (commenter report)",
+      "date": "2026-10-05",
+      "source_post": "https://lightbrd.com/BrianRoemmele/status/2107164411362484382",
+      "system_ram_min": "128GB RAM (reported)"
+    },
+    {
+      "engine": "Strata",
+      "tps": "124",
+      "hardware": "RTX 4090 24GB + 128GB system RAM (commenter report)",
+      "quant": "GSQ-RCO; 128GB RAM; 124 tok/s decode (commenter report)",
+      "date": "2026-10-05",
+      "source_post": "https://lightbrd.com/BrianRoemmele/status/2107164411362484382",
+      "system_ram_min": "128GB RAM (reported)"
+    },
+    {
+      "engine": "Strata",
+      "tps": "60",
       "hardware": "RX 9070 XT 16GB",
       "quant": "project-reported benchmark (Strata README); 52 tok/s on the higher-quality IQ3_S quantization; 2-3 bit compressed experts",
       "weight_gb": "39.2GB IQ2_XS",
@@ -3277,9 +3366,9 @@
     },
     {
       "engine": "Strata",
-      "tps": "110",
-      "hardware": "RTX 3090 / RTX 4090 / RTX 5090",
-      "quant": "70-100 t/s decode, ~1500 t/s prefill (coldniko's established figures)",
+      "tps": "100",
+      "hardware": "RTX 3090 24GB / RTX 4090 24GB / RTX 5090 32GB (established decode range)",
+      "quant": "quant not stated; 70-100 t/s decode; ~1500 t/s prefill excluded (coldniko established figures)",
       "date": "2026-10-03",
       "source_post": "https://lightbrd.com/Krypto_Whitehat/status/2106466987551736101"
     },
@@ -5872,6 +5961,45 @@
       "date": "2026-10-12",
       "source_post": "https://lightbrd.com/cguldogan/status/2109444643498983745",
       "weight_gb": "5.7GB (8-bit MLX)"
+    }
+  ],
+  "qwen4-35b-a3b": [
+    {
+      "engine": "PolyStrata",
+      "tps": "399.1",
+      "hardware": "RTX 4090 D 24GB, Linux CUDA 13",
+      "quant": "UD-IQ2_XS; DFlash2 Q8_0; 399.1 tok/s decode (math, greedy)",
+      "date": "2026-12-30",
+      "source_post": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+      "engine_min_version": "strata-poly; DFlash2 Q8_0"
+    },
+    {
+      "engine": "PolyStrata",
+      "tps": "157.6",
+      "hardware": "Apple M5 Ultra 256GB unified memory, macOS Metal",
+      "quant": "UD-IQ2_XS; embedded MTP; 157.6 tok/s decode (64-token prompt)",
+      "date": "2026-12-30",
+      "source_post": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+      "engine_min_version": "strata-poly; embedded MTP"
+    },
+    {
+      "engine": "PolyStrata",
+      "tps": "68.2",
+      "hardware": "RTX 5060 Laptop 8GB / 32GB RAM, Windows CUDA",
+      "quant": "UD-Q4_K_XL; 68.2 tok/s decode (short chat; tuned)",
+      "date": "2026-12-30",
+      "source_post": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+      "engine_min_version": "strata-poly; tuned short-chat decode",
+      "system_ram_min": "32GB"
+    },
+    {
+      "engine": "PolyStrata",
+      "tps": "85.6",
+      "hardware": "Windows 11 AMD Radeon RX 9070 XT 16GB, ROCm HIP",
+      "quant": "UD-IQ4_XS; 85.6 tok/s decode (short chat; embedded MTP)",
+      "date": "2026-12-04",
+      "source_post": "https://github.com/simplexai-labs/PolyStrata/blob/main/bench-results/2026-12-04-community-rx-9070-xt-qwen4-35b-a3b-ud-iq4-xs/README.md",
+      "engine_min_version": "strata-poly; embedded MTP"
     }
   ]
 }

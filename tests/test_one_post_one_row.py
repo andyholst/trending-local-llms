@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""One real post is ONE measurement per (engine, date) — issues #389/#387.
+"""Collapse duplicate captures of one test, preserving distinct configurations.
 
-`merge_engines` grouped by engine + GPU-size identity + a concordant t/s, so the same post
-captured twice — different hardware wording, a different t/s, a re-scan — became several
-store rows carrying CONTRADICTORY dimension values into the card-fit and traceability views.
+The same post captured repeatedly with the same engine, date and quant/configuration
+collapses to one row.  A post that states different quant or decoding configurations
+keeps separate measurements instead of losing the lower figures.
+
 Measured on the store: `qwen3.6-35b-a3b` had four Ollama rows dated 2026-10-16 from one post
 (two `context_tokens` 66000, two 67000); `qwen3.8-27b` two llama.cpp rows from one post
 (8192 and 65536).
@@ -83,6 +84,21 @@ def test_different_engines_on_one_post_stay_distinct():
           [r["engine"] for r in out])
 
 
+def test_different_configurations_on_one_post_stay_distinct():
+    rows = [meas("161", "RTX 5080 16GB + RTX 4060 Ti 16GB", quant="IQ2_XS; draft decode"),
+            meas("143", "RTX 5060 Laptop 8GB / 32GB RAM", quant="IQ2_XS; pipelined")]
+    out = UT._collapse_one_post(rows)
+    check("collapse: different configurations on one post stay distinct", len(out) == 2,
+          [r["tps"] for r in out])
+
+
+def test_different_quant_on_one_post_stay_distinct():
+    out = UT._collapse_one_post([meas("161", "RTX 5090", quant="IQ2_XS"),
+                                 meas("143", "RTX 5080 16GB", quant="IQ3_S")])
+    check("collapse: different quants on one post stay distinct", len(out) == 2,
+          [r["quant"] for r in out])
+
+
 def test_a_placeholder_post_is_never_a_key():
     # Two rows that both carry a bare mirror link are NOT evidence of one measurement: keying
     # on "" would collapse every uncited row in the store into one.
@@ -127,8 +143,9 @@ def test_the_store_duplicates_this_targets_would_collapse():
         for e in before:
             post = UT._real_post(e)
             if post:
-                keys.setdefault((e.get("engine"), str(e.get("date")), post), 0)
-                keys[(e.get("engine"), str(e.get("date")), post)] += 1
+                key = (e.get("engine"), str(e.get("date")), post, UT._quant_identity(e), UT._gpu_size(e.get("hardware", "")))
+                keys.setdefault(key, 0)
+                keys[key] += 1
         dupes = {k: n for k, n in keys.items() if n > 1}
         check(f"store: {mid} has no contradictory duplicate left after a collapse",
               len(after) == len(before) - sum(n - 1 for n in dupes.values()),
@@ -144,6 +161,8 @@ def main() -> int:
     test_the_measured_case_collapses_to_one_row()
     test_different_posts_stay_distinct()
     test_different_engines_on_one_post_stay_distinct()
+    test_different_configurations_on_one_post_stay_distinct()
+    test_different_quant_on_one_post_stay_distinct()
     test_a_placeholder_post_is_never_a_key()
     test_a_stated_value_is_never_overwritten()
     test_ingest_path_passes_through_the_collapse()

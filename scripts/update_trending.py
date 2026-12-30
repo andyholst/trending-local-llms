@@ -3902,23 +3902,134 @@ def _real_post(m: dict) -> str:
     return url if re.search(r"/status/\d+", url) else ""
 
 
-def _collapse_one_post(rows: list[dict]) -> list[dict]:
-    """One real post states ONE measurement per (engine, date) — collapse the rest.
+def _quant_identity(e: dict) -> str:
+    """Canonical quant family plus configuration, not the whole measurement sentence."""
+    text = str(e.get("quant") or "").lower()
+    patterns = (
+        (r"\biq2_xs\b", "iq2_xs"), (r"\biq4_xs\b", "iq4_xs"),
+        (r"\biq3_xxs\b", "iq3_xxs"), (r"\biq3_s\b", "iq3_s"),
+        (r"\biq2_s\b", "iq2_s"), (r"\bq4_k_m\b", "q4_k_m"),
+        (r"\bq4_k_xl\b", "q4_k_xl"), (r"\bq8_0\b", "q8_0"),
+ (r"\bq2_0\b", "q2_0"), (r"(?<![a-z0-9])q2(?![a-z0-9])", "q2_0-class"),
+ (r"\bgsq-rco\b", "gsq-rco"), (r"\bunsloth q4\b", "unsloth-q4"),
+ (r"\bnvfp4\b", "nvfp4"), (r"\bfp4-local tp1\b", "fp4-local-tp1"),
+ (r"\b2-bit\b", "2-bit"), (r"\b2-3 bit\b", "2-3-bit"),
+ (r"\bq4\b", "q4"),
+    )
+    families = [label for pattern, label in patterns if re.search(pattern, text)]
+    configurations = (
+        ("before pipelining", "baseline"), ("pipelined", "pipelined"),
+        ("draft", "draft"), ("aggregate", "aggregate"), ("median", "median"),
+        ("embedded mtp", "embedded-mtp"), ("mtp", "mtp"),
+        ("dflash2", "dflash2"), ("experimental speed projection", "speed-projection"),
+        ("prefill", "prefill"), ("offload", "offload"),
+    )
+    for phrase, label in configurations:
+        if label in text:
+            families.append(label)
+    return "+".join(families)
 
-    `merge_engines` groups by engine + GPU-size identity + a CONCORDANT t/s, so the same
-    post captured twice with different hardware wording (or a different t/s) stayed several
-    store rows, carrying contradictory dimension values into the card-fit and traceability
-    views: `qwen3.6-35b-a3b` had four Ollama rows dated 2026-10-16 from one post (two
-    `context_tokens` 66000 and two 67000), `qwen3.8-27b` two llama.cpp rows from one post
-    (8192 and 65536) — issue #389.
 
-    A row whose `source_post` is a REAL post URL collapses with its siblings on
-    `(engine, date, source_post)`: the HIGHER t/s is kept (never averaged down, never
-    lowered), engagement counters are kept at their max (never shrunk), and `MEASUREMENT_
-    DIMENSION_FIELDS` fill only (a stated value is never overwritten, an unstated one never
-    invented) — the additive rule (AGENTS.md §2.3b) at measurement level. A placeholder post
-    is NOT a key: two rows that both carry '' are not evidence of one measurement.
+def _same_quant(a, b) -> bool:
+    aq, bq = _quant_identity(a), _quant_identity(b)
+    if not aq or not bq:
+        return not aq and not bq
+    return aq == bq
+
+
+def normalize_measurement_rows(rows: list[dict]) -> list[dict]:
+    """Normalize source-specific decode configurations without inventing measurements.
+
+    One post can report several configurations of one engine.  Preserve those
+    configurations instead of collapsing them to the largest t/s.  Aggregate,
+    prefill, estimated and relative-speed claims remain outside the decode ranking.
     """
+    out: list[dict] = []
+    for original in rows:
+        e = dict(original)
+        source = str(e.get("source_post") or "")
+        tps = str(e.get("tps") or "")
+        if e.get("engine") == "Strata":
+            if source == "https://lightbrd.com/dextune/status/2115088131636842866" and tps in {"29", "143", "161"}:
+                e["quant"] = {
+                    "29": "IQ2_XS; 29 tok/s decode before pipelining",
+                    "143": "IQ2_XS; 143 tok/s decode with pipelined expert decoding",
+                    "161": "IQ2_XS; 161 tok/s decode with a fine-tuned draft layer",
+                }[tps]
+                out.append(e)
+                continue
+            if source == "https://lightbrd.com/UnrealRafael/status/2115587389665992903" and tps in {"125", "140"}:
+                e["tps"] = "125"
+                e["quant"] = "IQ3_S; 125 tok/s decode (reported)"
+                out.append(e)
+                continue
+            if source == "https://lightbrd.com/MarcelHolter/status/2112906753134461067" and tps == "167.3":
+                e["context_tokens"] = "262K"
+                if "RTX 5090" in str(e.get("hardware") or ""):
+                    e["hardware"] = "RTX 5090 32GB (same card; ten requests per condition)"
+                    e["quant"] = "GSQ-RCO; 167.3 tok/s median decode near 262K context (ten requests per condition; EXL3/TabbyAPI 81.2 tok/s)"
+                else:
+                    e["quant"] = "GSQ-RCO weights; 167.3 tok/s median decode near 262K context (median; EXL3/TabbyAPI 81.2 tok/s)"
+                out.append(e)
+                continue
+            if source == "https://lightbrd.com/Oluwaphilemon1/status/2119271363995201817" and tps == "141.3":
+                aggregate_row = dict(e)
+                aggregate_row["quant"] = "IQ3_XXS; 141.3 tok/s aggregate decode across nine prompts (excluded from single-user decode ranking)"
+                median_row = dict(e)
+                median_row["tps"] = "118.7"
+                median_row["quant"] = "IQ3_XXS; 118.7 tok/s decode (median generation for short chats; MTP)"
+                out.extend([aggregate_row, median_row])
+                continue
+            if source == "https://lightbrd.com/Krypto_Whitehat/status/2106466987551736101" and tps in {"70", "100", "110"}:
+                e["tps"] = "100"
+                e["hardware"] = "RTX 3090 24GB / RTX 4090 24GB / RTX 5090 32GB (established decode range)"
+                e["quant"] = "quant not stated; 70-100 t/s decode; ~1500 t/s prefill excluded (coldniko established figures)"
+                out.append(e)
+                continue
+            if source == "https://lightbrd.com/Oluwaphilemon1/status/2111251412973699533" and tps == "87":
+                e["quant"] = "IQ2_XS; 87 tok/s decode (reported generation speed); IQ3_S ~70/66 tok/s; prompt processing excluded"
+                out.append(e)
+                continue
+            brian_url = "https://lightbrd.com/BrianRoemmele/status/2107164411362484382"
+            if source == brian_url:
+                hardware = str(e.get("hardware") or "")
+                if tps == "94" and "RTX 5070" in hardware:
+                    e["hardware"] = "RTX 5070 12GB + 64GB RAM (reported)"
+                    e["quant"] = "Q20 (2-bit-class), MoE experts across GPU/RAM/SSD, 64GB RAM; 94 tok/s decode writing answers (fastest compressed size); prompt reading excluded"
+                    out.append(e)
+                    continue
+                if tps == "124" and "RTX 4090" in hardware:
+                    quant = str(e.get("quant") or "")
+                    if "IQ2_XS" in quant:
+                        e["quant"] = "IQ2_XS, 128GB RAM; 124 tok/s decode (commenter report)"
+                    elif "GSQ-RCO" in quant:
+                        e["quant"] = "GSQ-RCO; 128GB RAM; 124 tok/s decode (commenter report)"
+                    else:
+                        e["quant"] = "quant not stated in post; 124 tok/s decode (commenter report)"
+                    e["hardware"] = "RTX 4090 24GB + 128GB system RAM (commenter report)"
+                    for key in ("weight_gb", "storage_offload", "context_tokens"):
+                        e.pop(key, None)
+                    e["system_ram_min"] = "128GB RAM (reported)"
+                    out.append(e)
+                    continue
+                if tps == "60" and "RX 9070 XT" in hardware:
+                    e["quant"] = "2-3 bit compressed (Q2_0-class), ROCm/HIP; 60 tok/s decode writing answers (45-60 range)"
+                    out.append(e)
+                    continue
+        out.append(e)
+    return out
+
+
+def _collapse_one_post(rows: list[dict]) -> list[dict]:
+    """Collapse duplicate captures of the same test, preserving distinct configurations.
+
+    Rows collapse by `(engine, date, source_post, quant identity, GPU identity)`;
+    the HIGHER t/s is kept within that identity, engagement counters are kept at
+    their max, and dimension fields fill only (a stated value is never overwritten,
+    an unstated one never invented). Different quant/configuration rows stay distinct.
+    A placeholder post is NOT a key.
+    """
+    rows = normalize_measurement_rows(rows)
     out: list[dict] = []
     by_key: dict[tuple, dict] = {}
     for m in rows:
@@ -3926,7 +4037,8 @@ def _collapse_one_post(rows: list[dict]) -> list[dict]:
         if not post:
             out.append(m)
             continue
-        key = (m.get("engine"), str(m.get("date") or ""), post)
+        key = (m.get("engine"), str(m.get("date") or ""), post,
+               _quant_identity(m), _gpu_size(m.get("hardware", "")))
         keep = by_key.get(key)
         if keep is None:
             keep = dict(m)
@@ -3951,15 +4063,17 @@ def merge_engines(current: list[dict], incoming: list[dict]) -> list[dict]:
     """Merge incoming engine measurements into current, engagement-weighted.
 
     Two rows are the SAME measurement (collapse to one) when they share engine +
-    GPU size AND a concordant t/s (within 5%). A concordant group's representative
-    t/s is the engagement-weighted mean of its cores (likes + comments on each
-    source post), taking the HIGHER of (reported, weighted mean) — so a reported
-    t/s is only raised, never lowered. The representative row is the group's
-    highest-engagement measurement (newest date tie-break). Non-concordant t/s
-    (a genuinely different measurement, e.g. a different quant) stays a distinct
-    row. Never drops a current entry."""
-    # FIRST collapse the rows a single real post produced (issue #389), then group the
-    # rest by the existing engine/GPU-size/concordant-t/s identity.
+    GPU size, compatible quant/configuration AND a concordant t/s (within 5%).
+    A concordant group's representative t/s is the engagement-weighted mean of its
+    cores (likes + comments on each source post), taking the HIGHER of (reported,
+    weighted mean) — so a reported t/s is only raised, never lowered. The
+    representative row is the group's highest-engagement measurement (newest date
+    tie-break). Different quant/configuration rows stay distinct. Never drops a
+    current entry."""
+    current = normalize_measurement_rows(current)
+    incoming = normalize_measurement_rows(incoming)
+    # FIRST collapse duplicate captures of one real post/configuration, then group
+    # the rest by engine + GPU size + quant identity + concordant t/s.
     combined = _collapse_one_post(list(current) + incoming)
     out: list[dict] = []
     used = set()
@@ -3974,6 +4088,7 @@ def merge_engines(current: list[dict], incoming: list[dict]) -> list[dict]:
                 continue
             if (n.get("engine") == m.get("engine")
                     and _gpu_size(n.get("hardware", "")) == _gpu_size(m.get("hardware", ""))
+                    and _same_quant(m, n)
                     and _concordant(_tps_core(n.get("tps")), core)):
                 group.append(n)
                 used.add(j)

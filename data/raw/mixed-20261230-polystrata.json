@@ -1,0 +1,78 @@
+{
+  "backend": "general",
+  "generated_utc": "2026-12-30T00:00:00Z",
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "full_name": "Qwen4-35B-A3B (Qwen/Qwen4-35B-A3B)",
+      "type": "LLM (MoE)",
+      "license": "Apache 2.0",
+      "params": "35B (3B active MoE)",
+      "hf": "Qwen/Qwen4-35B-A3B",
+      "last_seen": "2026-12-30",
+      "vram_tier": "8GB",
+      "vram_min": "8GB",
+      "system_ram_min": "32GB",
+      "backends": ["CUDA", "ROCm", "Metal"],
+      "supported_engines": ["PolyStrata"],
+      "why": "35B MoE with 3B active parameters; PolyStrata reports greedy decode measurements on consumer CUDA, AMD ROCm and Apple Metal hardware with explicit quantization and workload context.",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "reshares": 0,
+        "views": 0,
+        "last_7d_likes": 0,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
+        "speed_bonus": 0,
+        "trend_score": 0,
+        "seen_posts": []
+      },
+      "engines": [
+        {
+          "engine": "PolyStrata",
+          "engine_repo": "https://github.com/simplexai-labs/PolyStrata",
+          "tps": "399.1",
+          "hardware": "RTX 4090 D 24GB, Linux CUDA 13",
+          "quant": "UD-IQ2_XS; DFlash2 Q8_0; 399.1 tok/s decode (math, greedy)",
+          "date": "2026-12-30",
+          "source_post": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+          "engine_min_version": "strata-poly; DFlash2 Q8_0"
+        },
+        {
+          "engine": "PolyStrata",
+          "engine_repo": "https://github.com/simplexai-labs/PolyStrata",
+          "tps": "85.6",
+          "hardware": "Windows 11 AMD Radeon RX 9070 XT 16GB, ROCm HIP",
+          "quant": "UD-IQ4_XS; 85.6 tok/s decode (short chat; embedded MTP)",
+          "date": "2026-12-04",
+          "source_post": "https://github.com/simplexai-labs/PolyStrata/blob/main/bench-results/2026-12-04-community-rx-9070-xt-qwen4-35b-a3b-ud-iq4-xs/README.md",
+          "engine_min_version": "strata-poly; embedded MTP"
+        },
+        {
+          "engine": "PolyStrata",
+          "engine_repo": "https://github.com/simplexai-labs/PolyStrata",
+          "tps": "157.6",
+          "hardware": "Apple M5 Ultra 256GB unified memory, macOS Metal",
+          "quant": "UD-IQ2_XS; embedded MTP; 157.6 tok/s decode (64-token prompt)",
+          "date": "2026-12-30",
+          "source_post": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+          "engine_min_version": "strata-poly; embedded MTP"
+        },
+        {
+          "engine": "PolyStrata",
+          "engine_repo": "https://github.com/simplexai-labs/PolyStrata",
+          "tps": "68.2",
+          "hardware": "RTX 5060 Laptop 8GB / 32GB RAM, Windows CUDA",
+          "quant": "UD-Q4_K_XL; 68.2 tok/s decode (short chat; tuned)",
+          "date": "2026-12-30",
+          "source_post": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+          "engine_min_version": "strata-poly; tuned short-chat decode",
+          "system_ram_min": "32GB"
+        }
+      ]
+    }
+  ]
+}
