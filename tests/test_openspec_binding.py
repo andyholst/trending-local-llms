@@ -22,12 +22,14 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check
 SCRIPT = ROOT / "scripts" / "openspec_binding_check.py"
 
 _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name, cond, detail: object = ""):
     global _PASS, _FAIL
     if cond:

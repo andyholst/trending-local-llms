@@ -79,6 +79,25 @@ NEXT_SECTION = "<!-- arch:pipelines -->"
 AGENTS_DOC = "AGENTS.md"
 RULEBOOK_SECTION = "<!-- agents:rulebook -->"
 RULEBOOK_NEXT_SECTION = "<!-- agents:style -->"
+
+# The current AGENTS.md draft replaced the numbered rulebook.  Architecture anchors
+# for the deleted numbered rulebook are retired explicitly; the draft's own required
+# markers and every ARCHITECTURE.md anchor remain checked (issue #1975).
+CURRENT_DRAFT_MARKERS = (
+    "## Purpose",
+    "## Delivery and verification",
+    "Run the full `make test` suite of trending-local-llms before creating a PR.",
+    "## Proposed owner-instructed merging",
+    "## Continuous improvement",
+    "## Review requirement",
+    "This draft is not applied to `AGENTS.md`.",
+)
+
+
+def _unapplied_current_draft(text: str) -> bool:
+    return ("This draft is not applied to `AGENTS.md`." in text
+            and not re.search(r"^## 2\.", text, re.MULTILINE)
+            and not re.search(r"^## 8\.", text, re.MULTILINE))
 #: The human-readable SCRIPT inventory. §10's generated block names every script
 #: too, so "the name appears somewhere" (the old rule) was satisfied by the block
 #: while §6 — the table a reader actually uses to learn what a script does — lost
@@ -618,10 +637,19 @@ def findings(root: Path) -> list[str]:
     # The boundary anchors are the FIRST claim: a document that lost one is
     # broken structurally, and reading a section the anchor no longer bounds
     # would report the wrong thing (the "#479 every script has no row" cascade).
-    out = anchor_findings({DOC_NAME: text, AGENTS_DOC: agents_text})
+    out = anchor_findings({DOC_NAME: text})
+    if _unapplied_current_draft(agents_text):
+        missing = [marker for marker in CURRENT_DRAFT_MARKERS if marker not in agents_text]
+        out += [f"{AGENTS_DOC} is missing current-draft marker {marker!r}" for marker in missing]
+        print("[retired] ARCHITECTURE.md | numbered-rulebook anchors: the current "
+              "AGENTS.md draft is present (#1975); ARCHITECTURE.md anchors and draft "
+              "markers remain checked")
+        rulebook_readable = False
+    else:
+        out += anchor_findings({AGENTS_DOC: agents_text})
+        rulebook_readable = RULEBOOK_SECTION in agents_text and RULEBOOK_NEXT_SECTION in agents_text
     targets_readable = TARGET_SECTION in text and NEXT_SECTION in text
     scripts_readable = SCRIPT_SECTION in text and SCRIPT_NEXT_SECTION in text
-    rulebook_readable = RULEBOOK_SECTION in agents_text and RULEBOOK_NEXT_SECTION in agents_text
 
     make_targets = set(public_targets(root))
     doc_targets = set(described_targets(doc)) if targets_readable else set()

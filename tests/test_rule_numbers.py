@@ -32,6 +32,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_module
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
@@ -128,6 +129,8 @@ def test_every_citation_resolves_to_a_rule():
 
 
 def main() -> int:
+    if retire_rulebook_module(__file__):
+        return 0
     """Run every test in this file — a test defined but never called passes CI silently."""
     failures = 0
     for test in (test_every_rule_number_is_unique, test_every_citation_resolves_to_a_rule):

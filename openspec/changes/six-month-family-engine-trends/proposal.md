@@ -1,3 +1,5 @@
+Issue: #1973
+
 ## Why
 The README ranks models by seven-day buzz plus speed and shows per-backend best t/s, but it does not identify the highest measured t/s by model-type family or inference engine over a longer window.
 

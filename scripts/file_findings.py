@@ -48,6 +48,7 @@ import argparse
 import json
 import re
 import subprocess
+import os
 import sys
 import time
 from pathlib import Path
@@ -98,11 +99,13 @@ def slug(text: str) -> str:
 
 
 def _agents_text() -> str:
-    """The rulebook the derivation checks sections against (issue #765). An
-    unreadable AGENTS.md derives NOTHING — a filed issue then reads NO MARKER,
-    never a claim derived from an empty rulebook."""
+    """The rulebook the derivation checks sections against (issue #765).  Tests
+    may select a fixture with `TLL_AGENTS_FILE`; an unreadable file derives
+    NOTHING — a filed issue then reads NO MARKER, never a claim derived from an
+    empty rulebook."""
     try:
-        return (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        agents_path = Path(os.environ.get("TLL_AGENTS_FILE", str(ROOT / "AGENTS.md")))
+        return agents_path.read_text(encoding="utf-8")
     except OSError:
         return ""
 

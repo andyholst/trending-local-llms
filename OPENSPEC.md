@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **8** · archived: **671**
+Active changes: **9** · archived: **671**
 
 ## Active changes
 
@@ -20,8 +20,9 @@ Active changes: **8** · archived: **671**
 | `local-report` | active | #1962 | — | [local-report](openspec/changes/local-report/specs/local-report/spec.md) | 7/7 | [proposal.md](openspec/changes/local-report/proposal.md) |
 | `local-run` | active | #1961 | — | [local-run](openspec/changes/local-run/specs/local-run/spec.md) | 4/4 | [proposal.md](openspec/changes/local-run/proposal.md) |
 | `local-stages` | active | #1960 | — | [local-stages](openspec/changes/local-stages/specs/local-stages/spec.md) | 5/5 | [proposal.md](openspec/changes/local-stages/proposal.md) |
+| `rulebook-guard-alignment-1975` | active | #1975 | — | [rulebook-guard-alignment](openspec/changes/rulebook-guard-alignment-1975/specs/rulebook-guard-alignment/spec.md) | 4/4 | [proposal.md](openspec/changes/rulebook-guard-alignment-1975/proposal.md) |
 | `schema-contracts-1968` | active | #1968 | — | [contract-constraints](openspec/changes/schema-contracts-1968/specs/contract-constraints/spec.md) | 6/6 | [proposal.md](openspec/changes/schema-contracts-1968/proposal.md) |
-| `six-month-family-engine-trends` | active | — | — | [trend-leaders](openspec/changes/six-month-family-engine-trends/specs/trend-leaders/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/six-month-family-engine-trends/proposal.md) |
+| `six-month-family-engine-trends` | active | #1973 | — | [trend-leaders](openspec/changes/six-month-family-engine-trends/specs/trend-leaders/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/six-month-family-engine-trends/proposal.md) |
 | `trending-list-accuracy` | active | #1978 | — | [decode-trends](openspec/changes/trending-list-accuracy/specs/decode-trends/spec.md) | 6/6 | [proposal.md](openspec/changes/trending-list-accuracy/proposal.md) |
 
 ## Archived changes

@@ -99,6 +99,7 @@ ran=0
 failed=()
 gaps=()
 undeclared=()
+retired=()
 
 # (issue #1147) a guard that could not execute declares WHAT did not run, and a PASSING module's
 # output used to be deleted unread (`rm -f "$out"` right after the trace) — so the scan runs while
@@ -108,6 +109,7 @@ scan_output() {
 	while IFS= read -r line; do
 		case "$line" in
 			"$gap_prefix "*) gaps+=("$name|$line") ;;
+			"[retired] "*) retired+=("$name|$line") ;;
 			*"$bypass_phrase"*) undeclared+=("$name|$line") ;;
 		esac
 	done < "$file"
@@ -136,6 +138,14 @@ for t in "${modules[@]}"; do
 	# show each one's output above, and report the FULL red list once at the end.
 	failed+=("$name")
 done
+# Retirement is a declared coverage decision, never a silent skip.  Preserve it
+# even when another module is red and the runner exits before the green verdict.
+if [ "${#retired[@]}" -gt 0 ]; then
+	echo "[harness] retired ${#retired[@]} numbered-rulebook assertion(s) (#1975)"
+	for l in "${retired[@]}"; do
+		echo "  ${l#*|}"
+	done
+fi
 if [ "${#failed[@]}" -gt 0 ]; then
 	echo "[test] ${ran} module(s) passed, ${#failed[@]} FAILED: ${failed[*]}"
 	exit 1

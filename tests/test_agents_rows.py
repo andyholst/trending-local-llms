@@ -19,6 +19,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_module
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
@@ -609,6 +610,8 @@ def test_the_gh_identity_owed_rows_are_written():
 
 
 def main() -> int:
+    if retire_rulebook_module(__file__):
+        return 0
     print("the owed §8 rows (issues #310/#391/#400/#369)")
     test_the_owed_rows_are_present()
     test_the_rows_for_the_two_label_queue_and_the_sweep_alarm_are_written()

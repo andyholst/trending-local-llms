@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_module
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
@@ -44,6 +45,8 @@ def test_rulebook_section_8_carries_the_guard_row() -> None:
 
 
 def main() -> int:
+    if retire_rulebook_module(__file__):
+        return 0
     failed = 0
     for fn in (
         test_rulebook_section_7b_carries_the_push_and_verify_bullet,

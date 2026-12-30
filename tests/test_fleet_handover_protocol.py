@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_test
 LANES = (
     "tll-planner",
     "tll-architect",
@@ -69,6 +70,7 @@ def test_the_planner_board_note_names_prs_awaiting_review() -> int:
     return failed
 
 
+@retire_rulebook_test
 def test_next_issue_duty_is_documented() -> int:
     """Issue #1260: a delivery must be followed by a claim or a filed issue."""
     failed = 0
@@ -90,6 +92,7 @@ def test_next_issue_duty_is_documented() -> int:
     return failed
 
 
+@retire_rulebook_test
 def test_rulebook_carries_ghost_run_handoff() -> int:
     """The #1251 rulebook bullet survives: recognise, report, own-branch, verify."""
     text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
@@ -107,6 +110,7 @@ def test_rulebook_carries_ghost_run_handoff() -> int:
     return failed
 
 
+@retire_rulebook_test
 def test_rulebook_carries_ghost_guard_row() -> int:
     """§8 names the module that locks the ghost-run behavior."""
     text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
@@ -137,6 +141,7 @@ def test_pr_rebase_soul_names_the_generated_artifact_pair() -> int:
     return failed
 
 
+@retire_rulebook_test
 def test_section_8_row_names_the_1361_generated_artifact_guard() -> int:
     """Issue #1363: §8's fleet-handover row must name the #1361 generated-artifact guard."""
     text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")

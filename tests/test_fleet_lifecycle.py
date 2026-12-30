@@ -18,6 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check
 SEAM = ROOT / "scripts" / "fleet_host_sync_check.py"
 LANES = (
     "tll-planner",
@@ -240,6 +241,7 @@ def base_blob(rel: str) -> str | None:
     return proc.stdout
 
 
+@retire_rulebook_check
 def check(cond: bool, msg: str) -> int:
     if cond:
         print(f"ok   {msg}")

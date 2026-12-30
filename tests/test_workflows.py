@@ -29,6 +29,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check, retire_rulebook_test
 WF = ROOT / ".github" / "workflows"
 
 try:
@@ -53,6 +54,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name, cond, detail: object = ""):
     global _PASS, _FAIL
     if cond:
@@ -1173,6 +1175,7 @@ def test_renovate_app_config_carries_the_weekly_cadence_without_a_workflow_cron(
               not (renovate_wf and crons), crons if renovate_wf else "")
 
 
+@retire_rulebook_test
 def test_agents_md_forbids_an_agent_dispatching_a_pipeline():
     """Rule 6t(e) pinned at the WORDING (issue #1055, owner directive 2026-11-15): a
     Hermes/agent session never starts a CI pipeline — no `gh workflow run`, no re-run,
@@ -1301,6 +1304,7 @@ def test_a_guarded_pipeline_gates_the_jobs_that_read_secrets():
                   not (jobs["guard"].get("needs") or []), jobs["guard"].get("needs"))
             needs = {n for n, j in jobs.items() if "guard" in (j.get("needs") or [])}
             check(f"{wf_name}: at least one job needs the guard", needs, list(jobs))
+@retire_rulebook_test
 def test_bot_verification_protocol_is_documented_and_guarded():
     """The one-bot-at-a-time verification protocol is a RULE, not prose
     (AGENTS.md is the rulebook, rule 2/§8): the document carries it, and the
@@ -2154,6 +2158,7 @@ def test_implement_prompt_requires_openspec_and_findings():
           prompt[-200:])
 
 
+@retire_rulebook_test
 def test_the_implement_leg_never_leaves_an_owed_rulebook_row_bare():
     """Issue #659: a headless leg that owes an AGENTS.md row ends blocked-and-declared,
     never with a bare `- [ ]`.

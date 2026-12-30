@@ -21,6 +21,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check
 sys.path.insert(0, str(ROOT / "scripts"))
 import check_secret_output as cso  # noqa: E402
 
@@ -30,6 +31,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name, cond, detail=""):
     global _PASS, _FAIL
     if cond:

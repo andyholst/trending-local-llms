@@ -49,6 +49,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from rulebook_retirement import retire_rulebook_check
 RUNNER = ROOT / "scripts" / "run_tests.sh"
 WRAPPER = ROOT / "scripts" / "docker_test_run.sh"
 SEAM = ROOT / "scripts" / "coverage_gap.py"
@@ -60,6 +61,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name: str, cond: bool, detail: str = "") -> None:
     global _PASS, _FAIL
     if cond:

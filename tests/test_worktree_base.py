@@ -33,6 +33,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_check
 
 from wiring import wired  # noqa: E402  (issues #176/#192)
 
@@ -48,6 +49,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name: str, cond: bool, detail: object = "") -> None:
     global _PASS, _FAIL
     if cond:

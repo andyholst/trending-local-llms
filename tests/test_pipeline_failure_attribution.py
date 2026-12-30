@@ -28,6 +28,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_check
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -93,6 +94,7 @@ _checks_passed = 0
 _checks_failed = 0
 
 
+@retire_rulebook_check
 def check(name: str, ok: bool, detail: str = "") -> None:
     global _checks_passed, _checks_failed
     if ok:

@@ -35,6 +35,8 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_check
+from rulebook_retirement import retire_rulebook_test
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
@@ -61,6 +63,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name, cond, detail: object = "") -> None:
     global _PASS, _FAIL
     if cond:
@@ -106,6 +109,7 @@ def note_carries_clause_after_predecessors(note: str, clause: str,
     return True
 
 
+@retire_rulebook_test
 def test_section_7b_names_the_two_store_artifacts() -> None:
     """Acceptance 1: §7b's first paragraph names BOTH store-architecture
     artifacts, not just "the store architecture page"."""
@@ -117,6 +121,7 @@ def test_section_7b_names_the_two_store_artifacts() -> None:
     check("agents: §7b names `docs/store.md`", "`docs/store.md`" in para, para[:120])
 
 
+@retire_rulebook_test
 def test_rule_3c_note_records_the_1395_provenance() -> None:
     """Acceptance 2: the §7b `Rule 3c note` carries the #1395 provenance clause
     AFTER its predecessors — present and ordered, not necessarily last."""
@@ -129,6 +134,7 @@ def test_rule_3c_note_records_the_1395_provenance() -> None:
           all(pred in note for pred in PREDECESSORS), note[:120])
 
 
+@retire_rulebook_test
 def test_relaxed_note_accepts_both_landing_orders() -> None:
     """#1612 acceptance: both approved orders pass the relaxed assertion — the
     #1395 clause in place, then #1589/#1586 after it (Order A), or #1395 last
@@ -144,6 +150,7 @@ def test_relaxed_note_accepts_both_landing_orders() -> None:
           clause_issue_ids(order_b))
 
 
+@retire_rulebook_test
 def test_missing_or_out_of_order_1395_still_reds() -> None:
     """#1612 acceptance: the relaxation did NOT become a bare substring check —
     a MISSING clause and an OUT-OF-ORDER clause each fail the same predicate."""
@@ -169,6 +176,7 @@ def test_the_brittle_endswith_pin_is_gone_from_this_module() -> None:
           "the relaxed predicate must be the one doing the asserting")
 
 
+@retire_rulebook_test
 def test_section_8_carries_the_1395_regression_row() -> None:
     """Acceptance 3: §8 carries the #1395 regression row verbatim, adjacent to
     its `tests/test_architecture.py` sibling."""

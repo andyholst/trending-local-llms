@@ -18,6 +18,8 @@ import copy
 import json
 import sys
 from pathlib import Path
+from rulebook_retirement import retire_rulebook_check
+from rulebook_retirement import retire_rulebook_test
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS = ROOT / "AGENTS.md"
@@ -30,6 +32,7 @@ _PASS = 0
 _FAIL = 0
 
 
+@retire_rulebook_check
 def check(name, cond, detail=""):
     global _PASS, _FAIL
     if cond:
@@ -181,6 +184,7 @@ def _section4_first_bullet() -> str:
     return text[start:stop]
 
 
+@retire_rulebook_test
 def test_rulebook_section4_names_the_split_store():
     """§4's first bullet must teach the shipped three-file store (issue #689) and
     the load_store()/flatten_store() seam every reader goes through. The stale

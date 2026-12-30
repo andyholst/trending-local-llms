@@ -1597,7 +1597,8 @@ def issue_body(report: dict, previous: dict | None, entries: list[str] | None = 
     # derivation (rule 6d) against the live AGENTS.md; nothing stated -> nothing
     # stamped, and the ledger says NO MARKER.
     try:
-        agents_text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        agents_path = Path(os.environ.get("TLL_AGENTS_FILE", str(ROOT / "AGENTS.md")))
+        agents_text = agents_path.read_text(encoding="utf-8")
     except OSError:
         agents_text = ""
     owed = owed_row_derive.derive_rows("\n".join(body), agents_text)
