@@ -48,7 +48,8 @@ def check(name, cond, detail: object = ""):
 
 
 def meas(engine, tps, hw, date, post, **eng):
-    return {"engine": engine, "tps": tps, "hardware": hw, "quant": "Q4", "date": date,
+    return {"engine": engine, "tps": tps, "hardware": hw,
+            "quant": f"Q4; {UT._tps_core(tps):g} tok/s decode", "date": date,
             "source_post": post, **eng}
 
 
@@ -67,7 +68,7 @@ def order(ms, today=TODAY):
 
 def test_real_store_bonsai_beats_single_post():
     s = json.loads(FIXTURE.read_text())
-    today = V._as_of(s)
+    today = UT.snapshot_as_of(s)
     o = order(s["models"], today)
     check("real: Bonsai 2 27B (5 posts, 237 t/s on a 16 GB Mac) ranks first", o[0] == "bonsai-2-27b", o)
     check("real: ...above Qwen3.8-27B (1 post, 2 likes + 4 comments)",
@@ -229,7 +230,7 @@ def test_last_seen_from_data_not_merge_time():
 
 
 def _readme_for(s):
-    md = UT.render_readme(copy.deepcopy(s), V._as_of(s))
+    md = UT.render_readme(copy.deepcopy(s), UT.snapshot_as_of(s))
     td = Path(tempfile.mkdtemp())
     (td / "README.md").write_text(md)
     return md, td / "README.md"
@@ -273,7 +274,7 @@ def test_validator_ranking_accepts_and_rejects():
     lines[i], lines[i + 1] = lines[i + 1], lines[i]
     path.write_text("\n".join(lines))
     check("validator: swapped rows -> FAIL", any("order" in e for e in _ranking_errors(s, path)))
-    b = UT.sort_models(copy.deepcopy(s["models"]), V._as_of(s))[0]["engagement"]["trend_score"]
+    b = UT.sort_models(copy.deepcopy(s["models"]), UT.snapshot_as_of(s))[0]["engagement"]["trend_score"]
     path.write_text(md.replace(f"**{UT._fmt_num(b)}**<br><sub>buzz", "**99.9**<br><sub>buzz", 1))
     check("validator: wrong displayed trend score -> FAIL",
           any("Trend cell" in e for e in _ranking_errors(s, path)))

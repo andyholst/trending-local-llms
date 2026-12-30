@@ -40,31 +40,31 @@ def planted_store():
                 "id": "moe-a", "name": "MoE A", "type": "LLM (MoE)",
                 "engagement": {"buzz_7d": 10, "posts_7d": 1},
                 "engines": [
-                    {"engine": "llama.cpp", "tps": "40", "date": "2026-11-01", "hardware": "RTX 4090", "quant": "Q4", "source_post": "https://example.test/a", "likes": 5, "comments": 2, "views": 100},
-                    {"engine": "vLLM", "tps": "60", "date": "2026-11-02", "hardware": "RTX 4090", "quant": "Q4", "source_post": "https://example.test/b", "likes": 5, "comments": 2, "views": 100},
-                    {"engine": "vLLM", "tps": "80", "date": "2026-01-01", "hardware": "RTX 4090", "quant": "Q4", "source_post": "https://example.test/old", "likes": 50, "comments": 20, "views": 1000},
+                    {"engine": "llama.cpp", "tps": "40", "date": "2026-11-01", "hardware": "RTX 4090", "quant": "Q4; 40 tok/s decode", "source_post": "https://example.test/a", "likes": 5, "comments": 2, "views": 100},
+                    {"engine": "vLLM", "tps": "60", "date": "2026-11-02", "hardware": "RTX 4090", "quant": "Q4; 60 tok/s decode", "source_post": "https://example.test/b", "likes": 5, "comments": 2, "views": 100},
+                    {"engine": "vLLM", "tps": "80", "date": "2026-01-01", "hardware": "RTX 4090", "quant": "Q4; 80 tok/s decode", "source_post": "https://example.test/old", "likes": 50, "comments": 20, "views": 1000},
                 ],
             },
             {
                 "id": "moe-b", "name": "MoE B", "type": "MoE LLM",
                 "engagement": {"buzz_7d": 30, "posts_7d": 2},
                 "engines": [
-                    {"engine": "llama.cpp", "tps": "50", "date": "2026-11-03", "hardware": "RTX 5090", "quant": "Q4", "source_post": "https://example.test/c", "likes": 8, "comments": 4, "views": 200},
-                    {"engine": "vLLM", "tps": "60", "date": "2026-11-04", "hardware": "RTX 5090", "quant": "Q4", "source_post": "https://example.test/d", "likes": 8, "comments": 4, "views": 200},
+                    {"engine": "llama.cpp", "tps": "50", "date": "2026-11-03", "hardware": "RTX 5090", "quant": "Q4; 50 tok/s decode", "source_post": "https://example.test/c", "likes": 8, "comments": 4, "views": 200},
+                    {"engine": "vLLM", "tps": "60", "date": "2026-11-04", "hardware": "RTX 5090", "quant": "Q4; 60 tok/s decode", "source_post": "https://example.test/d", "likes": 8, "comments": 4, "views": 200},
                 ],
             },
             {
                 "id": "llm-a", "name": "LLM A", "type": "LLM",
                 "engagement": {"buzz_7d": 5, "posts_7d": 1},
                 "engines": [
-                    {"engine": "MLX", "tps": "30", "date": "2026-11-05", "hardware": "M4 Max", "quant": "Q4", "source_post": "https://example.test/e", "likes": 2, "comments": 1, "views": 50},
+                    {"engine": "MLX", "tps": "30", "date": "2026-11-05", "hardware": "M4 Max", "quant": "Q4; 30 tok/s decode", "source_post": "https://example.test/e", "likes": 2, "comments": 1, "views": 50},
                 ],
             },
             {
                 "id": "unknown-a", "name": "Unknown A", "type": "Brand New Type",
                 "engagement": {"buzz_7d": 1, "posts_7d": 1},
                 "engines": [
-                    {"engine": "Ollama", "tps": "20", "date": "2026-11-05", "hardware": "CPU", "quant": "Q4", "source_post": "https://example.test/f", "likes": 1, "comments": 0, "views": 10},
+                    {"engine": "Ollama", "tps": "20", "date": "2026-11-05", "hardware": "CPU", "quant": "Q4; 20 tok/s decode", "source_post": "https://example.test/f", "likes": 1, "comments": 0, "views": 10},
                 ],
             },
         ],
@@ -130,8 +130,8 @@ def main() -> int:
     check("the augmented catalog conforms to the model contract", schema_ok)
 
     readme = U.render_readme(flat, as_of)
-    check("README contains the six-month leaderboard section",
-          "6-month t/s leaders by model family and engine" in readme and
+    check("README contains the six-month local decode leaderboard section",
+          "6-month local decode t/s leaders by model family and engine" in readme and
           "Model-family leaders" in readme and "Inference-engine leaders" in readme)
 
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")

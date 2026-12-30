@@ -1098,7 +1098,7 @@ How a model gets from an X post to a `README.md` row. Every step below is a real
 - 🔥 Trending for your card — low end first
 - ❤️ Most loved open-weight models on X (ranked by trend: 7-day buzz + speed)
 - 🖥️ Pick your card — what fits your VRAM
-- 📈 6-month t/s leaders by model family and engine
+- 📈 6-month local decode t/s leaders by model family and engine
 - 🧭 Which inference engine runs what
 - 🟦 CUDA — NVIDIA GPUs (8–48 GB)
 - 🟪 ROCm — AMD GPUs (8–48 GB)

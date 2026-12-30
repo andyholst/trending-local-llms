@@ -1,0 +1,6 @@
+- [x] Create issue #1978 and plan/OpenSpec tracking.
+- [x] Implement snapshot dating and decode-only ranking.
+- [x] Add regression tests for dating, classification, datacenter exclusion and engine naming.
+- [x] Regenerate the catalog aggregates and README.
+- [x] Run targeted tests.
+- [x] Run the full test suite locally (rc=2; pre-existing baseline failures disclosed; no PR or GitHub pipeline triggered).

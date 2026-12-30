@@ -59,7 +59,8 @@ REGISTRY = {
 
 
 def meas(engine, tps, hw, date="2026-09-30", post="https://lightbrd.com/a/status/1", **kw):
-    e = {"engine": engine, "tps": tps, "hardware": hw, "quant": "Q4_K_M", "date": date, "source_post": post}
+    e = {"engine": engine, "tps": tps, "hardware": hw,
+         "quant": f"Q4_K_M; {UT._tps_core(tps):g} tok/s decode", "date": date, "source_post": post}
     e.update(kw)
     return e
 
@@ -246,7 +247,7 @@ def test_the_validator_catches_a_dropped_row():
     check("guard: the section is found in a correct README", ok and "### 12 GB" in ok)
     dropped = text.replace(
         "| [**Twelve**](https://huggingface.co/org/twelve) | 50 | 🟦 CUDA |"
-        " [llama.cpp](https://github.com/ggml-org/llama.cpp) **50** · RTX 3060 12GB · Q4_K_M · 2026-09-30"
+        " [llama.cpp](https://github.com/ggml-org/llama.cpp) **50** · RTX 3060 12GB · Q4_K_M; 50 tok/s decode · 2026-09-30"
         " | ran on ≤12 GB |\n", "")
     check("guard: the row was really dropped from the 12 GB block",
           "**Twelve**" not in V._card_section(dropped).split("### 12 GB")[-1].split("### ")[0])

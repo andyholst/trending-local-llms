@@ -58,7 +58,10 @@ REGISTRY = {
 
 
 def meas(engine, tps, hw, date, post, quant="Q4_K_M", **eng):
-    e = {"engine": engine, "tps": tps, "hardware": hw, "quant": quant, "date": date, "source_post": post}
+    # Fixture measurements are explicit decode figures; raw prefill/aggregate
+    # exclusion is covered separately in tests/test_trending_accuracy.py.
+    e = {"engine": engine, "tps": tps, "hardware": hw,
+         "quant": quant + f"; {UT._tps_core(tps):g} tok/s decode", "date": date, "source_post": post}
     e.update(eng)
     return e
 
@@ -197,7 +200,7 @@ def test_most_loved_best_per_backend():
     s = store()
     md = UT.render_readme(s, TODAY)
     hdr = next(ln for ln in md.split("\n") if ln.startswith("| Model | Status"))
-    check("loved: CPU column present (backends are equal)", "CPU t/s (best)" in hdr, hdr)
+    check("loved: CPU decode column present (backends are equal)", "CPU decode t/s (best)" in hdr, hdr)
     check("loved: no '#' rank column (rank = row order)", not hdr.startswith("| #"), hdr)
     v = _row(md, "## ❤️", "Viral One")
     check("loved: CUDA best is vLLM 150 (not the newer 120)", v[3].startswith("**150**") and "vLLM" in v[3], v[3])
@@ -235,7 +238,7 @@ def test_backend_tables():
     check("backend: numeric Peak t/s column", "Peak t/s" in hdr, hdr)
     q = _row(md, "# 🟦", "Quiet Three")
     check("backend: measurements best-first with hardware + date",
-          q[5].startswith("[llama.cpp](https://github.com/ggml-org/llama.cpp) **300** · RTX 5090 · Q4_K_M · 2026-09-30"), q[5])
+          q[5].startswith("[llama.cpp](https://github.com/ggml-org/llama.cpp) **300** · RTX 5090 · Q4_K_M; 300 tok/s decode · 2026-09-30"), q[5])
     cpu = _row(md, "# 🟨", "Viral One")
     check("backend: CPU table holds the CPU measurement", cpu and "**40**" in cpu[5], cpu)
     cuda_v = _row(md, "# 🟦", "Viral One")
@@ -281,7 +284,7 @@ def test_validator_catches_misplaced_measurement():
     # same `**150** t/s<br>[vLLM]` shape, so an unscoped replace mutates the wrong one.
     head, loved_sec = md.split("## ❤️ Most loved", 1)
     wrong_best = head + "## ❤️ Most loved" + loved_sec.replace(
-        "**150** t/s<br>[vLLM]", "**120** t/s<br>[vLLM]", 1)
+        "**150** decode t/s<br>[vLLM]", "**120** decode t/s<br>[vLLM]", 1)
     errs = _validate_rendered(wrong_best, s)
     check("validator: most-loved cell not showing the true best -> FAIL",
           any("should start with '**150**'" in e for e in errs), errs[:3])

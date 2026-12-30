@@ -71,8 +71,8 @@
         "posts_7d": 1,
         "buzz_7d": 1.0,
         "score_7d": 1.0,
-        "speed_bonus": 2.6,
-        "trend_score": 3.6
+        "speed_bonus": 0.0,
+        "trend_score": 1.0
       },
       "last_seen": "2026-09-28"
     },
@@ -136,8 +136,8 @@
         "posts_7d": 1,
         "buzz_7d": 1.0,
         "score_7d": 1.0,
-        "speed_bonus": 3.2,
-        "trend_score": 4.2
+        "speed_bonus": 0.0,
+        "trend_score": 1.0
       },
       "last_seen": "2026-09-28"
     }

@@ -75,7 +75,8 @@ REGISTRY = {
 
 
 def meas(engine, tps, hw, date="2026-09-30", post="https://lightbrd.com/u/status/1", quant="Q4_K_M", **eng):
-    e = {"engine": engine, "tps": tps, "hardware": hw, "quant": quant, "date": date, "source_post": post}
+    e = {"engine": engine, "tps": tps, "hardware": hw,
+         "quant": quant + f"; {UT._tps_core(tps):g} tok/s decode", "date": date, "source_post": post}
     e.update(eng)
     return e
 
@@ -256,7 +257,7 @@ def test_render():
     hdr = next(ln for ln in md.splitlines() if ln.startswith("| Model | Status"))
     cols = [c.strip() for c in V._split_row(hdr)]
     check("render: most-loved has a ROCm column after CUDA/Metal/CPU",
-          cols[3:7] == ["CUDA t/s (best)", "Metal t/s (best)", "CPU t/s (best)", "ROCm t/s (best)"], cols)
+          cols[3:7] == ["CUDA decode t/s (best)", "Metal decode t/s (best)", "CPU decode t/s (best)", "ROCm decode t/s (best)"], cols)
     # Scoped to the most-loved table: the tier tables above it use the same
     # `| [**Name**]` row shape with four cells (issue #349).
     loved_sec = md.split("## ❤️ Most loved", 1)[-1]
@@ -314,7 +315,7 @@ def test_validator():
     # `| [**Name**]` row shape with four cells (issue #349).
     loved_sec = md.split("## ❤️ Most loved", 1)[-1]
     loved = next(ln for ln in loved_sec.splitlines() if ln.startswith("| [**Radeon Only**]"))
-    with TempReadme(md.replace(loved, loved.replace("**95** t/s", "**60** t/s", 1))):
+    with TempReadme(md.replace(loved, loved.replace("**95** decode t/s", "**60** decode t/s", 1))):
         run_quiet(V.check_readme_measurements, s)
         check("validator: most-loved ROCm cell not the best -> FAIL",
               any("most-loved ROCm cell for Radeon Only" in f for f in V.FAILURES), V.FAILURES)

@@ -59,7 +59,8 @@ REGISTRY = {
 
 
 def meas(engine, tps, hw, date="2026-09-30", post="https://lightbrd.com/a/status/1", **kw):
-    e = {"engine": engine, "tps": tps, "hardware": hw, "quant": "Q4_K_M", "date": date, "source_post": post}
+    e = {"engine": engine, "tps": tps, "hardware": hw,
+         "quant": f"Q4_K_M; {UT._tps_core(tps):g} tok/s decode", "date": date, "source_post": post}
     e.update(kw)
     return e
 
@@ -305,7 +306,8 @@ def test_the_shipped_readme_and_store():
     """No fixture, no stub: the REAL `data/models.json` and the REAL `README.md`
     through the real functions and the real check (rule 6m)."""
     store = UT.load_store()
-    models, reg = store["models"], store.get("engines", {})
+    models = UT.sort_models(copy.deepcopy(store["models"]), UT.snapshot_as_of(store))
+    reg = store.get("engines", {})
     text = (ROOT / "README.md").read_text()
     sec = V._trending_card_section(text)
     check("real: the shipped README has the trending-for-your-card section", bool(sec))
@@ -316,16 +318,13 @@ def test_the_shipped_readme_and_store():
               listed == [r[1]["name"] for r in rows], (listed[:3], [r[1]["name"] for r in rows][:3]))
     q = next((m for m in models if m["id"] == "qwen3.8-27b"), None)
     # The "not the 28,340 aggregate" invariant is enforced by the REAL recompute
-    # (update_trending.recompute_7d_engagement): it picks best_in_scope() — which
-    # excludes the datacenter aggregate — for the speed term, and earns 0 when the
-    # model has no posts in the 7-day window. Compare the shipped stored bonus to
-    # that recompute as of the store's OWN generated_utc (issue #88: never the
-    # wall clock), so a model that legitimately aged out of the window reads 0 and
-    # the check stays green across refreshes instead of asserting a model is
-    # always trending.
+    # (update_trending.recompute_7d_engagement): it picks best_decode_in_scope() —
+    # which excludes prefill and datacenter aggregates — for the speed term, and
+    # earns 0 when the model has no posts in the 7-day window. Compare the shipped
+    # stored bonus to that recompute as of the newest stored data date, never the
+    # later wall clock or generated_utc.
     if q is not None:
-        ref = datetime.strptime(store["generated_utc"],
-                                "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        ref = UT.snapshot_as_of(store)
         probe = copy.deepcopy(q)
         UT.recompute_7d_engagement(probe, ref)
         qok = q["engagement"].get("speed_bonus") == probe["engagement"].get("speed_bonus")
