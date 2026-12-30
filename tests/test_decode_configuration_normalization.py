@@ -2,8 +2,10 @@
 """Decode configuration normalization and quant-aware measurement identity."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
+
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -74,13 +76,29 @@ def test_different_quants_across_posts_stay_distinct():
     check("different quants across posts stay distinct", len(out) == 2, len(out))
 
 
+def test_polystrata_source_capture():
+    raw = json.loads((ROOT / "data/raw/mixed-20261230-polystrata.json").read_text())
+    engines = raw["models"][0]["engines"]
+    check("PolyStrata capture has four decode rows", len(engines) == 4, len(engines))
+    rx = next((e for e in engines if e["tps"] == "85.6"), None)
+    check("RX9070 report uses the verified docs/bench-results path",
+          rx is not None and "/docs/bench-results/" in rx["source_post"])
+    check("RX9070 row keeps median decode and UD-IQ4_XS",
+          rx is not None and "85.6 tok/s median decode" in rx["quant"] and "UD-IQ4_XS" in rx["quant"])
+    m5 = next((e for e in engines if e["tps"] == "157.6"), None)
+    check("M5 157.6 is 64-token generation with q8_0 KV",
+          m5 is not None and "64-token generation" in m5["quant"] and "--kv q8_0" in m5["quant"])
+
+
 def main():
     test_dextune_configurations()
     test_aggregate_and_median_are_split()
     test_reported_value_is_not_inflated()
     test_brian_configurations_preserved()
     test_different_quants_across_posts_stay_distinct()
+    test_polystrata_source_capture()
     print(f"\nPASSED {_PASS} | FAILED {_FAIL}")
+
     return 1 if _FAIL else 0
 
 

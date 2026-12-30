@@ -9,4 +9,5 @@
 - [x] Add PolyStrata and Qwen4-35B-A3B with the four documented decode measurements.
 - [x] Regenerate the measurement store and README without unrelated model additions.
 - [x] Run focused tests and lint.
+- [x] Verify PolyStrata source paths and decode wording against authoritative documentation.
 - [x] Run full `make test` rc=2 (168 passed, 45 failed); remaining failures are pre-existing baseline failures, and all correction-specific tests pass.
