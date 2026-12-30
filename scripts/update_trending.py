@@ -1846,6 +1846,57 @@ def tier_trending_rows(models: list[dict], tier: int,
     return rows
 
 
+def tier_engine_leaders(m: dict, tier: int, registry: dict | None = None, limit: int = 5) -> list[dict]:
+    """The best explicit decode run for each distinct engine that fits `tier`.
+
+    A model can report several configurations for one engine.  The comparison
+    shows one best decode row per engine, numbered by t/s, while the backend
+    tables retain every configuration.  Prefill, aggregate/concurrent and
+    datacenter rows never become engine leaders.
+    """
+    if limit <= 0:
+        return []
+    by_engine: dict[str, list[dict]] = {}
+    for e, evidence in tier_measurements(m, tier, registry):
+        if evidence != "ran-on" or not is_decode_measurement(e):
+            continue
+        by_engine.setdefault(str(e.get("engine") or ""), []).append(e)
+    leaders = [
+        max(group, key=lambda e: (_tps_core(e.get("tps")), str(e.get("date") or ""),
+                                  str(e.get("source_post") or "")))
+        for group in by_engine.values()
+    ]
+    leaders.sort(key=lambda e: (-_tps_core(e.get("tps")), str(e.get("engine") or "").lower()))
+    return leaders[:limit]
+
+
+def tier_comparison_rows(models: list[dict], tier: int,
+                         registry: dict | None = None) -> list[tuple[float, dict, dict | None, str, list[dict]]]:
+    """All card-evidence models, ranked by best decode t/s, with top engine rows.
+
+    The tuple is `(tier-local trend score, model, best decode measurement or
+    None, evidence, up to five distinct-engine leaders)`.  Models with no explicit
+    decode run at the size remain visible with `best=None`; they are not assigned
+    a decode speed from prefill, weights-only, aggregate or datacenter evidence.
+    """
+    rows = []
+    for m in models:
+        cands = tier_measurements(m, tier, registry)
+        if not cands:
+            continue
+        leaders = tier_engine_leaders(m, tier, registry)
+        best = leaders[0] if leaders else None
+        score, _bonus, _trend_best = tier_trend(m, tier, registry)
+        headline, headline_evidence = max(
+            cands, key=lambda p: (p[1] == "ran-on", _tps_core(p[0].get("tps")))
+        )
+        evidence = "ran-on" if best else headline_evidence
+        rows.append((score, m, best, evidence, leaders))
+    rows.sort(key=lambda r: (
+        -(_tps_core(r[2].get("tps")) if r[2] else 0.0),
+        -r[0], r[1]["name"].lower()))
+    return rows
+
 #: A `vram_min` that states a SPLIT requirement: a GPU capacity AND system RAM. Such a
 #: value is not one number, and publishing its first number as "the least VRAM needed" reads
 #: as "fits that card" — the opposite of what an offload requirement promises (issue #431).
@@ -2042,11 +2093,11 @@ def render_readme(store: dict, today: datetime) -> str:
         )
     most_loved = "\n".join(loved)
 
-    # ---- 1a. trending for your card (issue #349) ----------------------------
+    # ---- 1a. trending for your card (issues #349/#1984) -------------------
     # The FIRST section: the reader with 8-24 GB of VRAM picks their card and reads
-    # the trend ranked FOR THAT CARD. Ranked by `tier_trending_rows()` — the ONE
-    # tier-local derivation the validator also reads (rule 6d) — never by t/s alone
-    # and never by the global score, which could inherit a card they do not own.
+    # every model with card evidence, ranked by the best eligible decode t/s.
+    # tier_comparison_rows() is the ONE derivation the validator also reads; the
+    # tier-local Trend score remains contextual and never overrides decode order.
     def tier_trend_cell(m: dict, score: float, bonus: float, best: dict | None) -> str:
         eng = m.get("engagement", {}) or {}
         posts = int(eng.get("posts_7d", 0) or 0)
@@ -2054,8 +2105,10 @@ def render_readme(store: dict, today: datetime) -> str:
         if best and bonus:
             hw = f", {_cell(best.get('hardware'))}" if best.get("hardware") else ""
             sub += f" · speed +{_fmt_num(bonus)} ({best['tps']} t/s{hw})"
+        elif best:
+            sub += " · speed +0 (no 7-day buzz; decode run not added to trend)</sub>"
         else:
-            sub += " · speed +0 (no decode run at this size)"
+            sub += " · speed +0 (no decode run at this size)</sub>"
         return f"**{_fmt_num(score)}**<br><sub>{sub}</sub>"
 
     def trending_card_section() -> str:
@@ -2063,22 +2116,21 @@ def render_readme(store: dict, today: datetime) -> str:
                              "7-day-buzz--speed")
         no_ram = sum(1 for m in models if not m.get("system_ram_min"))
         parts = [
-            "## 🔥 Trending for your card — low end first",
+            "## 🔥 Trending for your card — low end first, all models by decode t/s",
             "",
             "Jump to your card: " + " · ".join(f"[{t} GB](#up-to-{t}-gb)" for t in CARD_TIERS_GB)
             + f" · [No limit]({most_loved_anchor})",
             "",
-            "Ranked by a **tier-local trend**: the model's own 7-day buzz, plus a speed bonus earned only by"
-            " an explicit decode measurement that **actually ran on a card of that size or smaller**. A 32 GB figure can never"
-            " top the 8 GB table, and prefill, prompt-processing, aggregate/concurrent or datacenter measurements never earn the bonus."
-            " The tables are **cumulative** (`Up to 16 GB` includes every model with fit evidence at 16 GB or below): a proved"
-            " `ran on` figure or the labelled `weights-only` fit. A model with no post in the window is not trending — it keeps its row in"
-            " [🖥️ Pick your card](#-pick-your-card--what-fits-your-vram) below.",
+            "All models with card evidence are included. Rows are ordered by the best **explicit decode**"
+            " t/s that ran on hardware fitting the tier, highest first — not by buzz. The **Trend** column"
+            " keeps the tier-local score as context. Each model shows up to five distinct inference engines,"
+            " numbered 1–5, with each engine's best eligible decode measurement and its hardware, quant and date."
+            " Models without an explicit decode run at that size remain visible and labelled; prefill, prompt-"
+            "processing, aggregate/concurrent, datacenter and weights-only figures are never presented as decode.",
             "",
-            "The `VRAM` badge is the model's least-needed VRAM and the card behind its **headline** figure;"
-            " the **tier** and speed bonus come from the card in the **Best t/s that fits** cell, so a larger"
-            " headline card in the badge does not mean the row is misplaced — see"
-            " [🖥️ Pick your card](#-pick-your-card--what-fits-your-vram) for the tier rule.",
+            "The tables are **cumulative** (`Up to 16 GB` includes every model with fit evidence at 16 GB or below): a proved"
+            " `ran on` figure or the labelled `weights-only` fit. The per-model engine comparison uses only decode rows that"
+            " actually ran on a card of that size or smaller.",
             "",
             f"**RAM floors are stated where a post measured them**: {no_ram} of {len(models)} model rows"
             " carry no measured `system_ram_min` — those rows are **unmeasured**, never invented, and the"
@@ -2086,34 +2138,50 @@ def render_readme(store: dict, today: datetime) -> str:
             "",
         ]
         for t in CARD_TIERS_GB:
-            rows = tier_trending_rows(models, t, registry)
+            rows = tier_comparison_rows(models, t, registry)
             parts.append(f"### Up to {t} GB")
             parts.append("")
             if not rows:
-                parts.append(f"_No trending model has evidence at {t} GB yet. That is a **collection gap, not"
+                parts.append(f"_No model has card evidence at {t} GB yet. That is a **collection gap, not"
                              f" \u201cnothing fits\u201d**: the search legs must ask for these cards"
                              f" (`skills/gather-data.md`, issue #337)._")
                 parts.append("")
                 continue
-            parts.append("| Model | Trend | Best t/s that fits — engine · hardware · quant · date | VRAM |")
+            parts.append("| Model | Trend | Top five engines by decode t/s that fits — engine · hardware · quant · date | VRAM |")
             parts.append("|---|---|---|---|")
-            for score, m, e, ev in rows:
-                _score, bonus, _best = tier_trend(m, t, registry)
-                fit_e = e
-                if fit_e is None and ev == "ran-on":
-                    fit_e = next((x for x, evidence in tier_measurements(m, t, registry)
-                                  if evidence == "ran-on"), None)
-                if fit_e is not None:
-                    det = detail(fit_e)
-                    date = f" · {fit_e['date']}" if fit_e.get("date") else ""
-                    best_cell = f"**{fit_e['tps']}** t/s<br>{elink(fit_e['engine'])}" + (f" · {det}" if det else "") + date
-                    if e is None:
-                        best_cell += "<br><sub>no decode speed bonus at this size</sub>"
+            for score, m, best, _evidence, leaders in rows:
+                score, bonus, _trend_best = tier_trend(m, t, registry)
+                trend_best = best or tier_speed(m, t, registry)
+                if leaders:
+                    entries = []
+                    for rank, fit_e in enumerate(leaders, 1):
+                        det = detail(fit_e)
+                        date = f" · {fit_e['date']}" if fit_e.get("date") else ""
+                        entries.append(
+                            f"{rank}. {elink(fit_e['engine'])} **{fit_e['tps']}** t/s"
+                            + (f" · {det}" if det else "") + date
+                        )
+                    best_cell = "<br>".join(entries)
                 else:
-                    w, tag = weights_gb(m, next((x for x, _ in tier_measurements(m, t, registry)), {}))
-                    best_cell = (f"<sub>weights-only {_fmt_num(w)} GB ({tag}) — no measured run at this size</sub>"
-                                 if w is not None else "<sub>weights-only — no measured run at this size</sub>")
-                parts.append(f"| [**{m['name']}**]({hf_url(m)}) | {tier_trend_cell(m, score, bonus, e)}"
+                    cands = tier_measurements(m, t, registry)
+                    fit_e, fit_ev = max(
+                        cands, key=lambda p: (p[1] == "ran-on", _tps_core(p[0].get("tps")))
+                    )
+                    if fit_ev == "weights-only":
+                        w, tag = weights_gb(m, fit_e)
+                        best_cell = (
+                            f"<sub>weights-only {_fmt_num(w)} GB ({tag}) — no measured run at this size; "
+                            "no decode ranking</sub>"
+                            if w is not None else
+                            "<sub>weights-only — no measured run at this size; no decode ranking</sub>"
+                        )
+                    else:
+                        det = detail(fit_e)
+                        date = f" · {fit_e['date']}" if fit_e.get("date") else ""
+                        best_cell = (f"{elink(fit_e['engine'])} **{fit_e['tps']}** t/s"
+                                     + (f" · {det}" if det else "") + date)
+                        best_cell += "<br><sub>no explicit decode measurement at this size; figure is not decode-ranked</sub>"
+                parts.append(f"| [**{m['name']}**]({hf_url(m)}) | {tier_trend_cell(m, score, bonus, trend_best)}"
                              f" | {best_cell} | {vram_cell(m)} |")
             parts.append("")
         return "\n".join(parts)

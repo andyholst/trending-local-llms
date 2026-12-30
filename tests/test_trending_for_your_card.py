@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Trending for your card tests (issue #349): "what is TRENDING that fits MY card?"
+"""Trending for your card tests (issues #349 and #1984): card-fit and decode ranking.
+
+Issue #1984 extends the first card section to every model with card evidence,
+ordered by the best eligible decode t/s, with up to five distinct engine rows.
+The original #349 guards below still protect tier fit and trend bonuses.
 
 The headline list ranked every model by ONE global score whose speed term could come
 from a card above the reader's — and, measured on the shipped store, from a datacenter
@@ -312,9 +316,9 @@ def test_the_shipped_readme_and_store():
     sec = V._trending_card_section(text)
     check("real: the shipped README has the trending-for-your-card section", bool(sec))
     for t in UT.CARD_TIERS_GB:
-        rows = UT.tier_trending_rows(models, t, reg)
+        rows = UT.tier_comparison_rows(models, t, reg)
         listed = re.findall(r"\[\*\*(.+?)\*\*\]", tier_block(text, t))
-        check(f"real: the {t} GB tier is exactly the tier-local derivation",
+        check(f"real: the {t} GB tier is exactly the all-model decode comparison",
               listed == [r[1]["name"] for r in rows], (listed[:3], [r[1]["name"] for r in rows][:3]))
     q = next((m for m in models if m["id"] == "qwen3.8-27b"), None)
     # The "not the 28,340 aggregate" invariant is enforced by the REAL recompute

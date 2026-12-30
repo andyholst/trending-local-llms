@@ -1,0 +1,6 @@
+- [x] Create issue #1984 and OpenSpec tracking.
+- [x] Implement all-model VRAM tables with up to five distinct engine decode leaders.
+- [x] Add regression tests for coverage, ordering, decode exclusion and validation.
+- [x] Regenerate the README and refresh the architecture inventory.
+- [x] Run focused tests and lint.
+- [x] Run the full test suite locally: rc=2; 204 modules passed and 10 failed; all 10 failures also occur on clean `origin/master`, and the new #1984 test passes.

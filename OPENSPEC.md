@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **9** · archived: **671**
+Active changes: **10** · archived: **671**
 
 ## Active changes
 
@@ -24,6 +24,7 @@ Active changes: **9** · archived: **671**
 | `schema-contracts-1968` | active | #1968 | — | [contract-constraints](openspec/changes/schema-contracts-1968/specs/contract-constraints/spec.md) | 6/6 | [proposal.md](openspec/changes/schema-contracts-1968/proposal.md) |
 | `six-month-family-engine-trends` | active | #1973 | — | [trend-leaders](openspec/changes/six-month-family-engine-trends/specs/trend-leaders/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/six-month-family-engine-trends/proposal.md) |
 | `trending-list-accuracy` | active | #1978 | — | [decode-trends](openspec/changes/trending-list-accuracy/specs/decode-trends/spec.md) | 6/6 | [proposal.md](openspec/changes/trending-list-accuracy/proposal.md) |
+| `vram-engine-top5-1984` | active | #1984 | — | [vram-engine-comparison](openspec/changes/vram-engine-top5-1984/specs/vram-engine-comparison/spec.md) | 6/6 | [proposal.md](openspec/changes/vram-engine-top5-1984/proposal.md) |
 
 ## Archived changes
 

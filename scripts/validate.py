@@ -1046,16 +1046,12 @@ def _trending_card_section(text: str) -> str:
 
 
 def check_card_trending(store: dict) -> None:
-    """The tier-local trending list: "what is trending that fits MY card?" (issue #349).
+    """Validate the all-model VRAM decode comparison (issue #1984).
 
-    The headline list ranked every model by ONE global score whose speed term could come
-    from a card above the reader's, and a datacenter aggregate that named no card at all
-    (28,340 t/s on 'datacenter GPUs, 512 concurrent requests') earned the top speed bonus
-    and the top CUDA cell. This gate reads the ONE derivation the renderer reads
-    (`update_trending.tier_trending_rows`) and fails when the section is missing, sits
-    below the most-loved list, loses a tier or reorders them, drops a row, shows a score
-    that is not the tier-local one, shows a speed term from a card ABOVE the tier, or
-    renders an empty tier without naming it as a collection gap.
+    The first card section must contain every model with card evidence, ordered
+    by the best explicit decode t/s that ran on hardware fitting the tier.  Each
+    model's cell must show the same numbered, distinct-engine leaders derived from
+    the store.  The tier-local trend score remains checked separately.
     """
     if not README.exists():
         fail("README.md missing")
@@ -1084,11 +1080,11 @@ def check_card_trending(store: dict) -> None:
             fail(f"trending-for-your-card: the selector does not link the {t} GB tier")
     for t in ut.CARD_TIERS_GB:
         block = sec.split(f"### Up to {t} GB", 1)[-1].split("### ", 1)[0]
-        expected = ut.tier_trending_rows(models, t, reg)
+        expected = ut.tier_comparison_rows(models, t, reg)
         if not expected:
             if "collection gap" not in block:
                 bad += 1
-                fail(f"trending-for-your-card: {t} GB has no trending evidence and does not say so as a collection gap")
+                fail(f"trending-for-your-card: {t} GB has no card evidence and does not say so as a collection gap")
             continue
         got = []
         for row in (ln for ln in block.split("\n")
@@ -1097,28 +1093,52 @@ def check_card_trending(store: dict) -> None:
             name = re.search(r"\*\*(.+?)\*\*", cells[0] if cells else "")
             trend = re.search(r"\*\*([\d.]+)\*\*", cells[1] if len(cells) > 1 else "")
             speed = re.search(r"speed \+([\d.]+) \(([\d.]+) t/s", cells[1] if len(cells) > 1 else "")
-            got.append((name.group(1) if name else "",
-                        float(trend.group(1)) if trend else None,
-                        float(speed.group(2)) if speed else None))
+            got.append((
+                name.group(1) if name else "",
+                float(trend.group(1)) if trend else None,
+                float(speed.group(1)) if speed else None,
+                float(speed.group(2)) if speed else None,
+                cells,
+            ))
         if [g[0] for g in got] != [r[1]["name"] for r in expected]:
             bad += 1
-            fail(f"trending-for-your-card: {t} GB rows differ from the tier-local derivation. "
+            fail(f"trending-for-your-card: {t} GB rows differ from the all-model decode comparison. "
                  f"readme={[g[0] for g in got][:4]} store={[r[1]['name'] for r in expected][:4]}")
             continue
-        for (_name, shown_score, shown_tps), (score, m, best, _ev) in zip(got, expected):
+        for got_row, expected_row in zip(got, expected):
+            _name, shown_score, shown_bonus, shown_tps, cells = got_row
+            score, m, best, _evidence, leaders = expected_row
             if shown_score is None or abs(shown_score - score) > 0.05:
                 bad += 1
                 fail(f"trending-for-your-card: {t} GB row for {m['name']} shows trend {shown_score}, "
                      f"the tier-local score is {score}")
             want_tps = ut._tps_core(best.get("tps")) if best else None
-            if (want_tps is None) != (shown_tps is None) or (
-                    want_tps is not None and abs(shown_tps - want_tps) > 0.01):
+            _score, want_bonus, _trend_best = ut.tier_trend(m, t, reg)
+            if want_bonus <= 0:
+                if shown_tps is not None or shown_bonus is not None:
+                    bad += 1
+                    fail(f"trending-for-your-card: {t} GB row for {m['name']} assigns a decode speed without a tier-local trend")
+            elif (shown_tps is None or shown_bonus is None or
+                  abs(shown_tps - want_tps) > 0.01 or abs(shown_bonus - want_bonus) > 0.01):
                 bad += 1
                 fail(f"trending-for-your-card: {t} GB speed term for {m['name']} is {shown_tps} t/s, "
-                     f"the fastest measurement that RAN on <= {t} GB is {want_tps} t/s")
+                     f"the fastest eligible decode measurement is {want_tps} t/s")
+            speed_parts = cells[2].split("<br>") if len(cells) > 2 else []
+            if len(leaders):
+                if len(speed_parts) != len(leaders):
+                    bad += 1
+                    fail(f"trending-for-your-card: {t} GB row for {m['name']} has {len(speed_parts)} engine entries, expected {len(leaders)}")
+                for rank, (part, fit_e) in enumerate(zip(speed_parts, leaders), 1):
+                    if (not part.lstrip().startswith(f"{rank}. ") or fit_e.get("engine", "") not in part
+                            or f"**{fit_e['tps']}**" not in part):
+                        bad += 1
+                        fail(f"trending-for-your-card: {t} GB row for {m['name']} engine entry {rank} differs from the store")
+            elif any(re.match(r"\s*\d+\.\s", part) for part in speed_parts):
+                bad += 1
+                fail(f"trending-for-your-card: {t} GB row for {m['name']} has engine entries without an eligible decode run")
     if not bad:
-        print(f"  OK: 'Trending for your card' ranks all {len(ut.CARD_TIERS_GB)} tiers by their own "
-              f"tier-local trend, low end first, above the most-loved list")
+        print(f"  OK: 'Trending for your card' lists every card-evidence model in {len(ut.CARD_TIERS_GB)} tiers, "
+              "sorted by decode t/s with up to five distinct engines per model")
 
 
 #: The capacity categories `data/MODEL_CONTRACT.md` documents, plus `CPU` for a run with no
