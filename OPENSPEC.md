@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **9** · archived: **671**
+Active changes: **9** · archived: **672**
 
 ## Active changes
 
@@ -678,6 +678,7 @@ Active changes: **9** · archived: **671**
 | `verify-the-issue-closed` | archived | #288 — `tech-debt: No post-merge step verifies the referenced issue actually closed` | — | [pr-ci](openspec/changes/archive/verify-the-issue-closed/specs/pr-ci/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/verify-the-issue-closed/proposal.md) |
 | `vetted-performance-1252` | archived | #1252 | #1255 | [trending-ranking](openspec/changes/archive/vetted-performance-1252/specs/trending-ranking/spec.md) | 3/4 | [proposal.md](openspec/changes/archive/vetted-performance-1252/proposal.md) |
 | `vram-card-fit` | archived | #337 | — | [card-fit](openspec/changes/archive/vram-card-fit/specs/card-fit/spec.md) | 15/15 | [proposal.md](openspec/changes/archive/vram-card-fit/proposal.md) |
+| `vram-engine-top5-1984` | archived | #1984 | #1985 | [vram-engine-comparison](openspec/changes/archive/vram-engine-top5-1984/specs/vram-engine-comparison/spec.md) | 6/6 | [proposal.md](openspec/changes/archive/vram-engine-top5-1984/proposal.md) |
 | `vram-min-prose` | archived | #431 — `tech-debt: a prose vram_min is published as its first number (32GB GPU + system RAM -> 32GB)` | — | [card-fit](openspec/changes/archive/vram-min-prose/specs/card-fit/spec.md) | 9/9 | [proposal.md](openspec/changes/archive/vram-min-prose/proposal.md) |
 | `vram-need-cpu-marker` | archived | #343 — `tech-debt: \`vram_min\` carries \`"CPU"\` as a marker, and \`vram_need()\` reads it as "not stated"` | — | [card-fit](openspec/changes/archive/vram-need-cpu-marker/specs/card-fit/spec.md) | 8/8 | [proposal.md](openspec/changes/archive/vram-need-cpu-marker/proposal.md) |
 | `vram-tier-audit-1902` | archived | #1902 | #1913 | [vram-tier-audit](openspec/changes/archive/vram-tier-audit-1902/specs/vram-tier-audit/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/archive/vram-tier-audit-1902/proposal.md) |
