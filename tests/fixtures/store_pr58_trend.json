@@ -291,7 +291,7 @@
           "engine": "MLX-fast (Bonsai 2)",
           "tps": "237",
           "hardware": "Apple Silicon 16GB Mac",
-          "quant": "mlx.fast 4-bit",
+          "quant": "mlx.fast 4-bit; 237 tok/s decode",
           "date": "2026-09-26",
           "source_post": "https://lightbrd.com/pratikg",
           "likes": 0,

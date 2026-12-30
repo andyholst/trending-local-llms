@@ -9,7 +9,7 @@ missing from it. Work starts by creating a change (`make openspec-new NAME=<name
 and ends with every box in its `tasks.md` ticked (or explicitly marked
 `- [~] … — blocked: <who/why>` and reported as review-required).
 
-Active changes: **7** · archived: **671**
+Active changes: **8** · archived: **671**
 
 ## Active changes
 
@@ -22,6 +22,7 @@ Active changes: **7** · archived: **671**
 | `local-stages` | active | #1960 | — | [local-stages](openspec/changes/local-stages/specs/local-stages/spec.md) | 5/5 | [proposal.md](openspec/changes/local-stages/proposal.md) |
 | `schema-contracts-1968` | active | #1968 | — | [contract-constraints](openspec/changes/schema-contracts-1968/specs/contract-constraints/spec.md) | 6/6 | [proposal.md](openspec/changes/schema-contracts-1968/proposal.md) |
 | `six-month-family-engine-trends` | active | — | — | [trend-leaders](openspec/changes/six-month-family-engine-trends/specs/trend-leaders/spec.md) | 6/7 · 1 blocked | [proposal.md](openspec/changes/six-month-family-engine-trends/proposal.md) |
+| `trending-list-accuracy` | active | #1978 | — | [decode-trends](openspec/changes/trending-list-accuracy/specs/decode-trends/spec.md) | 6/6 | [proposal.md](openspec/changes/trending-list-accuracy/proposal.md) |
 
 ## Archived changes
 

@@ -80,8 +80,8 @@
         "posts_7d": 2,
         "buzz_7d": 2.0,
         "score_7d": 2.0,
-        "speed_bonus": 2.3,
-        "trend_score": 4.3
+        "speed_bonus": 0.0,
+        "trend_score": 2.0
       }
     },
     {
@@ -157,8 +157,8 @@
         "posts_7d": 2,
         "buzz_7d": 2.0,
         "score_7d": 2.0,
-        "speed_bonus": 1.7,
-        "trend_score": 3.7
+        "speed_bonus": 0.0,
+        "trend_score": 2.0
       }
     }
   ]

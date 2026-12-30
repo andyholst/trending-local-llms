@@ -54,6 +54,7 @@ def store() -> dict:
             "params": "13B", "hf": "a/m1", "vram_tier": "12GB", "vram_min": "8GB",
             "backends": ["CUDA"], "supported_engines": ["llama.cpp"],
             "engines": [{"engine": "llama.cpp", "tps": "80", "hardware": "RTX 4070",
+                         "quant": "Q4; 80 tok/s decode",
                          "date": "2026-09-27", "source_post": "https://lightbrd.com/x"}],
             "why": "w", "engagement": {"likes": 1, "comments": 1, "views": 1, "last_7d_likes": 1},
             "last_seen": "2026-09-27",
@@ -297,7 +298,7 @@ def test_most_loved_table_clean_shape():
     hdr = next(ln for ln in lines[start:] if ln.startswith("| Model"))
     check("most-loved: no '#' rank column", not hdr.startswith("| #"), hdr)
     check("most-loved: no 'Engines + t/s' column", "Engines + t/s" not in hdr, hdr)
-    check("most-loved: has CUDA + Metal t/s columns", "CUDA t/s" in hdr and "Metal t/s" in hdr, hdr)
+    check("most-loved: has CUDA + Metal decode t/s columns", "CUDA decode t/s" in hdr and "Metal decode t/s" in hdr, hdr)
     # every data row in the most-loved table must have the same column count as
     # the header. Stop at the first non-table line (end of the table block) so
     # we don't bleed into the engine-guide table below.
@@ -358,8 +359,8 @@ def test_readme_tables_wellformed():
 
     # negative: drop one dash-group from the most-loved separator
     broken = readme.replace(
-        "|---|---|---|---|---|---|---|",
-        "|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|",
         1)
     bp = Path(tmp) / "README-broken.md"
     bp.write_text(broken)

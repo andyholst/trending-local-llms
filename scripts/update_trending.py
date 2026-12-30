@@ -400,7 +400,7 @@ def trending_models(store: dict, today: datetime | None = None) -> list[dict]:
     return sorted(band, key=lambda m: (
         -(m.get("engagement") or {}).get("trend_score", 0),
         -(m.get("engagement") or {}).get("posts_7d", 0),
-        -peak_tps(m),
+        -local_decode_tps(m),
         str(m.get("name", "")).lower(),
     ))
 
@@ -1009,7 +1009,7 @@ def recompute_7d_engagement(m: dict, today: datetime) -> None:
     cutoff = (today - timedelta(days=TRENDING_WINDOW_DAYS)).strftime("%Y-%m-%d")
     recent = [p for p in posts if _post_date(p) >= cutoff]
     buzz = round(sum(post_buzz(p) for p in recent), 1)
-    best = best_in_scope(m) if recent else None
+    best = best_decode_in_scope(m) if recent else None
     speed = speed_bonus(_tps_core(best.get("tps"))) if best else 0.0
     eng["posts_7d"] = len(recent)
     eng["buzz_7d"] = buzz
@@ -1127,7 +1127,7 @@ def sort_models(models: list[dict], today: datetime) -> list[dict]:
             model_band(m, today),
             -m["engagement"].get("trend_score", 0),
             -m["engagement"].get("posts_7d", 0),
-            -peak_tps(m),
+            -local_decode_tps(m),
             m["name"].lower(),
         ),
     )
@@ -1153,8 +1153,55 @@ def model_band(m: dict, today: datetime) -> int:
 
 
 def peak_tps(m: dict) -> float:
-    """Highest t/s core across a model's measurements (max of a range)."""
+    """Highest raw t/s core across a model's measurements (max of a range)."""
     return max((_tps_core(e.get("tps")) for e in m.get("engines", [])), default=0.0)
+
+
+# Decode evidence is explicit in the measurement text. Aggregate/concurrent and
+# vendor-ceiling figures are never decode, even when the post also mentions decode.
+# A row that names both decode and prompt processing is kept only when the number
+# itself is explicitly tied to decode (for example "14.06 tok/s decode").
+_DECODE_NUMBER_RE = re.compile(
+    r"((?:\d+(?:\.\d+)?)(?:(?:\s*[-–]\s*|\s*/\s*)\d+(?:\.\d+)?)*)\s*"
+    r"(?:tok/s|t/s|tokens?/s|tokens?\s+per\s+second)\s+decod(?:e|ing)", re.I)
+_DECODE_SPEC_RE = re.compile(
+    r"\bspec(?:ulative)?[\s-]+decod(?:e|ing)\b|\bspeculative\s+decoding\b", re.I)
+_NEGATED_DECODE_RE = re.compile(
+    r"\bno\s+spec(?:ulative)?[\s-]+decod(?:e|ing)\b"
+    r"|\bno\s+speculative\s+decoding\b"
+    r"|\bwithout\s+spec(?:ulative)?[\s-]+decod(?:e|ing)\b"
+    r"|\bnon-spec(?:ulative)?[\s-]+decod(?:e|ing)\b", re.I)
+_AGGREGATE_RE = re.compile(
+    r"\baggregate\b|\bconcurrent\b|\bthroughput\s+ceiling\b|\bvendor\b", re.I)
+_PREFILL_RE = re.compile(
+    r"\bprefill\b|\bprompt\s+processing\b|\bprompt\s+reading\b", re.I)
+
+
+def is_decode_measurement(e: dict) -> bool:
+    """True only when the stored text explicitly supports a decode t/s figure.
+
+    A row must either carry its own t/s in an explicit decode-number phrase or
+    use an unambiguous speculative-decoding phrase. Negated decode claims,
+    prefill/prompt-processing-only, aggregate/concurrent and vendor-ceiling rows
+    return False. A decode mention elsewhere in the post is not enough.
+    """
+    text = " ".join(str(e.get(k, "")) for k in ("tps", "hardware", "quant"))
+    if _AGGREGATE_RE.search(text) or _NEGATED_DECODE_RE.search(text):
+        return False
+    core = _tps_core(e.get("tps"))
+    for match in _DECODE_NUMBER_RE.finditer(text):
+        values = re.findall(r"\d+(?:\.\d+)?", match.group(1))
+        if any(float(value) == core for value in values):
+            return True
+    if _PREFILL_RE.search(text):
+        return False
+    return bool(_DECODE_SPEC_RE.search(text))
+
+
+def local_decode_tps(m: dict) -> float:
+    """Highest decode t/s on in-scope hardware, or 0 when none is stored."""
+    best = best_decode_in_scope(m)
+    return _tps_core(best.get("tps")) if best else 0.0
 
 
 def six_month_cutoff(newest: str) -> str:
@@ -1167,11 +1214,13 @@ def six_month_cutoff(newest: str) -> str:
 
 
 def build_trend_aggregates(store: dict, today: datetime) -> dict:
-    """Additive six-month leaders by model family and inference engine (issue #1973).
+    """Additive six-month local decode leaders by family and inference engine.
 
     The window ends at the newest stored measurement date that is not after
-    `today`. Ranking is primarily by measured t/s; engagement only breaks ties.
-    Unknown type labels remain separate families instead of being bucketed together.
+    `today`. Only explicit decode measurements on in-scope hardware are ranked;
+    prefill, prompt-processing, aggregate/concurrent and datacenter figures are
+    excluded. Engagement only breaks ties. Unknown type labels remain separate
+    families instead of being bucketed together.
     """
     today_date = today.date().isoformat()
     dated = [
@@ -1191,7 +1240,7 @@ def build_trend_aggregates(store: dict, today: datetime) -> dict:
         if row_date < window_start or row_date > window_end:
             continue
         core = _tps_core(e.get("tps"))
-        if core <= 0:
+        if core <= 0 or not in_scope(e) or not is_decode_measurement(e):
             continue
         family = group_of(str(m.get("type") or ""))
         if family == "unknown":
@@ -1489,8 +1538,16 @@ def in_scope(e: dict) -> bool:
 
 
 def best_in_scope(m: dict) -> dict | None:
-    """Fastest measurement on in-scope hardware (the figure the speed bonus uses)."""
+    """Fastest raw measurement on in-scope hardware."""
     return best_measurement([e for e in m.get("engines", []) if in_scope(e)])
+
+
+def best_decode_in_scope(m: dict) -> dict | None:
+    """Fastest explicit decode measurement on in-scope hardware."""
+    return best_measurement([
+        e for e in m.get("engines", [])
+        if in_scope(e) and is_decode_measurement(e)
+    ])
 
 
 def speed_bonus(tps: float) -> float:
@@ -1744,9 +1801,15 @@ def high_tier_rows(models: list[dict], tier: int,
 
 
 def tier_speed(m: dict, tier: int, registry: dict | None = None) -> dict | None:
-    """The measurement that earns a `tier`-GB speed bonus: the fastest one that
-    actually RAN on a card <= tier ('ran-on'), never a weights-only fit."""
-    ran = [e for e, ev in tier_measurements(m, tier, registry) if ev == "ran-on"]
+    """The decode measurement that earns a `tier`-GB speed bonus.
+
+    Only an explicit decode row that RAN on a card <= tier counts; weights-only,
+    prefill and aggregate figures never earn the bonus.
+    """
+    ran = [
+        e for e, ev in tier_measurements(m, tier, registry)
+        if ev == "ran-on" and is_decode_measurement(e)
+    ]
     return best_measurement(ran)
 
 
@@ -1873,27 +1936,41 @@ def trend_cell(m: dict) -> str:
     if not posts:
         return "**0**<br><sub>no posts in 7 days</sub>"
     sub = f"buzz {_fmt_num(eng.get('buzz_7d', 0))} · {posts} post{'s' if posts != 1 else ''}"
-    best = best_in_scope(m)
+    best = best_decode_in_scope(m)
     if best and eng.get("speed_bonus", 0):
         hw = f", {_cell(best.get('hardware'))}" if best.get("hardware") else ""
         sub += f" · speed +{_fmt_num(eng['speed_bonus'])} ({best['tps']} t/s{hw})"
     return f"**{_fmt_num(eng.get('trend_score', 0))}**<br><sub>{sub}</sub>"
 
 
+def snapshot_as_of(store: dict) -> datetime:
+    """Newest stored measurement/post date, used for the README ranking snapshot."""
+    dates = []
+    for m in store.get("models", []):
+        dates.extend(str(e.get("date", ""))[:10] for e in m.get("engines", []))
+        dates.extend(_post_date(p) for p in (m.get("engagement") or {}).get("seen_posts", []))
+    dates = [d for d in dates if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d or "")]
+    if not dates:
+        return now_utc()
+    return datetime.strptime(max(dates) + "T23:59:59Z", "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
 def render_readme(store: dict, today: datetime) -> str:
     """Regenerate README.md from the store + static sections.
 
-    Layout (every section is derived from the same measurement_backend() and
-    best_measurement() so the tables can never disagree):
+    The ranking snapshot is the newest stored data date, never a later wall-clock
+    date with no new posts or measurements. Layout (every section is derived from
+    the same measurement_backend() and best_measurement() so the tables can never
+    disagree):
       1. Most loved — one row per model in rank order (band -> 7-day score ->
-         posts -> peak t/s): status, 7-day buzz, BEST t/s per backend
+         posts -> local decode t/s): status, 7-day buzz, BEST decode t/s per backend
          (CUDA / Metal / CPU / ROCm) with engine + hardware + quant, VRAM, why.
-      2. Engine matrix — which inference engine runs which model, best t/s per
+      2. Engine matrix — which inference engine runs which model, best decode t/s per
          backend on that engine. Only engines with a measurement are columns.
-      3. Backend tables — numeric Peak t/s column + every measurement
-         (engine · t/s · hardware · quant · date), best first.
+      3. Backend tables — raw measurements with their source labels, best first.
       4. Engine guide — with the number of models measured on each engine.
     """
+    today = snapshot_as_of(store)
     models = sort_models(list(store["models"]), today)
     registry = store.get("engines", {})
     aggregates = build_trend_aggregates(store, today)
@@ -1918,20 +1995,20 @@ def render_readme(store: dict, today: datetime) -> str:
         return out
 
     # ---- 1. most loved -------------------------------------------------------
-    # The figure a CARD OWNER reads must be one they can actually get: the best
-    # in-scope measurement (<= 48 GB consumer/workstation, Apple, CPU), the same
-    # gate the speed bonus uses — never a datacenter figure a reader cannot buy
-    # (issue #260, issue #337). Out-of-scope figures stay in the backend tables.
+    # The figure a CARD OWNER reads must be an explicit decode measurement on
+    # in-scope hardware (<= 48 GB consumer/workstation, Apple, CPU). Prefill,
+    # prompt-processing, aggregate/concurrent and datacenter figures stay in the
+    # raw backend tables and never become the Most loved decode cell.
     def best_cell(es: list[dict]) -> str:
-        scoped = [e for e in es if in_scope(e)]
-        b = best_measurement(scoped) or best_measurement(es)
+        scoped = [e for e in es if in_scope(e) and is_decode_measurement(e)]
+        b = best_measurement(scoped)
         if b is None:
             return "—"
-        cell = f"**{b['tps']}** t/s<br>{elink(b['engine'])}"
+        cell = f"**{b['tps']}** decode t/s<br>{elink(b['engine'])}"
         if detail(b):
             cell += f" · {detail(b)}"
-        if len(es) > 1:
-            cell += f"<br><sub>+{len(es) - 1} more</sub>"
+        if len(scoped) > 1:
+            cell += f"<br><sub>+{len(scoped) - 1} more decode measurements</sub>"
         return cell
 
     def vram_cell(m: dict) -> str:
@@ -1944,7 +2021,7 @@ def render_readme(store: dict, today: datetime) -> str:
         # RTX 5090 32GB sat in a row whose VRAM cell said "16GB", which reads as "this
         # is what my 16 GB laptop gets" (issue #349). The least-VRAM claim stays first
         # (that is what the column means); the card the number came from follows it.
-        best = best_in_scope(m)
+        best = best_decode_in_scope(m)
         hw = best.get("hardware") if best else None
         if hw:
             tag += f" · headline on {_cell(hw)}"
@@ -1978,7 +2055,7 @@ def render_readme(store: dict, today: datetime) -> str:
             hw = f", {_cell(best.get('hardware'))}" if best.get("hardware") else ""
             sub += f" · speed +{_fmt_num(bonus)} ({best['tps']} t/s{hw})"
         else:
-            sub += " · speed +0 (no measured fit at this size)"
+            sub += " · speed +0 (no decode run at this size)"
         return f"**{_fmt_num(score)}**<br><sub>{sub}</sub>"
 
     def trending_card_section() -> str:
@@ -1992,11 +2069,10 @@ def render_readme(store: dict, today: datetime) -> str:
             + f" · [No limit]({most_loved_anchor})",
             "",
             "Ranked by a **tier-local trend**: the model's own 7-day buzz, plus a speed bonus earned only by"
-            " a measurement that **actually ran on a card of that size or smaller**. A 32 GB figure can never"
-            " top the 8 GB table, and a datacenter measurement never appears at all. The tables are"
-            " **cumulative** (`Up to 16 GB` includes every model with evidence at 16 GB or below) and place a"
-            " model only with evidence: a proved `ran on` figure, or the labelled `weights-only` fit. A model"
-            " with no post in the window is not trending — it keeps its row in"
+            " an explicit decode measurement that **actually ran on a card of that size or smaller**. A 32 GB figure can never"
+            " top the 8 GB table, and prefill, prompt-processing, aggregate/concurrent or datacenter measurements never earn the bonus."
+            " The tables are **cumulative** (`Up to 16 GB` includes every model with fit evidence at 16 GB or below): a proved"
+            " `ran on` figure or the labelled `weights-only` fit. A model with no post in the window is not trending — it keeps its row in"
             " [🖥️ Pick your card](#-pick-your-card--what-fits-your-vram) below.",
             "",
             "The `VRAM` badge is the model's least-needed VRAM and the card behind its **headline** figure;"
@@ -2023,10 +2099,16 @@ def render_readme(store: dict, today: datetime) -> str:
             parts.append("|---|---|---|---|")
             for score, m, e, ev in rows:
                 _score, bonus, _best = tier_trend(m, t, registry)
-                if e is not None:
-                    det = detail(e)
-                    date = f" · {e['date']}" if e.get("date") else ""
-                    best_cell = f"**{e['tps']}** t/s<br>{elink(e['engine'])}" + (f" · {det}" if det else "") + date
+                fit_e = e
+                if fit_e is None and ev == "ran-on":
+                    fit_e = next((x for x, evidence in tier_measurements(m, t, registry)
+                                  if evidence == "ran-on"), None)
+                if fit_e is not None:
+                    det = detail(fit_e)
+                    date = f" · {fit_e['date']}" if fit_e.get("date") else ""
+                    best_cell = f"**{fit_e['tps']}** t/s<br>{elink(fit_e['engine'])}" + (f" · {det}" if det else "") + date
+                    if e is None:
+                        best_cell += "<br><sub>no decode speed bonus at this size</sub>"
                 else:
                     w, tag = weights_gb(m, next((x for x, _ in tier_measurements(m, t, registry)), {}))
                     best_cell = (f"<sub>weights-only {_fmt_num(w)} GB ({tag}) — no measured run at this size</sub>"
@@ -2148,7 +2230,9 @@ def render_readme(store: dict, today: datetime) -> str:
             parts = []
             for b in BACKENDS:
                 best = best_measurement([e for e in m.get("engines", [])
-                                         if e.get("engine") == k and measurement_backend(e, registry) == b])
+                                         if e.get("engine") == k
+                                         and measurement_backend(e, registry) == b
+                                         and in_scope(e) and is_decode_measurement(e)])
                 if best:
                     parts.append(f"{BACKEND_LABEL[b][0]} {best['tps']}")
             cells.append("<br>".join(parts) or "—")
@@ -2189,7 +2273,7 @@ def render_readme(store: dict, today: datetime) -> str:
 
     tables = {b: backend_table(b) for b in BACKENDS}
     cuda_md, metal_md, cpu_md, rocm_md = (tables[b] for b in ("CUDA", "Metal", "CPU", "ROCm"))
-    loved_hdr = " | ".join(f"{b} t/s (best)" for b in BACKENDS)
+    loved_hdr = " | ".join(f"{b} decode t/s (best)" for b in BACKENDS)
     legend = " · ".join(f"{BACKEND_LABEL[b][0]} {b}" for b in BACKENDS)
 
     # ---- 4. engine guide -----------------------------------------------------
@@ -2229,13 +2313,14 @@ def render_readme(store: dict, today: datetime) -> str:
         return "\n".join(lines)
 
     trend_leaders = "\n".join([
-        "## 📈 6-month t/s leaders by model family and engine",
+        "## 📈 6-month local decode t/s leaders by model family and engine",
         "",
         f"The window is **{aggregates['window_start'] or 'n/a'} through {aggregates['window_end'] or 'n/a'}**, "
         "the six calendar months ending at the newest stored measurement date. "
-        "Ranked by **highest measured t/s**; likes, comments, views and seven-day buzz are "
-        "engagement context and deterministic tie-breakers, not invented benchmarks. "
-        "Hardware is shown so datacenter or aggregate-throughput figures stay labelled.",
+        "Ranked by **highest explicit decode t/s on in-scope consumer/workstation hardware**. "
+        "Prefill, prompt-processing, aggregate/concurrent and datacenter figures are excluded. "
+        "Likes, comments, views and seven-day buzz are engagement context and deterministic tie-breakers, not invented benchmarks. "
+        "Each row names the model, supporting inference engine, hardware, quant and date.",
         "",
         "### Model-family leaders",
         "",
@@ -2254,10 +2339,11 @@ A living, detailed list of **open-weight** LLMs that actually make a difference 
 
 **How the ranking works.** Models are grouped 🔥 **trending** (seen in the last {TRENDING_WINDOW_DAYS} days) → 🕑 **recent** (last {RETENTION_DAYS} days) → 💤 **stale** (older, kept with their last measurement date). Within a group they rank by **Trend = buzz + speed**:
 - **buzz** — for every distinct X post in the last {TRENDING_WINDOW_DAYS} days: 1 + 0.5×log2(1 + likes + 2×comments + 3×reshares) + 0.25×log10(1 + views). Every post counts, so a model many people are posting about beats one post with a few interactions; engagement adds on top with diminishing returns.
-- **speed** — log2(1 + t/s ÷ 10) for the model's fastest measurement on consumer hardware (GPUs up to {MAX_SCOPE_VRAM_GB} GB, Apple Silicon, CPU; datacenter parts never count), only while it is trending: 10 t/s → +1, 70 → +3, 150 → +4.
+- **speed** — log2(1 + decode t/s ÷ 10) for the model's fastest explicit decode measurement on consumer hardware (GPUs up to {MAX_SCOPE_VRAM_GB} GB, Apple Silicon, CPU; datacenter parts never count), only while it is trending: 10 t/s → +1, 70 → +3, 150 → +4.
 
-Ties go to more posts, then the highest t/s. t/s is always shown **per engine**, with the hardware and quant it was measured on.
+Ties go to more posts, then the highest local decode t/s. Decode t/s is always shown **per engine**, with the hardware and quant it was measured on.
 
+> Ranking snapshot: {today.date().isoformat()} (newest stored measurement/post date).
 > Last generated: {now_s}. Source: lightbrd.com mirror (X posts).
 
 ---
@@ -2268,7 +2354,7 @@ Ties go to more posts, then the highest t/s. t/s is always shown **per engine**,
 
 ## ❤️ Most loved open-weight models on X (ranked by trend: 7-day buzz + speed)
 
-The **No limit** view: every model in rank order, whatever card it was measured on. Best measured t/s per backend, on consumer/workstation hardware (a datacenter figure is never a "best" cell); the full list of measurements is in the backend tables below. The **VRAM** column is the least amount needed to run the model, with the evidence behind that claim and the card its headline figure came from.
+The **No limit** view: every model in rank order, whatever card it was measured on. Best explicit decode t/s per backend on consumer/workstation hardware; prefill, prompt-processing, aggregate/concurrent and datacenter figures are never a "best" decode cell. Raw measurements remain in the backend tables below. The **VRAM** column is the least amount needed to run the model, with the evidence behind that claim and the card its decode headline figure came from.
 
 | Model | Status | Trend | {loved_hdr} | VRAM | Why people love it |
 |---|---|---|{"---|" * len(BACKENDS)}---|---|
@@ -2286,9 +2372,13 @@ The **No limit** view: every model in rank order, whatever card it was measured 
 
 ## 🧭 Which inference engine runs what
 
-Best measured t/s per model on each engine ({legend}). Only engines with at least one measurement are shown.
+Best explicit decode t/s per model on each engine on in-scope hardware ({legend}). Only engines with at least one decode measurement are shown.
 
 {engine_matrix}
+
+---
+
+Raw backend tables below preserve every stored measurement, including prefill, prompt-processing and aggregate figures. They are source evidence, not decode rankings; the decode leaders above exclude them.
 
 ---
 
@@ -4297,8 +4387,9 @@ def main() -> int:
                          "raw ingest, no store write, no snapshot (issue #195: a template change "
                          "must not need a data diff)")
     ap.add_argument("--write-aggregates", action="store_true",
-                    help="write only the additive six-month type_trends/engine_trends fields "
-                         "into data/models.json as of its generated_utc (issue #1973)")
+                    help="write the normalized catalog/measurements/posts with snapshot ranking and "
+                         "the additive six-month type_trends/engine_trends fields; no raw ingest or snapshot "
+                         "(issue #1973)")
     ap.add_argument("--fetch", action="store_true",
                     help="fetch lightbrd.com search results directly (default: re-sort/re-render "
                          "from the store only; the Hermes CLI does the live fetch via web_extract)")
@@ -4352,16 +4443,16 @@ def main() -> int:
     store = load_store()
 
     if args.write_aggregates:
-        as_of = parse_utc_stamp(store.get("generated_utc"))
-        if as_of is None:
-            print("[error] the store has no usable generated_utc — run `make merge`", file=sys.stderr)
-            return 1
+        as_of = snapshot_as_of(store)
+        store["models"] = sort_models(store["models"], as_of)
         aggregates = build_trend_aggregates(store, as_of)
         store["type_trends"] = aggregates["type_trends"]
         store["engine_trends"] = aggregates["engine_trends"]
-        catalog, _, _ = split_store(store)
+        catalog, measurements, posts = split_store(store)
         DATA.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
-        print(f"[ok] wrote {DATA.name} with {len(aggregates['type_trends'])} family leaders and "
+        MEASUREMENTS.write_text(json.dumps(measurements, indent=2, ensure_ascii=False) + "\n")
+        POSTS.write_text(json.dumps(posts, indent=2, ensure_ascii=False) + "\n")
+        print(f"[ok] wrote normalized catalog/measurements/posts with {len(aggregates['type_trends'])} family leaders and "
               f"{len(aggregates['engine_trends'])} engine leaders "
               f"({aggregates['window_start']} through {aggregates['window_end']})")
         return 0
@@ -4395,7 +4486,7 @@ def main() -> int:
               f"(no store write, no snapshot — issue #195)")
         return 0
 
-    today = now_utc()
+    generated = now_utc().replace(microsecond=0)
 
     if args.fetch:
         stats: dict = {}
@@ -4433,10 +4524,11 @@ def main() -> int:
     if added or updated:
         print(f"[info] ingested raw snapshots: {added} added, {updated} updated")
 
-    # One instant for sorting, the stored timestamp and the render, so the
-    # validator can re-render the README "as of generated_utc" byte-for-byte.
-    today = today.replace(microsecond=0)
-    store["generated_utc"] = today.strftime("%Y-%m-%dT%H:%M:%SZ")
+    # The generation stamp is the actual write time; ranking and engagement are
+    # computed as of the newest stored measurement/post date. A later render with
+    # no new data must not demote trending rows or empty the tables.
+    today = snapshot_as_of(store)
+    store["generated_utc"] = generated.strftime("%Y-%m-%dT%H:%M:%SZ")
     store["models"] = sort_models(store["models"], today)
     aggregates = build_trend_aggregates(store, today)
     store["type_trends"] = aggregates["type_trends"]

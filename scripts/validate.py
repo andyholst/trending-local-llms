@@ -902,10 +902,12 @@ def check_readme_measurements(store: dict) -> None:
         # most-loved columns: Model | Status | Trend | <one per BACKENDS> | VRAM | Why
         for idx, b in enumerate(ut.BACKENDS, start=3):
             same = [e for e in m.get("engines", []) if ut.measurement_backend(e, store.get("engines", {})) == b]
-            # The figure a card owner reads must be one they can buy: the best
-            # IN-SCOPE measurement (<= 48 GB consumer/workstation, Apple, CPU),
-            # exactly what render_readme publishes (issues #260, #337).
-            best = ut.best_measurement([e for e in same if ut.in_scope(e)]) or ut.best_measurement(same)
+            # The figure a card owner reads must be an explicit decode measurement
+            # on in-scope hardware (<= 48 GB consumer/workstation, Apple, CPU),
+            # exactly what render_readme publishes (issue #1978).
+            best = ut.best_measurement([
+                e for e in same if ut.in_scope(e) and ut.is_decode_measurement(e)
+            ])
             cell = cells[idx].strip() if idx < len(cells) else ""
             want = f"**{best['tps']}**" if best else "—"
             if not cell.startswith(want):
@@ -925,7 +927,7 @@ def check_readme_measurements(store: dict) -> None:
             fail(f"readme-measurements: most-loved VRAM cell for {m['name']} should start with **{need}** "
                  f"(least needed to run), got {vcell[:40]!r}")
     if not bad:
-        print("  OK: every measurement is in its own backend row; most-loved shows the best in-scope figure per backend and the least VRAM needed")
+        print("  OK: every measurement is in its own backend row; most-loved shows the best in-scope decode figure per backend and the least VRAM needed")
 
 
 def _card_section(text: str) -> str:
@@ -1060,6 +1062,7 @@ def check_card_trending(store: dict) -> None:
         return
     ut = _ut()
     reg = store.get("engines", {})
+    models = ut.sort_models(json.loads(json.dumps(store.get("models", []))), ut.snapshot_as_of(store))
     text = README.read_text()
     sec = _trending_card_section(text)
     if not sec:
@@ -1081,7 +1084,7 @@ def check_card_trending(store: dict) -> None:
             fail(f"trending-for-your-card: the selector does not link the {t} GB tier")
     for t in ut.CARD_TIERS_GB:
         block = sec.split(f"### Up to {t} GB", 1)[-1].split("### ", 1)[0]
-        expected = ut.tier_trending_rows(store["models"], t, reg)
+        expected = ut.tier_trending_rows(models, t, reg)
         if not expected:
             if "collection gap" not in block:
                 bad += 1
@@ -1357,10 +1360,10 @@ def check_readme_bot_cadence(store: dict) -> None:
 
 def check_readme_ranking(store: dict) -> None:
     """The most-loved table must be in EXACTLY the trend order the store sorts
-    to (band -> trend_score -> posts_7d -> peak t/s -> name, as of
-    generated_utc), and each Trend cell must show that model's trend_score and
-    post count. Catches a renderer that orders by something else, a hand
-    reorder, or a displayed score that isn't the one used to rank."""
+    to (band -> trend_score -> posts_7d -> local decode t/s -> name, as of
+    the newest stored data date), and each Trend cell must show that model's
+    trend_score and post count. Catches a renderer that orders by something else,
+    a hand reorder, or a displayed score that isn't the one used to rank."""
     if not README.exists():
         fail("README.md missing")
         return
@@ -1369,7 +1372,7 @@ def check_readme_ranking(store: dict) -> None:
         import update_trending as ut
     finally:
         sys.path.pop(0)
-    models = ut.sort_models(json.loads(json.dumps(store.get("models", []))), _as_of(store))
+    models = ut.sort_models(json.loads(json.dumps(store.get("models", []))), ut.snapshot_as_of(store))
     rows = [r for r in _readme_sections(README.read_text()).get("loved", [])
             if not _split_row(r)[0].strip().startswith("Model")]
     names = [re.sub(r"^\[\*\*(.*?)\*\*\].*$", r"\1", _split_row(r)[0].strip()) for r in rows]
