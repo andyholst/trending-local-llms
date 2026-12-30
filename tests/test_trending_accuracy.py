@@ -107,7 +107,8 @@ def main() -> int:
 
     live = U.load_store()
     live_snapshot = U.snapshot_as_of(live)
-    check("shipped store snapshot is 2026-11-17", live_snapshot.date().isoformat() == "2026-11-17", str(live_snapshot))
+    check("shipped store snapshot is 2026-12-30 after the PolyStrata capture",
+          live_snapshot.date().isoformat() == "2026-12-30", str(live_snapshot))
     live_agg = U.build_trend_aggregates(live, live_snapshot)
     live_rows = live_agg["type_trends"] + live_agg["engine_trends"]
     check("shipped leaders exclude the 28340 aggregate and 21000 vendor-ceiling rows",

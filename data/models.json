@@ -279,6 +279,12 @@
       "backend": "CUDA / Metal",
       "url": "https://github.com/Edge0-AI/Edge0",
       "note": "Registered by human decision 2026-11-17 (issue #988 live run): device-native model runtime (Latent MoE, SSD-streamed weights; C++/CUDA/Metal) that served the measured 18 t/s edge0-145b decode on an Apple M5 128GB (https://lightbrd.com/niklaslenz_ai/status/2122374862481482041). Classifier answered unknown (description lacks an engine token); the desktop chat app is a bundled layer."
+    },
+    "PolyStrata": {
+      "backend": "CUDA / ROCm / Metal",
+      "url": "https://github.com/simplexai-labs/PolyStrata",
+      "note": "Auto-registered from https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md — Run large AI models on your own PC: Qwen3.8-Flash-Next on Strata's engine, and GLM 5.3 Flash, DeepSeek V4 Flash, LFM2.5,",
+      "auto": true
     }
   },
   "models": [
@@ -305,10 +311,10 @@
       ],
       "why": "Flagship local model. 384K views on release. 262K ctx (1M via YaRN).",
       "engagement": {
-        "likes": 25069,
+        "likes": 37888,
         "comments": 890,
-        "views": 384000,
-        "last_7d_likes": 10,
+        "views": 824847,
+        "last_7d_likes": 0,
         "seen_posts": [
           {
             "url": "https://lightbrd.com/WescheNex1q/status/2105743490864869554",
@@ -1031,18 +1037,6 @@
             "views": 1554
           },
           {
-            "url": "https://lightbrd.com/Oluwaphilemon1/status/2122158102443155489",
-            "date": "2026-11-16",
-            "engine": "vLLM",
-            "tps": "127",
-            "hardware": "RTX 3090 24GB",
-            "quant": "HyperQwen stack (vLLM), single-session decode",
-            "likes": 121,
-            "comments": 4,
-            "reshares": 11,
-            "views": 7141
-          },
-          {
             "url": "https://lightbrd.com/DogukanUrker/status/2122573626880774639",
             "date": "2026-11-17",
             "engine": "llama.cpp",
@@ -1667,12 +1661,12 @@
             "views": 29859
           }
         ],
-        "posts_7d": 10,
-        "score_7d": 42.1,
-        "buzz_7d": 42.1,
-        "speed_bonus": 5.3,
-        "trend_score": 47.4,
-        "reshares": 1186
+        "posts_7d": 0,
+        "score_7d": 0,
+        "buzz_7d": 0,
+        "speed_bonus": 0.0,
+        "trend_score": 0.0,
+        "reshares": 3100
       },
       "last_seen": "2026-11-17",
       "engine_aliases": {
@@ -1709,7 +1703,7 @@
         "CPU",
         "ROCm"
       ],
-      "last_seen": "2026-11-13",
+      "last_seen": "2026-10-16",
       "supported_engines": [
         "llama.cpp"
       ],
@@ -1722,34 +1716,10 @@
       ],
       "engagement": {
         "likes": 545,
-        "comments": 24,
+        "comments": 78,
         "views": 94859,
-        "last_7d_likes": 2,
+        "last_7d_likes": 0,
         "seen_posts": [
-          {
-            "url": "https://lightbrd.com/Oluwaphilemon1/status/2120490505725243493",
-            "date": "2026-11-11",
-            "engine": "llama.cpp",
-            "tps": "50",
-            "hardware": "NVIDIA RTX 3060 12GB",
-            "quant": "Q4_K_M, Flash Attention, Q8 KV cache, 26 MoE layers CPU-offloaded",
-            "likes": 10,
-            "comments": 0,
-            "reshares": 1,
-            "views": 2144
-          },
-          {
-            "url": "https://lightbrd.com/Oluwaphilemon1/status/2121053447734579580",
-            "date": "2026-11-13",
-            "engine": "llama.cpp",
-            "tps": "50",
-            "hardware": "RTX 3060 12GB",
-            "quant": "Q4_K_M",
-            "likes": 68,
-            "comments": 3,
-            "reshares": 3,
-            "views": 8737
-          },
           {
             "url": "https://lightbrd.com/AgoristQuest/status/2112691165860839855",
             "date": "2026-10-16",
@@ -1811,12 +1781,12 @@
             "views": 0
           }
         ],
-        "posts_7d": 2,
-        "buzz_7d": 8.9,
-        "score_7d": 8.9,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 8.9,
-        "reshares": 30
+        "trend_score": 0.0,
+        "reshares": 713
       },
       "system_ram_min": "16GB",
       "context_tokens": "262K",
@@ -1857,7 +1827,7 @@
         "likes": 87,
         "comments": 0,
         "views": 0,
-        "last_7d_likes": 1,
+        "last_7d_likes": 0,
         "seen_posts": [
           {
             "url": "https://lightbrd.com/The_Donsie/status/2120154511906074738",
@@ -1872,11 +1842,11 @@
             "views": 0
           }
         ],
-        "posts_7d": 1,
-        "buzz_7d": 5.4,
-        "score_7d": 5.4,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 5.4,
+        "trend_score": 0.0,
         "reshares": 120
       }
     },
@@ -1907,10 +1877,10 @@
         }
       ],
       "engagement": {
-        "likes": 1,
-        "comments": 1,
+        "likes": 6,
+        "comments": 3,
         "views": 29859,
-        "last_7d_likes": 1,
+        "last_7d_likes": 0,
         "seen_posts": [
           {
             "url": "https://lightbrd.com/tayarndt/status/2121703741720051981",
@@ -1937,12 +1907,12 @@
             "views": 29859
           }
         ],
-        "posts_7d": 1,
-        "buzz_7d": 5.2,
-        "score_7d": 5.2,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 5.2,
-        "reshares": 104
+        "trend_score": 0.0,
+        "reshares": 141
       },
       "engine_min_version": "llama.cpp with q4_0 KV cache, thinking mode on"
     },
@@ -1976,7 +1946,7 @@
         "likes": 4,
         "comments": 1,
         "views": 101,
-        "last_7d_likes": 1,
+        "last_7d_likes": 0,
         "seen_posts": [
           {
             "url": "https://lightbrd.com/cutetoxicguy/status/2113548483756228835",
@@ -2015,11 +1985,11 @@
             "views": 0
           }
         ],
-        "posts_7d": 1,
-        "buzz_7d": 5.2,
-        "score_7d": 5.2,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 5.2,
+        "trend_score": 0.0,
         "reshares": 104
       },
       "weight_gb": "Q3_K_M",
@@ -2056,10 +2026,10 @@
         }
       ],
       "engagement": {
-        "likes": 517,
-        "comments": 8,
+        "likes": 533,
+        "comments": 18,
         "views": 1494,
-        "last_7d_likes": 1,
+        "last_7d_likes": 0,
         "seen_posts": [
           {
             "url": "https://lightbrd.com/StevenMatison/status/2119864717523005591",
@@ -2110,12 +2080,12 @@
             "views": 1494
           }
         ],
-        "posts_7d": 1,
-        "buzz_7d": 4.7,
-        "score_7d": 4.7,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 4.7,
-        "reshares": 7
+        "trend_score": 0.0,
+        "reshares": 23
       },
       "engine_min_version": "stock llama.cpp (untouched upstream, submodule) + BigMoeOnEdge, experts streamed from flash"
     },
@@ -2147,7 +2117,7 @@
         "likes": 133,
         "comments": 1,
         "views": 0,
-        "last_7d_likes": 1,
+        "last_7d_likes": 0,
         "seen_posts": [
           {
             "url": "https://lightbrd.com/0xpiyushvm/status/2122562781115568557",
@@ -2162,11 +2132,11 @@
             "views": 0
           }
         ],
-        "posts_7d": 1,
-        "buzz_7d": 4.6,
-        "score_7d": 4.6,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 4.6,
+        "trend_score": 0.0,
         "reshares": 5
       }
     },
@@ -2198,7 +2168,7 @@
         "likes": 5,
         "comments": 4,
         "views": 340,
-        "last_7d_likes": 1,
+        "last_7d_likes": 0,
         "seen_posts": [
           {
             "url": "https://lightbrd.com/niklaslenz_ai/status/2122317542752674025",
@@ -2213,11 +2183,11 @@
             "views": 340
           }
         ],
-        "posts_7d": 1,
-        "buzz_7d": 3.7,
-        "score_7d": 3.7,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 3.7,
+        "trend_score": 0.0,
         "reshares": 1
       },
       "last_seen": "2026-11-16"
@@ -2243,29 +2213,17 @@
         "CPU",
         "CUDA"
       ],
-      "last_seen": "2026-11-16",
+      "last_seen": "2026-09-27",
       "supported_engines": [
         "FreeToken"
       ],
       "why": "DeepSeek-V4-Flash 284B — see source posts.",
       "engagement": {
-        "likes": 1,
-        "comments": 2,
-        "views": 93,
-        "last_7d_likes": 1,
+        "likes": 401,
+        "comments": 21,
+        "views": 62273,
+        "last_7d_likes": 0,
         "seen_posts": [
-          {
-            "url": "https://lightbrd.com/leocx66/status/2122227781291364853",
-            "date": "2026-11-16",
-            "engine": "FreeToken",
-            "tps": "25",
-            "hardware": "RTX 5090 32GB + 192GiB system RAM",
-            "quant": "MoE offload (CPU+GPU)",
-            "likes": 1,
-            "comments": 2,
-            "reshares": 2,
-            "views": 93
-          },
           {
             "url": "https://lightbrd.com/DailyDoseOfDS_/status/2104141556945134028",
             "date": "2026-09-27",
@@ -2291,12 +2249,12 @@
             "views": 53503
           }
         ],
-        "posts_7d": 1,
-        "buzz_7d": 3.3,
-        "score_7d": 3.3,
+        "posts_7d": 0,
+        "buzz_7d": 0,
+        "score_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 3.3,
-        "reshares": 2
+        "trend_score": 0.0,
+        "reshares": 41
       }
     },
     {
@@ -2321,10 +2279,10 @@
       ],
       "why": "Google's compact Gemma 4 edge model runs on-device via LiteRT on a Raspberry Pi 5: 99 tok/s prefill and 9 tok/s decode at 1432 MB peak RAM, fully offline.",
       "engagement": {
-        "likes": 13,
-        "comments": 2,
+        "likes": 28,
+        "comments": 5,
         "views": 528,
-        "last_7d_likes": 1,
+        "last_7d_likes": 0,
         "seen_posts": [
           {
             "url": "https://lightbrd.com/v_shakthi/status/2096207003605737728",
@@ -2375,11 +2333,11 @@
             "views": 341
           }
         ],
-        "posts_7d": 1,
-        "score_7d": 3.2,
-        "buzz_7d": 3.2,
+        "posts_7d": 0,
+        "score_7d": 0,
+        "buzz_7d": 0,
         "speed_bonus": 0.0,
-        "trend_score": 3.2,
+        "trend_score": 0.0,
         "reshares": 1
       },
       "last_seen": "2026-11-14",
@@ -2817,8 +2775,8 @@
         }
       ],
       "engagement": {
-        "likes": 637,
-        "comments": 12,
+        "likes": 1827,
+        "comments": 44,
         "views": 84261,
         "last_7d_likes": 0,
         "seen_posts": [
@@ -4583,7 +4541,7 @@
             "quant": "Q20 (2-bit-class), MoE experts across GPU/RAM/SSD, 64GB RAM",
             "likes": 244,
             "comments": 26,
-            "reshares": 36,
+            "reshares": 37,
             "views": 16947
           },
           {
@@ -4748,7 +4706,7 @@
         "buzz_7d": 0,
         "speed_bonus": 0.0,
         "trend_score": 0.0,
-        "reshares": 884
+        "reshares": 885
       },
       "system_ram_min": "32GB (est)",
       "weight_gb": "111GB (UD-Q4_K_XL, 4 GGUF shards)",
@@ -5035,9 +4993,9 @@
         }
       ],
       "engagement": {
-        "likes": 7,
+        "likes": 540,
         "comments": 18,
-        "views": 6091,
+        "views": 6680,
         "last_7d_likes": 0,
         "seen_posts": [
           {
@@ -5082,7 +5040,7 @@
         "score_7d": 0,
         "speed_bonus": 0.0,
         "trend_score": 0.0,
-        "reshares": 34
+        "reshares": 50
       },
       "weight_gb": "105GB (4-bit)",
       "storage_offload": "105GB of weights streamed from SSD; 33GB memory budget",
@@ -5547,7 +5505,7 @@
         }
       ],
       "engagement": {
-        "likes": 244,
+        "likes": 518,
         "comments": 7,
         "views": 975,
         "last_7d_likes": 0,
@@ -5630,7 +5588,7 @@
         "score_7d": 0,
         "speed_bonus": 0.0,
         "trend_score": 0.0,
-        "reshares": 8
+        "reshares": 10
       }
     },
     {
@@ -11538,6 +11496,96 @@
         "trend_score": 0.0,
         "reshares": 6
       }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "full_name": "Qwen4-35B-A3B (Qwen/Qwen4-35B-A3B)",
+      "type": "LLM (MoE)",
+      "license": "Apache 2.0",
+      "params": "35B (3B active MoE)",
+      "hf": "Qwen/Qwen4-35B-A3B",
+      "last_seen": "2026-12-30",
+      "vram_tier": "8GB",
+      "vram_min": "8GB",
+      "system_ram_min": "32GB",
+      "backends": [
+        "CUDA",
+        "ROCm",
+        "Metal"
+      ],
+      "supported_engines": [
+        "PolyStrata"
+      ],
+      "why": "35B MoE with 3B active parameters; PolyStrata reports greedy decode measurements on consumer CUDA, AMD ROCm and Apple Metal hardware with explicit quantization and workload context.",
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "reshares": 0,
+        "views": 0,
+        "last_7d_likes": 3,
+        "posts_7d": 3,
+        "buzz_7d": 3.0,
+        "score_7d": 3.0,
+        "speed_bonus": 5.4,
+        "trend_score": 8.4,
+        "seen_posts": [
+          {
+            "url": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+            "date": "2026-12-30",
+            "engine": "PolyStrata",
+            "tps": "399.1",
+            "hardware": "RTX 4090 D 24GB, Linux CUDA 13",
+            "quant": "UD-IQ2_XS; DFlash2 Q8_0; 399.1 tok/s decode (math, greedy; range 314.0–399.1)",
+            "likes": 0,
+            "comments": 0,
+            "reshares": 0,
+            "views": 0
+          },
+          {
+            "url": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+            "date": "2026-12-30",
+            "engine": "PolyStrata",
+            "tps": "157.6",
+            "hardware": "Apple M5 Ultra 256GB unified memory, macOS Metal",
+            "quant": "UD-IQ2_XS; embedded MTP with --kv q8_0; 157.0–157.6 tok/s decode (64-token generation)",
+            "likes": 0,
+            "comments": 0,
+            "reshares": 0,
+            "views": 0
+          },
+          {
+            "url": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+            "date": "2026-12-30",
+            "engine": "PolyStrata",
+            "tps": "68.2",
+            "hardware": "RTX 5060 Laptop 8GB / 32GB RAM, Windows CUDA",
+            "quant": "UD-Q4_K_XL; --cold-q2-lut --tail-skip 4 --defer-rank 4; 60.3–68.2 tok/s decode (short/8K)",
+            "likes": 0,
+            "comments": 0,
+            "reshares": 0,
+            "views": 0
+          },
+          {
+            "url": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/bench-results/2026-12-04-community-rx-9070-xt-qwen4-35b-a3b-ud-iq4-xs/README.md",
+            "date": "2026-12-04",
+            "engine": "PolyStrata",
+            "tps": "85.6",
+            "hardware": "AMD Radeon RX 9070 XT 16GB (gfx1201), Windows 11 ROCm HIP",
+            "quant": "UD-IQ4_XS; embedded MTP; 85.6 tok/s median decode (short chat, 9 runs; range 55.1–103.7)",
+            "likes": 0,
+            "comments": 0,
+            "reshares": 0,
+            "views": 0
+          }
+        ]
+      },
+      "formats": [
+        {
+          "name": "Qwen4-35B-A3B",
+          "hf": "Qwen/Qwen4-35B-A3B"
+        }
+      ]
     }
   ],
   "type_trends": [
@@ -11561,38 +11609,38 @@
     },
     {
       "rank": 2,
-      "family": "llm",
-      "type": "LLM",
-      "model_id": "qwen3.8-27b",
-      "model": "Qwen3.8-27B",
-      "engine": "vLLM",
-      "tps": "382",
-      "tps_core": 382.0,
-      "date": "2026-08-21",
-      "hardware": "RTX 3090 24GB @ 250W",
-      "quant": "DFlash2 speculative decoding with lookup-augmented drafting, prefix caching, 16-token verification blocks (15 of 16 accepted), quantized KV/heads/activations; on a ~25K-token document reproduction task; ordinary chat is ~133 tok/s",
-      "source_post": "https://lightbrd.com/TeksEdge/status/2090595990114037832",
-      "likes": 1296,
-      "comments": 58,
-      "views": 371117,
-      "buzz_7d": 42.1
+      "family": "moe",
+      "type": "LLM (MoE)",
+      "model_id": "qwen4-35b-a3b",
+      "model": "Qwen4-35B-A3B",
+      "engine": "PolyStrata",
+      "tps": "399.1",
+      "tps_core": 399.1,
+      "date": "2026-12-30",
+      "hardware": "RTX 4090 D 24GB, Linux CUDA 13",
+      "quant": "UD-IQ2_XS; DFlash2 Q8_0; 399.1 tok/s decode (math, greedy; range 314.0–399.1)",
+      "source_post": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+      "likes": 0,
+      "comments": 0,
+      "views": 0,
+      "buzz_7d": 3.0
     },
     {
       "rank": 3,
-      "family": "moe",
-      "type": "LLM (MoE)",
-      "model_id": "qwen3.6-35b-a3b",
-      "model": "Qwen3.6-35B-A3B",
-      "engine": "Kapitsa",
-      "tps": "281",
-      "tps_core": 281.0,
-      "date": "2026-10-23",
-      "hardware": "M5 Max Mac (128GB unified memory)",
-      "quant": "4-bit Qwen3.6-35B-A3B with DFlash2 speculative decoding; same report on a 2024 M4 Pro MacBook Pro 48GB: Kapitsa + DFlash2 154 tok/s, oMLX + DFlash2 127, Ollama + MTP 89, LM Studio 86, MTPLX 80, llama.cpp + MTP 69",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2113439191832916273",
-      "likes": 17,
-      "comments": 5,
-      "views": 1142,
+      "family": "llm",
+      "type": "LLM",
+      "model_id": "qwen3.8-27b-dflash2-teksedge3090",
+      "model": "Qwen3.8-27B (TeksEdge DFlash2 + lookup, RTX 3090)",
+      "engine": "DFlash2",
+      "tps": "382",
+      "tps_core": 382.0,
+      "date": "2026-10-25",
+      "hardware": "RTX 3090 24GB",
+      "quant": "DFlash2 speculative decoding + context lookup + optimized lookup verification; reported progression 82 -> 114 (MTP) -> 138 (DFlash2 + lookup) -> 381 tok/s",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2114176652250898709",
+      "likes": 3522,
+      "comments": 4,
+      "views": 0,
       "buzz_7d": 0.0
     },
     {
@@ -11671,24 +11719,42 @@
     },
     {
       "rank": 3,
-      "family": "llm",
-      "type": "LLM",
-      "model_id": "qwen3.8-27b",
-      "model": "Qwen3.8-27B",
-      "engine": "DFlash2",
-      "tps": "382",
-      "tps_core": 382.0,
-      "date": "2026-10-09",
-      "hardware": "RTX 3090 24GB",
-      "quant": "DFlash2 spec decode + context lookup, longer verification (16 positions), prefix caching, quantized KV cache; ~260 t/s DFlash2 alone, ~382 t/s longer verification + context lookup, ~133 t/s general chat, acceptance ~15/16",
-      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2108399085514371078",
-      "likes": 670,
-      "comments": 2,
+      "family": "moe",
+      "type": "LLM (MoE)",
+      "model_id": "qwen4-35b-a3b",
+      "model": "Qwen4-35B-A3B",
+      "engine": "PolyStrata",
+      "tps": "399.1",
+      "tps_core": 399.1,
+      "date": "2026-12-30",
+      "hardware": "RTX 4090 D 24GB, Linux CUDA 13",
+      "quant": "UD-IQ2_XS; DFlash2 Q8_0; 399.1 tok/s decode (math, greedy; range 314.0–399.1)",
+      "source_post": "https://raw.githubusercontent.com/simplexai-labs/PolyStrata/main/docs/models/qwen4.md",
+      "likes": 0,
+      "comments": 0,
       "views": 0,
-      "buzz_7d": 42.1
+      "buzz_7d": 3.0
     },
     {
       "rank": 4,
+      "family": "llm",
+      "type": "LLM",
+      "model_id": "qwen3.8-27b-dflash2-teksedge3090",
+      "model": "Qwen3.8-27B (TeksEdge DFlash2 + lookup, RTX 3090)",
+      "engine": "DFlash2",
+      "tps": "382",
+      "tps_core": 382.0,
+      "date": "2026-10-25",
+      "hardware": "RTX 3090 24GB",
+      "quant": "DFlash2 speculative decoding + context lookup + optimized lookup verification; reported progression 82 -> 114 (MTP) -> 138 (DFlash2 + lookup) -> 381 tok/s",
+      "source_post": "https://lightbrd.com/Oluwaphilemon1/status/2114176652250898709",
+      "likes": 3522,
+      "comments": 4,
+      "views": 0,
+      "buzz_7d": 0.0
+    },
+    {
+      "rank": 5,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3.8-27b",
@@ -11703,10 +11769,10 @@
       "likes": 1296,
       "comments": 58,
       "views": 371117,
-      "buzz_7d": 42.1
+      "buzz_7d": 0.0
     },
     {
-      "rank": 5,
+      "rank": 6,
       "family": "moe",
       "type": "LLM (MoE)",
       "model_id": "qwen3.6-35b-a3b",
@@ -11724,7 +11790,7 @@
       "buzz_7d": 0.0
     },
     {
-      "rank": 6,
+      "rank": 7,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3.8-27b",
@@ -11739,10 +11805,10 @@
       "likes": 770,
       "comments": 4,
       "views": 770,
-      "buzz_7d": 42.1
+      "buzz_7d": 0.0
     },
     {
-      "rank": 7,
+      "rank": 8,
       "family": "moe",
       "type": "LLM (MoE)",
       "model_id": "qwopus3.6-35b-a3b-coder-mtp",
@@ -11760,7 +11826,7 @@
       "buzz_7d": 0.0
     },
     {
-      "rank": 8,
+      "rank": 9,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3.8-27b",
@@ -11775,10 +11841,28 @@
       "likes": 108,
       "comments": 10,
       "views": 1007,
-      "buzz_7d": 42.1
+      "buzz_7d": 0.0
     },
     {
-      "rank": 9,
+      "rank": 10,
+      "family": "moe",
+      "type": "LLM (MoE)",
+      "model_id": "qwen3.8-flash-next-125b",
+      "model": "Qwen3.8-Flash-Next 125B",
+      "engine": "Strata",
+      "tps": "161",
+      "tps_core": 161.0,
+      "date": "2026-10-27",
+      "hardware": "RTX 5080 16GB + RTX 4060 Ti 16GB, 32GB system RAM (Strata DualGPU)",
+      "quant": "IQ2_XS; 161 tok/s decode with a fine-tuned draft layer",
+      "source_post": "https://lightbrd.com/dextune/status/2115088131636842866",
+      "likes": 10743,
+      "comments": 0,
+      "views": 0,
+      "buzz_7d": 0.0
+    },
+    {
+      "rank": 11,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3.8-27b",
@@ -11793,10 +11877,10 @@
       "likes": 108,
       "comments": 10,
       "views": 1007,
-      "buzz_7d": 42.1
+      "buzz_7d": 0.0
     },
     {
-      "rank": 10,
+      "rank": 12,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3.8-27b",
@@ -11811,10 +11895,10 @@
       "likes": 0,
       "comments": 0,
       "views": 0,
-      "buzz_7d": 42.1
+      "buzz_7d": 0.0
     },
     {
-      "rank": 11,
+      "rank": 13,
       "family": "moe",
       "type": "LLM (MoE)",
       "model_id": "qwen3.6-35b-a3b",
@@ -11832,7 +11916,7 @@
       "buzz_7d": 0.0
     },
     {
-      "rank": 12,
+      "rank": 14,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3-8-27b-aegis-rd1-2-lm-studio",
@@ -11850,25 +11934,7 @@
       "buzz_7d": 0.0
     },
     {
-      "rank": 13,
-      "family": "moe",
-      "type": "LLM (MoE)",
-      "model_id": "qwen3.8-flash-next-125b",
-      "model": "Qwen3.8-Flash-Next 125B",
-      "engine": "Strata",
-      "tps": "104",
-      "tps_core": 104.0,
-      "date": "2026-10-10",
-      "hardware": "RTX PRO 4000 Blackwell 24GB",
-      "quant": "IQ2_XS, llama-benchy 0.4.0, 512/8K/32K input; 104/83.9/82.9 t/s decode",
-      "source_post": "https://lightbrd.com/8CEVSmSRMT32119/status/2108971713463792113",
-      "likes": 1069,
-      "comments": 1,
-      "views": 628,
-      "buzz_7d": 0.0
-    },
-    {
-      "rank": 14,
+      "rank": 15,
       "family": "moe",
       "type": "LLM (MoE)",
       "model_id": "qwen3.6-35b-a3b-kapitsa-m4-pro-mtp",
@@ -11886,7 +11952,7 @@
       "buzz_7d": 0.0
     },
     {
-      "rank": 15,
+      "rank": 16,
       "family": "moe",
       "type": "LLM (MoE)",
       "model_id": "qwen3.6-35b-a3b-kapitsa-m4-pro-mtp",
@@ -11904,7 +11970,7 @@
       "buzz_7d": 0.0
     },
     {
-      "rank": 16,
+      "rank": 17,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3.8-27b",
@@ -11919,10 +11985,10 @@
       "likes": 39,
       "comments": 1,
       "views": 0,
-      "buzz_7d": 42.1
+      "buzz_7d": 0.0
     },
     {
-      "rank": 17,
+      "rank": 18,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3.8-27b-qwen38-27b-9060xt-kvstream",
@@ -11940,7 +12006,7 @@
       "buzz_7d": 0.0
     },
     {
-      "rank": 18,
+      "rank": 19,
       "family": "llm",
       "type": "LLM",
       "model_id": "qwen3.8-27b-strix-halo-dflash2",
@@ -11958,7 +12024,7 @@
       "buzz_7d": 0.0
     },
     {
-      "rank": 19,
+      "rank": 20,
       "family": "moe",
       "type": "LLM (MoE)",
       "model_id": "glm-5.3-flash",
